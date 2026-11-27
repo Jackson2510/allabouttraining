@@ -561,13 +561,17 @@
   }
   function setNoPain() { document.getElementById("book-condition").value = "특이사항 없음 (이상 없음)"; }
 
-  function renderMonthCalendar(containerId, isMember) {
+function renderMonthCalendar(containerId, isMember) {
     const strip = document.getElementById(containerId); strip.innerHTML = "";
     const days = ["일", "월", "화", "수", "목", "금", "토"];
     const now = new Date(); const year = now.getFullYear(); const month = now.getMonth();
     const todayDate = now.getDate(); const lastDay = new Date(year, month + 1, 0).getDate();
+
+    // 🌟 마지막 주(말일까지 6일 이하 남았을 때)면 다음 달 5일까지 추가 표시, 1일이 되면 자동 초기화 🌟
+    const isLastWeek = (lastDay - todayDate) <= 6;
+    const endDay = isLastWeek ? lastDay + 5 : lastDay;
     
-    for (let i = 1; i <= lastDay; i++) {
+    for (let i = 1; i <= endDay; i++) {
       const d = new Date(year, month, i);
       const mm = String(d.getMonth() + 1).padStart(2, '0'); const dd = String(d.getDate()).padStart(2, '0');
       const dateStr = `${d.getFullYear()}-${mm}-${dd}`; const shortDate = `${mm}-${dd}`;
@@ -579,7 +583,11 @@
       const btn = document.createElement("div");
       btn.className = `cal-day-btn ${i === todayDate ? 'active' : ''} ${colorClass}`;
       
-      let html = `<div class="day-label">${days[d.getDay()]}</div><div class="date-label">${dd}</div>`;
+      // 다음 달 날짜는 요일 앞에 월 표시 (예: 12/화)
+      const isNextMonth = i > lastDay;
+      const dayText = isNextMonth ? `${d.getMonth() + 1}/${days[d.getDay()]}` : days[d.getDay()];
+      
+      let html = `<div class="day-label">${dayText}</div><div class="date-label">${dd}</div>`;
       if (holidayName) html += `<div class="holiday-name">${holidayName}</div>`;
       
       btn.innerHTML = html;
