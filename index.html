@@ -42,6 +42,7 @@
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
     button { width: 100%; padding: 13px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; }
     button:hover { background: var(--primary-hover); }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
     button.sub-btn { background: #e2e8f0; color: #334155; margin-top: 8px; }
     button.sub-btn:hover { background: #cbd5e1; }
     button.danger-btn { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
@@ -69,9 +70,11 @@
 
     /* 시간표 그리드 */
     .grid-times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .time-chip { padding: 10px; text-align: center; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; cursor: pointer; background: #fff; }
+    .time-chip { padding: 10px 6px; text-align: center; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; cursor: pointer; background: #fff; user-select: none; transition: 0.15s; }
     .time-chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: bold; }
     .time-chip.disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+    .time-chip.fixed-hint { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+    .time-chip.fixed-hint.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
     .radio-group { display: flex; gap: 8px; margin-bottom: 14px; }
     .radio-label { flex: 1; text-align: center; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: 600; color: var(--sub-text); background: #fff; transition: 0.2s; }
     .radio-label input { display: none; }
@@ -92,6 +95,30 @@
     /* 검색 자동완성 드롭다운 호버 */
     .proxy-member-item { padding: 12px; font-size: 14px; cursor: pointer; border-bottom: 1px solid #e2e8f0; transition: background 0.15s; }
     .proxy-member-item:hover { background: #f8fafc; }
+
+    /* 🌟 캘린더 내부 서브 카테고리 & 일정 차단 / 마감 스위치 UI 🌟 */
+    .cal-sub-tabs { display: flex; gap: 6px; margin-bottom: 14px; background: #f1f5f9; padding: 4px; border-radius: 10px; }
+    .cal-sub-tab { flex: 1; text-align: center; padding: 9px 4px; font-size: 12px; font-weight: 700; color: var(--sub-text); border-radius: 7px; cursor: pointer; transition: 0.15s; white-space: nowrap; }
+    .cal-sub-tab.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .info-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-bottom: 14px; line-height: 1.4; }
+    .cutoff-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+    .cutoff-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cutoff-body { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 13px; font-weight: 600; color: var(--text); flex-wrap: wrap; }
+    .cutoff-body.inactive { opacity: 0.45; }
+    .cutoff-input { width: 62px !important; padding: 6px 8px !important; margin-bottom: 0 !important; text-align: center; font-weight: 700; font-size: 14px; }
+    .toggle-switch { position: relative; display: inline-block; width: 46px; height: 25px; flex-shrink: 0; margin-bottom: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; margin: 0; }
+    .toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: 0.25s; border-radius: 25px; }
+    .toggle-slider:before { position: absolute; content: ""; height: 19px; width: 19px; left: 3px; bottom: 3px; background-color: #ffffff; transition: 0.25s; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+    .toggle-switch input:checked + .toggle-slider { background-color: #2563eb; }
+    .toggle-switch input:checked + .toggle-slider:before { transform: translateX(21px); }
+    .quick-select-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .quick-select-btn { padding: 8px 4px; font-size: 12px; font-weight: 700; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 6px; cursor: pointer; }
+    .quick-select-btn:hover { background: #dbeafe; }
+    .quick-select-btn.reset { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .weekday-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 16px; }
+    .weekday-chip { padding: 10px 0; text-align: center; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; background: #fff; color: var(--text); user-select: none; }
+    .weekday-chip.selected { background: #ef4444; color: #fff; border-color: #ef4444; }
   </style>
 </head>
 <body>
@@ -214,6 +241,7 @@
       <label>예약 날짜 선택 (이번 달 1일 ~ 말일)</label>
       <div class="calendar-strip" id="calendar-strip"></div>
       <label>예약 시간 선택</label>
+      <div id="member-cutoff-notice" style="display:none; font-size:12px; color:#b45309; background:#fef3c7; padding:8px 10px; border-radius:6px; margin-bottom:10px; font-weight:600;"></div>
       <div class="grid-times" id="time-slot-grid">
         <div style="grid-column: span 3; text-align: center; color: var(--sub-text); font-size: 13px; padding: 12px;">시간을 불러오는 중...</div>
       </div>
@@ -235,11 +263,12 @@
       </div>
     </div>
 
+    <!-- 상단 5개 탭 유지 (예약관리 -> 대리예약 전용으로 변경) -->
     <div class="tabs">
       <div class="tab active" id="tab-trainer-unbooked" onclick="switchTrainerSubTab('unbooked')">회원목록</div>
       <div class="tab" id="tab-trainer-add" onclick="switchTrainerSubTab('add')">신규등록</div>
       <div class="tab" id="tab-trainer-calendar" onclick="switchTrainerSubTab('calendar')">캘린더</div>
-      <div class="tab" id="tab-trainer-selfbook" onclick="switchTrainerSubTab('selfbook')">예약관리</div>
+      <div class="tab" id="tab-trainer-selfbook" onclick="switchTrainerSubTab('selfbook')">대리예약</div>
       <div class="tab" id="tab-trainer-recent" onclick="switchTrainerSubTab('recent')">최근예약</div>
     </div>
 
@@ -268,38 +297,97 @@
       <button type="button" onclick="registerMember()">신규 회원 저장</button>
     </div>
 
+    <!-- 🌟 캘린더 탭 (일정 확인 / 실시간 차단 / 고정 차단 통합) 🌟 -->
     <div id="sub-trainer-calendar" style="display: none;">
-      <label>확인할 날짜 선택</label>
-      <div class="calendar-strip" id="trainer-calendar-strip"></div>
-      <div style="font-weight: 700; font-size: 14px; margin-bottom: 8px;"><span id="disp-trainer-date" style="color: var(--primary);"></span> 예약 일정</div>
-      <div id="trainer-schedule-list">일정을 불러오는 중...</div>
-      
-      <button type="button" id="btn-batch-gcal" onclick="batchRegisterCalendar()" style="margin-top: 16px; background: #10b981; display: none;">📅 구글 캘린더 일괄 등록하기</button>
+      <div class="cal-sub-tabs">
+        <div class="cal-sub-tab active" id="cal-sub-btn-view" onclick="switchCalendarSubTab('view')">📅 일정 확인</div>
+        <div class="cal-sub-tab" id="cal-sub-btn-realtime" onclick="switchCalendarSubTab('realtime')">🚫 실시간 차단</div>
+        <div class="cal-sub-tab" id="cal-sub-btn-fixed" onclick="switchCalendarSubTab('fixed')">🔒 고정 차단</div>
+      </div>
+
+      <!-- 1) 일정 확인 (기존 캘린더 화면 그대로) -->
+      <div id="cal-panel-view">
+        <label>확인할 날짜 선택</label>
+        <div class="calendar-strip" id="trainer-calendar-strip"></div>
+        <div style="font-weight: 700; font-size: 14px; margin-bottom: 8px;"><span id="disp-trainer-date" style="color: var(--primary);"></span> 예약 일정</div>
+        <div id="trainer-schedule-list">일정을 불러오는 중...</div>
+        
+        <button type="button" id="btn-batch-unblock" onclick="batchCancelBlocks()" class="danger-btn" style="margin-top: 10px; display: none;">🔓 이 날짜의 차단 일정 일괄 해제</button>
+        <button type="button" id="btn-batch-gcal" onclick="batchRegisterCalendar()" style="margin-top: 10px; background: #10b981; display: none;">📅 구글 캘린더 일괄 등록하기</button>
+      </div>
+
+      <!-- 🌟 일정 차단 공통 상단: 예약 마감 시간 토글 스위치 🌟 -->
+      <div id="cal-cutoff-card" class="cutoff-card" style="display: none;">
+        <div class="cutoff-header">
+          <div>
+            <div style="font-size: 13px; font-weight: 800; color: var(--text);">⏰ 수업 예약 마감 시간</div>
+            <div id="cutoff-status-text" style="font-size: 11px; color: var(--sub-text); margin-top: 2px;">비활성 (직전 수업 예약도 허용)</div>
+          </div>
+          <label class="toggle-switch" title="활성/비활성 전환">
+            <input type="checkbox" id="cutoff-toggle" onchange="toggleCutoffSwitch()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div id="cutoff-body" class="cutoff-body inactive">
+          <span>수업</span>
+          <input type="number" id="cutoff-hours" class="cutoff-input" value="3" min="1" max="72">
+          <span>시간 전부터 예약을 닫습니다</span>
+          <button type="button" onclick="saveCutoffSettings(false)" style="width: auto; padding: 6px 12px; font-size: 12px; margin-left: auto;">적용</button>
+        </div>
+      </div>
+
+      <!-- 2) 실시간 다중 차단 패널 -->
+      <div id="cal-panel-realtime" style="display: none;">
+        <div class="info-banner">🚫 수업을 할 수 없는 시간을 미리 닫아두세요. 여러 시간을 한꺼번에 선택해 차단할 수 있습니다.</div>
+        <label>차단 사유 (선택)</label>
+        <input type="text" id="block-memo" placeholder="예: 식사 시간, 개인 일정, 휴무 등">
+
+        <label>차단할 날짜 선택</label>
+        <div class="calendar-strip" id="trainer-block-cal-strip"></div>
+
+        <label>빠른 선택 & 다중 시간 선택</label>
+        <div class="quick-select-bar">
+          <button type="button" class="quick-select-btn" onclick="quickSelectBlockTimes('morning')">오전 전체</button>
+          <button type="button" class="quick-select-btn" onclick="quickSelectBlockTimes('evening')">오후 전체</button>
+          <button type="button" class="quick-select-btn" onclick="quickSelectBlockTimes('all')">하루 종일</button>
+          <button type="button" class="quick-select-btn reset" onclick="quickSelectBlockTimes('clear')">초기화</button>
+        </div>
+        <div style="font-size: 11px; color: var(--sub-text); margin-bottom: 8px;">※ 여러 시간을 눌러 다중 선택하세요. (정시 1시간 단위 차단 시 30분 겹침 시간도 자동 마감됩니다)</div>
+
+        <div class="grid-times" id="trainer-block-time-grid"></div>
+        <button type="button" id="btn-submit-batch-block" onclick="submitBatchBlock()" disabled>차단할 시간을 선택하세요</button>
+      </div>
+
+      <!-- 3) 고정 차단 패널 (매주 휴무 요일 + 매일 고정 차단 시간) -->
+      <div id="cal-panel-fixed" style="display: none;">
+        <div class="info-banner">🔒 수업을 할 수 없는 시간을 미리 닫아두세요. 설정한 요일과 시간은 회원 예약 화면에서 자동으로 마감 처리됩니다.</div>
+        
+        <label>매주 정기 휴무 요일 선택 (체크 시 해당 요일 전체 마감)</label>
+        <div class="weekday-grid" id="fixed-weekday-grid"></div>
+
+        <label>매일 고정 차단 시간 선택 (예: 매일 점심시간)</label>
+        <div style="font-size: 11px; color: var(--sub-text); margin-bottom: 8px;">※ 최근예약 및 구글 캘린더에 중복 등록되지 않으며, 대리예약에서는 예외 예약이 가능합니다.</div>
+        <div class="grid-times" id="fixed-time-grid"></div>
+
+        <button type="button" onclick="saveFixedBlockSettings()" style="background: #0f172a;">🔒 고정 차단 설정 저장하기</button>
+      </div>
     </div>
 
+    <!-- 🌟 대리예약 전용 탭 (기존 예약관리에서 대리예약만 분리 유지) 🌟 -->
     <div id="sub-trainer-selfbook" style="display: none;">
-      <label>예약 처리 모드 선택</label>
-      <div class="radio-group">
-        <label class="radio-label active" id="mode-label-personal" onclick="switchBookMode('personal')">
-          <input type="radio" name="bookMode" value="personal" checked>개인 일정 차단<br><span style="font-size:11px;font-weight:400">(차감 없음)</span>
-        </label>
-        <label class="radio-label" id="mode-label-proxy" onclick="switchBookMode('proxy')">
-          <input type="radio" name="bookMode" value="proxy">회원 대리 예약<br><span style="font-size:11px;font-weight:400">(1회 자동 차감)</span>
-        </label>
-      </div>
-      <div id="area-personal-input"><label>사유</label><input type="text" id="self-memo" placeholder="예: 식사 시간 등"></div>
+      <div class="info-banner">🤝 회원님의 수업을 대리 예약하세요. (고정 차단·마감 시간과 무관하게 트레이너 권한으로 예약 가능합니다)</div>
       
-      <div id="area-proxy-input" style="display: none; position: relative;">
+      <div id="area-proxy-input" style="position: relative;">
         <label>대리 예약할 회원 검색 (이름 입력)</label>
         <input type="text" id="proxy-member-search" placeholder="회원 이름 검색 (예: 김, 유정)" oninput="filterProxyMembers()" autocomplete="off">
         <input type="hidden" id="proxy-member-id">
         <div id="proxy-member-list" style="display: none; position: absolute; top: 74px; left: 0; right: 0; background: #fff; border: 1px solid var(--border); border-radius: 8px; max-height: 220px; overflow-y: auto; z-index: 100; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);"></div>
-        <div style="font-size: 12px; color: var(--danger); margin-bottom: 14px; margin-top: 8px;">※ 예약 확정 시 선택한 회원의 횟수가 1회 즉시 차감됩니다.</div>
+        <div style="font-size: 12px; color: var(--danger); margin-bottom: 14px; margin-top: -6px;">※ 예약 확정 시 선택한 회원의 횟수가 1회 즉시 차감됩니다.</div>
       </div>
 
       <label>예약 날짜 선택</label><div class="calendar-strip" id="trainer-self-cal-strip"></div>
       <label>예약 시간 선택</label><div class="grid-times" id="trainer-self-time-grid"></div>
-      <button type="button" id="btn-submit-trainer-booking" onclick="submitTrainerBooking()" disabled>관리자 예약 확정하기</button>
+      <button type="button" id="btn-submit-trainer-booking" onclick="submitTrainerBooking()" disabled>회원 대리 예약 확정하기</button>
     </div>
 
     <div id="sub-trainer-recent" style="display: none;"><div id="trainer-recent-list">조회 중...</div></div>
@@ -364,8 +452,15 @@
 
   let currentGymData = null; let currentUser = null;
   let selectedDate = null; let selectedTimeSlot = null; let trainerSelectedDate = null;
-  let allMembersData = []; let currentBookMode = "personal"; 
+  let allMembersData = [];
   let currentDaySchedules = [];
+
+  // 🌟 실시간 다중 차단 & 고정 차단 상태 변수 🌟
+  let blockSelectedDate = null;
+  let blockExistingBookedTimes = [];
+  let selectedBlockTimes = new Set();
+  let fixedSelectedDays = new Set();
+  let fixedSelectedTimes = new Set();
 
   const morningTimes = ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00"];
   const eveningTimes = ["16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"];
@@ -451,6 +546,39 @@
       if (testMins > targetMins - 60 && testMins < targetMins + 60) overlap.push(t);
     });
     return overlap;
+  }
+
+  function getFixedClosedTimesSetForDate(dateStr) {
+    const set = new Set();
+    if (!currentGymData) return set;
+    const closedDays = Array.isArray(currentGymData.fixedClosedDays) ? currentGymData.fixedClosedDays : [];
+    const closedTimes = Array.isArray(currentGymData.fixedClosedTimes) ? currentGymData.fixedClosedTimes : [];
+    const parts = dateStr.split('-').map(Number);
+    const dayOfWeek = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+    if (closedDays.includes(dayOfWeek)) {
+      allTimes.forEach(t => set.add(t));
+      return set;
+    }
+    closedTimes.forEach(t => {
+      getOverlapTimes(t).forEach(ot => set.add(ot));
+    });
+    return set;
+  }
+
+  function getCutoffBlockedSetForDate(dateStr) {
+    const set = new Set();
+    if (!currentGymData || !currentGymData.cutoffEnabled) return set;
+    const cutoffHours = Number(currentGymData.cutoffHours) || 0;
+    if (cutoffHours <= 0) return set;
+    const now = new Date();
+    const parts = dateStr.split('-').map(Number);
+    allTimes.forEach(time => {
+      const [hh, min] = time.split(':').map(Number);
+      const slotDt = new Date(parts[0], parts[1] - 1, parts[2], hh, min, 0);
+      const diffHours = (slotDt.getTime() - now.getTime()) / 3600000;
+      if (diffHours < cutoffHours) set.add(time);
+    });
+    return set;
   }
 
   async function initGym() {
@@ -561,7 +689,7 @@
   }
   function setNoPain() { document.getElementById("book-condition").value = "특이사항 없음 (이상 없음)"; }
 
-function renderMonthCalendar(containerId, isMember) {
+  function renderMonthCalendar(containerId, isMember) {
     const strip = document.getElementById(containerId); strip.innerHTML = "";
     const days = ["일", "월", "화", "수", "목", "금", "토"];
     const now = new Date(); const year = now.getFullYear(); const month = now.getMonth();
@@ -583,7 +711,6 @@ function renderMonthCalendar(containerId, isMember) {
       const btn = document.createElement("div");
       btn.className = `cal-day-btn ${i === todayDate ? 'active' : ''} ${colorClass}`;
       
-      // 다음 달 날짜는 요일 앞에 월 표시 (예: 12/화)
       const isNextMonth = i > lastDay;
       const dayText = isNextMonth ? `${d.getMonth() + 1}/${days[d.getDay()]}` : days[d.getDay()];
       
@@ -594,8 +721,9 @@ function renderMonthCalendar(containerId, isMember) {
       btn.onclick = () => {
         document.querySelectorAll(`#${containerId} .cal-day-btn`).forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        if(isMember) { selectedDate = dateStr; loadAvailableSlots(); }
-        else if(containerId === "trainer-calendar-strip") { trainerSelectedDate = dateStr; loadTrainerSchedule(); }
+        if (isMember) { selectedDate = dateStr; loadAvailableSlots(); }
+        else if (containerId === "trainer-calendar-strip") { trainerSelectedDate = dateStr; loadTrainerSchedule(); }
+        else if (containerId === "trainer-block-cal-strip") { blockSelectedDate = dateStr; loadTrainerBlockSlots(dateStr); }
         else { loadTrainerSelfSlots(dateStr); }
       };
       strip.appendChild(btn);
@@ -603,10 +731,15 @@ function renderMonthCalendar(containerId, isMember) {
     }
   }
 
-  function drawTimeGrid(grid, rawBookedTimes, onSelectCallback) {
+  function drawTimeGrid(grid, rawBookedTimes, onSelectCallback, options = {}) {
     grid.innerHTML = "";
     let blockedSet = new Set();
     rawBookedTimes.forEach(t => { getOverlapTimes(t).forEach(ot => blockedSet.add(ot)); });
+
+    const extraDisabledSet = options.extraDisabledSet || new Set();
+    const fixedHintSet = options.fixedHintSet || new Set();
+    const multiSelect = Boolean(options.multiSelect);
+    const selectedSet = options.selectedSet || new Set();
 
     const renderTimes = (title, times) => {
       const titleDiv = document.createElement("div");
@@ -614,15 +747,29 @@ function renderMonthCalendar(containerId, isMember) {
       titleDiv.innerText = title; grid.appendChild(titleDiv);
 
       times.forEach(time => {
-        const isBooked = blockedSet.has(time);
+        const isDisabled = blockedSet.has(time) || extraDisabledSet.has(time);
+        const isFixedHint = !isDisabled && fixedHintSet.has(time);
         const chip = document.createElement("div");
-        chip.className = `time-chip ${isBooked ? 'disabled' : ''}`;
-        chip.innerText = isBooked ? `${time} 마감` : time;
-        if (!isBooked) {
+        chip.dataset.time = time;
+        chip.className = `time-chip ${isDisabled ? 'disabled' : ''} ${isFixedHint ? 'fixed-hint' : ''} ${(multiSelect && selectedSet.has(time)) ? 'selected' : ''}`;
+        chip.innerText = isDisabled ? `${time} 마감` : (isFixedHint ? `${time} (고정)` : time);
+
+        if (!isDisabled) {
           chip.onclick = () => {
-            grid.querySelectorAll(".time-chip").forEach(c => c.classList.remove("selected"));
-            chip.classList.add("selected");
-            if(onSelectCallback) onSelectCallback(time);
+            if (multiSelect) {
+              if (selectedSet.has(time)) {
+                selectedSet.delete(time);
+                chip.classList.remove("selected");
+              } else {
+                selectedSet.add(time);
+                chip.classList.add("selected");
+              }
+              if (onSelectCallback) onSelectCallback(time);
+            } else {
+              grid.querySelectorAll(".time-chip").forEach(c => c.classList.remove("selected"));
+              chip.classList.add("selected");
+              if (onSelectCallback) onSelectCallback(time);
+            }
           };
         }
         grid.appendChild(chip);
@@ -635,12 +782,36 @@ function renderMonthCalendar(containerId, isMember) {
   async function loadAvailableSlots() {
     if (!selectedDate) return;
     const grid = document.getElementById("time-slot-grid"); grid.innerHTML = "조회 중...";
+    const noticeEl = document.getElementById("member-cutoff-notice");
     try {
+      // 최신 지점 설정(고정 차단/마감 시간) 실시간 반영
+      const setDoc = await db.collection("settings").doc(currentGymId).get();
+      if (setDoc.exists) currentGymData = setDoc.data();
+
       const snap = await db.collection("reservations").where("gymId", "==", currentGymId).where("date", "==", selectedDate).where("status", "==", "예약완료").get();
       const bookedTimes = snap.docs.map(d => d.data().time);
+
+      const fixedSet = getFixedClosedTimesSetForDate(selectedDate);
+      const cutoffSet = getCutoffBlockedSetForDate(selectedDate);
+      const extraDisabledSet = new Set([...fixedSet, ...cutoffSet]);
+
+      // 안내 배너 표시
+      const parts = selectedDate.split('-').map(Number);
+      const dayOfWeek = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+      const closedDays = Array.isArray(currentGymData.fixedClosedDays) ? currentGymData.fixedClosedDays : [];
+      if (closedDays.includes(dayOfWeek)) {
+        noticeEl.style.display = "block";
+        noticeEl.innerText = "🔒 정기 휴무일입니다. 다른 날짜를 선택해 주세요.";
+      } else if (currentGymData.cutoffEnabled && Number(currentGymData.cutoffHours) > 0) {
+        noticeEl.style.display = "block";
+        noticeEl.innerText = `⏰ 수업 시작 ${currentGymData.cutoffHours}시간 전까지만 예약 가능합니다.`;
+      } else {
+        noticeEl.style.display = "none";
+      }
+
       selectedTimeSlot = null;
       const btnSubmit = document.getElementById("btn-submit-booking"); btnSubmit.disabled = true;
-      drawTimeGrid(grid, bookedTimes, (time) => { selectedTimeSlot = time; btnSubmit.disabled = false; });
+      drawTimeGrid(grid, bookedTimes, (time) => { selectedTimeSlot = time; btnSubmit.disabled = false; }, { extraDisabledSet });
     } catch (err) { grid.innerHTML = "조회 실패"; }
   }
 
@@ -648,6 +819,15 @@ function renderMonthCalendar(containerId, isMember) {
     if (currentUser.remainingSessions <= 0) return alert("횟수가 부족합니다.");
     const condition = document.getElementById("book-condition").value || "이상 없음";
     if (!selectedDate || !selectedTimeSlot) return alert("날짜와 시간을 선택하세요.");
+
+    // 예약 직전 마감 시간 재검증
+    const cutoffSet = getCutoffBlockedSetForDate(selectedDate);
+    if (cutoffSet.has(selectedTimeSlot)) {
+      alert(`수업 시작 ${currentGymData.cutoffHours}시간 전부터는 예약이 마감됩니다.`);
+      loadAvailableSlots();
+      return;
+    }
+
     if (!confirm(`${selectedDate} ${selectedTimeSlot}에 예약하시겠습니까?`)) return;
     try {
       await db.collection("reservations").add({ gymId: currentGymId, memberId: currentUser.id, memberName: currentUser.name, phone: currentUser.phone, date: selectedDate, time: selectedTimeSlot, condition: condition, trainer: currentGymData.name, status: "예약완료", createdAt: new Date().toISOString() });
@@ -692,6 +872,7 @@ function renderMonthCalendar(containerId, isMember) {
   function showTrainerView() {
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
     document.getElementById("view-trainer").classList.add("active");
+    syncBlockSettingsUI();
     loadUnbookedMembers();
   }
 
@@ -709,7 +890,7 @@ function renderMonthCalendar(containerId, isMember) {
     document.getElementById("sub-trainer-recent").style.display = tab === 'recent' ? 'block' : 'none';
 
     if (tab === 'unbooked') loadUnbookedMembers();
-    if (tab === 'calendar') renderMonthCalendar("trainer-calendar-strip", false);
+    if (tab === 'calendar') switchCalendarSubTab('view');
     if (tab === 'selfbook') {
       renderMonthCalendar("trainer-self-cal-strip", false);
       document.getElementById("proxy-member-search").value = "";
@@ -717,6 +898,231 @@ function renderMonthCalendar(containerId, isMember) {
       document.getElementById("proxy-member-list").style.display = "none";
     }
     if (tab === 'recent') loadRecentBookings();
+  }
+
+  // 🌟 캘린더 내부 3단 서브 카테고리 전환 🌟
+  function switchCalendarSubTab(sub) {
+    document.getElementById("cal-sub-btn-view").classList.toggle("active", sub === 'view');
+    document.getElementById("cal-sub-btn-realtime").classList.toggle("active", sub === 'realtime');
+    document.getElementById("cal-sub-btn-fixed").classList.toggle("active", sub === 'fixed');
+
+    document.getElementById("cal-panel-view").style.display = sub === 'view' ? 'block' : 'none';
+    document.getElementById("cal-panel-realtime").style.display = sub === 'realtime' ? 'block' : 'none';
+    document.getElementById("cal-panel-fixed").style.display = sub === 'fixed' ? 'block' : 'none';
+
+    // 일정 차단(실시간/고정) 화면일 때 상단에 예약 마감 스위치 노출
+    document.getElementById("cal-cutoff-card").style.display = (sub === 'realtime' || sub === 'fixed') ? 'block' : 'none';
+
+    if (sub === 'view') {
+      renderMonthCalendar("trainer-calendar-strip", false);
+    } else if (sub === 'realtime') {
+      syncBlockSettingsUI();
+      renderMonthCalendar("trainer-block-cal-strip", false);
+    } else if (sub === 'fixed') {
+      syncBlockSettingsUI();
+      renderFixedBlockUI();
+    }
+  }
+
+  // 🌟 예약 마감 시간 스위치 UI 동기화 & 저장 🌟
+  function syncBlockSettingsUI() {
+    if (!currentGymData) return;
+    const isOn = Boolean(currentGymData.cutoffEnabled);
+    const hours = Number(currentGymData.cutoffHours) || 3;
+
+    const toggleEl = document.getElementById("cutoff-toggle");
+    const hoursEl = document.getElementById("cutoff-hours");
+    const statusEl = document.getElementById("cutoff-status-text");
+    const bodyEl = document.getElementById("cutoff-body");
+
+    if (toggleEl) toggleEl.checked = isOn;
+    if (hoursEl) hoursEl.value = hours;
+    if (statusEl) {
+      statusEl.innerText = isOn ? `활성 (수업 ${hours}시간 전 자동 마감)` : "비활성 (직전 수업 예약도 허용)";
+      statusEl.style.color = isOn ? "#2563eb" : "var(--sub-text)";
+    }
+    if (bodyEl) bodyEl.classList.toggle("inactive", !isOn);
+  }
+
+  async function toggleCutoffSwitch() {
+    await saveCutoffSettings(true);
+  }
+
+  async function saveCutoffSettings(silent = false) {
+    const isOn = document.getElementById("cutoff-toggle").checked;
+    let hours = parseInt(document.getElementById("cutoff-hours").value, 10);
+    if (isNaN(hours) || hours < 1) hours = 1;
+    if (hours > 72) hours = 72;
+    document.getElementById("cutoff-hours").value = hours;
+
+    try {
+      await db.collection("settings").doc(currentGymId).update({
+        cutoffEnabled: isOn,
+        cutoffHours: hours
+      });
+      currentGymData.cutoffEnabled = isOn;
+      currentGymData.cutoffHours = hours;
+      syncBlockSettingsUI();
+      if (!silent) alert(isOn ? `수업 ${hours}시간 전 예약 마감이 적용되었습니다.` : "예약 마감 시간 설정이 저장되었습니다. (현재 비활성 상태)");
+    } catch (err) {
+      alert("설정 저장 실패");
+    }
+  }
+
+  // 🌟 실시간 다중 차단 로직 🌟
+  async function loadTrainerBlockSlots(dateStr) {
+    const grid = document.getElementById("trainer-block-time-grid");
+    grid.innerHTML = "조회 중...";
+    selectedBlockTimes.clear();
+    updateBatchBlockBtn();
+
+    try {
+      const snap = await db.collection("reservations").where("gymId", "==", currentGymId).where("date", "==", dateStr).where("status", "==", "예약완료").get();
+      blockExistingBookedTimes = snap.docs.map(d => d.data().time);
+      const fixedHintSet = getFixedClosedTimesSetForDate(dateStr);
+
+      drawTimeGrid(grid, blockExistingBookedTimes, () => {
+        updateBatchBlockBtn();
+      }, {
+        multiSelect: true,
+        selectedSet: selectedBlockTimes,
+        fixedHintSet: fixedHintSet
+      });
+    } catch (err) {
+      grid.innerHTML = "조회 실패";
+    }
+  }
+
+  function updateBatchBlockBtn() {
+    const btn = document.getElementById("btn-submit-batch-block");
+    const count = selectedBlockTimes.size;
+    btn.disabled = count === 0;
+    btn.innerText = count > 0 ? `선택한 ${count}개 시간 일괄 차단하기` : "차단할 시간을 선택하세요";
+  }
+
+  function quickSelectBlockTimes(type) {
+    const grid = document.getElementById("trainer-block-time-grid");
+    if (type === 'clear') {
+      selectedBlockTimes.clear();
+      grid.querySelectorAll(".time-chip").forEach(c => c.classList.remove("selected"));
+      updateBatchBlockBtn();
+      return;
+    }
+
+    let blockedSet = new Set();
+    blockExistingBookedTimes.forEach(t => { getOverlapTimes(t).forEach(ot => blockedSet.add(ot)); });
+
+    const targets = type === 'morning' ? morningTimes : (type === 'evening' ? eveningTimes : allTimes);
+
+    // 정시(:00)를 우선 선택하여 1시간 수업 겹침까지 깔끔하게 차단
+    targets.forEach(t => {
+      if (!blockedSet.has(t) && t.endsWith(":00")) {
+        selectedBlockTimes.add(t);
+      }
+    });
+
+    // 만약 정시가 이미 마감되어 덮이지 않은 30분 단위(:30)가 남아있다면 함께 선택
+    let coveredSet = new Set(blockedSet);
+    selectedBlockTimes.forEach(t => { getOverlapTimes(t).forEach(ot => coveredSet.add(ot)); });
+    targets.forEach(t => {
+      if (!coveredSet.has(t)) {
+        selectedBlockTimes.add(t);
+        getOverlapTimes(t).forEach(ot => coveredSet.add(ot));
+      }
+    });
+
+    grid.querySelectorAll(".time-chip").forEach(c => {
+      if (c.dataset.time && selectedBlockTimes.has(c.dataset.time)) c.classList.add("selected");
+    });
+    updateBatchBlockBtn();
+  }
+
+  async function submitBatchBlock() {
+    if (!blockSelectedDate || selectedBlockTimes.size === 0) return alert("차단할 날짜와 시간을 선택하세요.");
+    const timesArr = Array.from(selectedBlockTimes).sort();
+    const memo = document.getElementById("block-memo").value.trim() || "개인일정";
+
+    if (!confirm(`${blockSelectedDate}의 ${timesArr.length}개 시간(${timesArr.join(', ')})을 한꺼번에 차단하시겠습니까?`)) return;
+
+    const btn = document.getElementById("btn-submit-batch-block");
+    btn.disabled = true;
+    btn.innerText = "일괄 차단 처리 중...";
+
+    try {
+      const nowIso = new Date().toISOString();
+      const tasks = timesArr.map(time => {
+        return db.collection("reservations").add({
+          gymId: currentGymId,
+          memberId: "admin-self-booking",
+          memberName: "관리자 설정(차단)",
+          phone: "차감없음",
+          date: blockSelectedDate,
+          time: time,
+          condition: memo,
+          trainer: currentGymData.name,
+          status: "예약완료",
+          createdAt: nowIso
+        });
+      });
+      await Promise.all(tasks);
+      alert(`${timesArr.length}개 시간이 일괄 차단되었습니다.`);
+      document.getElementById("block-memo").value = "";
+      loadTrainerBlockSlots(blockSelectedDate);
+    } catch (err) {
+      alert("일괄 차단 중 오류가 발생했습니다.");
+      updateBatchBlockBtn();
+    }
+  }
+
+  // 🌟 고정 차단 설정 UI & 저장 🌟
+  function renderFixedBlockUI() {
+    const dayGrid = document.getElementById("fixed-weekday-grid");
+    const timeGrid = document.getElementById("fixed-time-grid");
+
+    const savedDays = Array.isArray(currentGymData.fixedClosedDays) ? currentGymData.fixedClosedDays : [];
+    const savedTimes = Array.isArray(currentGymData.fixedClosedTimes) ? currentGymData.fixedClosedTimes : [];
+    fixedSelectedDays = new Set(savedDays);
+    fixedSelectedTimes = new Set(savedTimes);
+
+    const dayLabels = ["일", "월", "화", "수", "목", "금", "토"];
+    dayGrid.innerHTML = "";
+    dayLabels.forEach((label, idx) => {
+      const chip = document.createElement("div");
+      chip.className = `weekday-chip ${fixedSelectedDays.has(idx) ? 'selected' : ''}`;
+      chip.innerText = label;
+      chip.onclick = () => {
+        if (fixedSelectedDays.has(idx)) {
+          fixedSelectedDays.delete(idx);
+          chip.classList.remove("selected");
+        } else {
+          fixedSelectedDays.add(idx);
+          chip.classList.add("selected");
+        }
+      };
+      dayGrid.appendChild(chip);
+    });
+
+    drawTimeGrid(timeGrid, [], null, {
+      multiSelect: true,
+      selectedSet: fixedSelectedTimes
+    });
+  }
+
+  async function saveFixedBlockSettings() {
+    const daysArr = Array.from(fixedSelectedDays).sort((a, b) => a - b);
+    const timesArr = Array.from(fixedSelectedTimes).sort();
+
+    try {
+      await db.collection("settings").doc(currentGymId).update({
+        fixedClosedDays: daysArr,
+        fixedClosedTimes: timesArr
+      });
+      currentGymData.fixedClosedDays = daysArr;
+      currentGymData.fixedClosedTimes = timesArr;
+      alert("고정 차단 설정이 저장되었습니다.\n(회원 예약 화면에 즉시 반영됩니다)");
+    } catch (err) {
+      alert("고정 차단 저장 실패");
+    }
   }
 
   // 🌟 정렬 및 오늘 수업 강조 로직 🌟
@@ -827,12 +1233,15 @@ function renderMonthCalendar(containerId, isMember) {
     document.getElementById("disp-trainer-date").innerText = trainerSelectedDate;
     const list = document.getElementById("trainer-schedule-list"); list.innerHTML = "조회 중...";
     const btnBatch = document.getElementById("btn-batch-gcal");
+    const btnUnblock = document.getElementById("btn-batch-unblock");
     
     try {
       const snap = await db.collection("reservations").where("gymId", "==", currentGymId).where("date", "==", trainerSelectedDate).where("status", "==", "예약완료").get();
       if (snap.empty) { 
         list.innerHTML = "<p style='text-align:center;'>일정이 없습니다.</p>"; 
         btnBatch.style.display = "none";
+        btnUnblock.style.display = "none";
+        currentDaySchedules = [];
         return; 
       }
       const schedules = snap.docs.map(doc => ({id: doc.id, ...doc.data()}));
@@ -840,6 +1249,14 @@ function renderMonthCalendar(containerId, isMember) {
       
       currentDaySchedules = schedules; 
       btnBatch.style.display = "block";
+
+      const blockCount = schedules.filter(s => s.memberId === "admin-self-booking").length;
+      if (blockCount >= 2) {
+        btnUnblock.style.display = "block";
+        btnUnblock.innerText = `🔓 이 날짜의 차단 일정 ${blockCount}건 일괄 해제`;
+      } else {
+        btnUnblock.style.display = "none";
+      }
       
       list.innerHTML = "";
       schedules.forEach(s => {
@@ -860,6 +1277,21 @@ function renderMonthCalendar(containerId, isMember) {
         list.appendChild(item);
       });
     } catch (err) { list.innerHTML = "조회 실패"; }
+  }
+
+  async function batchCancelBlocks() {
+    const blocks = currentDaySchedules.filter(s => s.memberId === "admin-self-booking");
+    if (blocks.length === 0) return;
+    if (!confirm(`${trainerSelectedDate}의 차단 일정 ${blocks.length}건을 모두 해제하시겠습니까?\n(회원 예약은 건드리지 않습니다)`)) return;
+
+    try {
+      const nowIso = new Date().toISOString();
+      await Promise.all(blocks.map(b => db.collection("reservations").doc(b.id).update({ status: "취소", updatedAt: nowIso })));
+      alert(`${blocks.length}건의 차단 일정이 일괄 해제되었습니다.`);
+      loadTrainerSchedule();
+    } catch (err) {
+      alert("일괄 해제 중 오류가 발생했습니다.");
+    }
   }
 
   // 🌟 구글 캘린더 다이렉트 일괄 등록 함수 (GAS 연동) 🌟
@@ -921,14 +1353,6 @@ function renderMonthCalendar(containerId, isMember) {
     } catch (err) { alert("취소 중 오류"); }
   }
 
-  function switchBookMode(mode) {
-    currentBookMode = mode;
-    document.getElementById("mode-label-personal").classList.toggle("active", mode === "personal");
-    document.getElementById("mode-label-proxy").classList.toggle("active", mode === "proxy");
-    document.getElementById("area-personal-input").style.display = mode === "personal" ? "block" : "none";
-    document.getElementById("area-proxy-input").style.display = mode === "proxy" ? "block" : "none";
-  }
-
   function filterProxyMembers() {
     const query = document.getElementById("proxy-member-search").value.toLowerCase();
     const listDiv = document.getElementById("proxy-member-list");
@@ -953,13 +1377,15 @@ function renderMonthCalendar(containerId, isMember) {
     document.getElementById("proxy-member-list").style.display = "none";
   }
 
+  // 🌟 대리예약 시간 조회 (고정 차단·마감 시간 예외 허용, 고정 시간은 힌트만 표시) 🌟
   async function loadTrainerSelfSlots(dateStr) {
     const grid = document.getElementById("trainer-self-time-grid"); grid.innerHTML = "조회 중...";
     try {
       const snap = await db.collection("reservations").where("gymId", "==", currentGymId).where("date", "==", dateStr).where("status", "==", "예약완료").get();
       const btnSubmit = document.getElementById("btn-submit-trainer-booking");
       btnSubmit.disabled = true; btnSubmit.dataset.selectedTime = ""; btnSubmit.dataset.selectedDate = dateStr;
-      drawTimeGrid(grid, snap.docs.map(d => d.data().time), (time) => { btnSubmit.dataset.selectedTime = time; btnSubmit.disabled = false; });
+      const fixedHintSet = getFixedClosedTimesSetForDate(dateStr);
+      drawTimeGrid(grid, snap.docs.map(d => d.data().time), (time) => { btnSubmit.dataset.selectedTime = time; btnSubmit.disabled = false; }, { fixedHintSet });
     } catch (err) { grid.innerHTML = "조회 실패"; }
   }
 
@@ -968,29 +1394,22 @@ function renderMonthCalendar(containerId, isMember) {
     const date = btn.dataset.selectedDate; const time = btn.dataset.selectedTime;
     if (!time) return alert("시간 선택 필수");
 
-    if (currentBookMode === "personal") {
-      const memo = document.getElementById("self-memo").value.trim() || "개인일정";
-      if (!confirm(`${date} ${time} 차단하시겠습니까?`)) return;
-      try {
-        await db.collection("reservations").add({ gymId: currentGymId, memberId: "admin-self-booking", memberName: "관리자 설정(차단)", phone: "차감없음", date: date, time: time, condition: memo, trainer: currentGymData.name, status: "예약완료", createdAt: new Date().toISOString() });
-        alert("마감되었습니다."); document.getElementById("self-memo").value = ""; loadTrainerSelfSlots(date);
-      } catch (err) { alert("오류발생"); }
-    } else if (currentBookMode === "proxy") {
-      const mId = document.getElementById("proxy-member-id").value;
-      if (!mId) return alert("회원 선택 필수");
-      const targetM = allMembersData.find(m => m.id === mId);
-      if (!confirm(`[${targetM.name}] 대리 예약 진행 시 횟수가 1회 즉시 차감됩니다.`)) return;
-      try {
-        await db.collection("reservations").add({ gymId: currentGymId, memberId: targetM.id, memberName: targetM.name, phone: targetM.phone, date: date, time: time, condition: "트레이너 대리 예약", trainer: currentGymData.name, status: "예약완료", createdAt: new Date().toISOString() });
-        await db.collection("members").doc(targetM.id).update({ remainingSessions: targetM.remainingSessions - 1, lastBookingDate: date });
-        alert("대리 예약 확정(차감됨)"); 
-        loadUnbookedMembers(); 
-        loadTrainerSelfSlots(date);
-        loadHallOfFame(); 
-        document.getElementById("proxy-member-search").value = "";
-        document.getElementById("proxy-member-id").value = "";
-      } catch (err) { alert("오류발생"); }
-    }
+    const mId = document.getElementById("proxy-member-id").value;
+    if (!mId) return alert("대리 예약할 회원을 먼저 검색해서 선택해 주세요.");
+    const targetM = allMembersData.find(m => m.id === mId);
+    if (!targetM) return alert("회원 정보를 찾을 수 없습니다.");
+    if (!confirm(`[${targetM.name}] ${date} ${time} 대리 예약 진행 시 횟수가 1회 즉시 차감됩니다.`)) return;
+
+    try {
+      await db.collection("reservations").add({ gymId: currentGymId, memberId: targetM.id, memberName: targetM.name, phone: targetM.phone, date: date, time: time, condition: "트레이너 대리 예약", trainer: currentGymData.name, status: "예약완료", createdAt: new Date().toISOString() });
+      await db.collection("members").doc(targetM.id).update({ remainingSessions: targetM.remainingSessions - 1, lastBookingDate: date });
+      alert("대리 예약 확정(차감됨)"); 
+      loadUnbookedMembers(); 
+      loadTrainerSelfSlots(date);
+      loadHallOfFame(); 
+      document.getElementById("proxy-member-search").value = "";
+      document.getElementById("proxy-member-id").value = "";
+    } catch (err) { alert("오류발생"); }
   }
 
   async function loadRecentBookings() {
@@ -1068,6 +1487,34 @@ function renderMonthCalendar(containerId, isMember) {
       switchTrainerSubTab('unbooked');
       loadHallOfFame();
     } catch (err) { alert("등록 실패"); }
+  }
+
+  // 🌟 비밀번호 변경 모달 함수 보완 🌟
+  function openPinModal() {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById("view-change-pin").classList.add("active");
+    document.getElementById("pin-current").value = "";
+    document.getElementById("pin-new").value = "";
+    document.getElementById("pin-confirm").value = "";
+  }
+  function cancelChangePin() {
+    document.getElementById("view-change-pin").classList.remove("active");
+    document.getElementById("view-trainer").classList.add("active");
+  }
+  async function submitChangePin() {
+    const cur = document.getElementById("pin-current").value.trim();
+    const nw = document.getElementById("pin-new").value.trim();
+    const cf = document.getElementById("pin-confirm").value.trim();
+    if (!currentGymData || cur !== currentGymData.pin) return alert("현재 비밀번호가 일치하지 않습니다.");
+    if (!nw) return alert("새 비밀번호를 입력하세요.");
+    if (nw !== cf) return alert("새 비밀번호 확인이 일치하지 않습니다.");
+    try {
+      await db.collection("settings").doc(currentGymId).update({ pin: nw });
+      currentGymData.pin = nw;
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ role: 'trainer', pin: nw }));
+      alert("비밀번호가 변경되었습니다.");
+      cancelChangePin();
+    } catch (err) { alert("비밀번호 변경 실패"); }
   }
 </script>
 </body>
