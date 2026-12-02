@@ -54,19 +54,32 @@
     .badge-danger { background: #fee2e2; color: #b91c1c; }
     .quick-box { display: flex; gap: 8px; margin-bottom: 14px; }
 
-    /* 바둑판 달력 및 공휴일 */
-    .calendar-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 16px; }
-    .cal-day-btn { padding: 4px 2px; border: 1px solid var(--border); border-radius: 6px; text-align: center; cursor: pointer; background: #fff; transition: 0.15s; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; }
-    .cal-day-btn .day-label { font-size: 10px; color: var(--sub-text); margin-bottom: 2px; }
-    .cal-day-btn .date-label { font-size: 14px; font-weight: 700; }
-    .cal-day-btn.saturday { color: #2563eb; background: #eff6ff; border-color: #bfdbfe; }
-    .cal-day-btn.saturday .day-label { color: #2563eb; }
-    .cal-day-btn.sunday { color: #ef4444; background: #fef2f2; border-color: #fca5a5; }
-    .cal-day-btn.sunday .day-label { color: #ef4444; }
-    .cal-day-btn.active { background: var(--primary) !important; border-color: var(--primary) !important; color: #fff !important; }
-    .cal-day-btn.active .day-label { color: #e0e7ff !important; }
+    /* 🌟 월~일 기준 월간 달력 (◀ YYYY년 M월 ▶) 🌟 */
+    .calendar-strip { display: block; margin-bottom: 16px; }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cal-nav-btn { width: 38px !important; height: 34px; padding: 0 !important; background: #e2e8f0; color: #334155; border: none; border-radius: 8px; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .cal-nav-btn:hover { background: #cbd5e1; }
+    .cal-month-title { font-size: 16px; font-weight: 800; color: #0f172a; letter-spacing: -0.3px; }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; text-align: center; }
+    .cal-weekday { font-size: 12px; font-weight: 700; color: #334155; padding: 2px 0; }
+    .cal-weekday.sat { color: #2563eb; }
+    .cal-weekday.sun { color: #ef4444; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-empty-cell { min-height: 48px; }
+    .cal-day-btn { padding: 6px 2px; border: 1px solid var(--border); border-radius: 10px; text-align: center; cursor: pointer; background: #fff; transition: 0.15s; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 50px; position: relative; }
+    .cal-day-btn:hover { border-color: #93c5fd; }
+    .cal-day-btn .date-label { font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .cal-day-btn.saturday { color: #2563eb; background: #dbeafe; border-color: #bfdbfe; }
+    .cal-day-btn.sunday { color: #dc2626; background: #fee2e2; border-color: #fecaca; }
+    .cal-day-btn.fixed-closed-day { border-style: dashed; }
+    .cal-day-btn.today-mark { box-shadow: inset 0 0 0 1.5px var(--primary); }
+    .cal-day-btn.active { background: #1e3a3a !important; border-color: #1e3a3a !important; color: #fff !important; box-shadow: 0 4px 10px rgba(30, 58, 58, 0.25); }
     .cal-day-btn.active .holiday-name { color: #fef08a !important; }
-    .holiday-name { font-size: 9px; font-weight: 800; color: #ef4444; margin-top: 3px; letter-spacing: -0.5px; line-height: 1.1; word-break: keep-all; text-align: center; }
+    .cal-day-btn.active .cal-closed-tag { color: #fde68a !important; }
+    .holiday-name { font-size: 9px; font-weight: 800; color: #ef4444; margin-top: 2px; letter-spacing: -0.5px; line-height: 1.05; word-break: keep-all; text-align: center; }
+    .cal-closed-tag { font-size: 9px; font-weight: 800; color: #b45309; margin-top: 2px; line-height: 1; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: #477867; margin-top: 3px; display: inline-block; }
+    .cal-day-btn.active .cal-dot { background: #facc15; }
 
     /* 시간표 그리드 */
     .grid-times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
@@ -80,6 +93,7 @@
     .radio-label input { display: none; }
     .radio-label.active { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
     .schedule-item { border-left: 4px solid var(--primary); background: #ffffff; border-radius: 6px; padding: 12px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .fixed-schedule-card { border-left: 4px solid #ea580c; background: #fff7ed; border: 1px solid #fed7aa; border-left-width: 4px; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
 
     /* RPG 대시보드 및 애니메이션 */
     .rpg-dashboard { background: #fbbf24; border-radius: 14px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(251,191,36,0.35); color: #451a03; }
@@ -101,6 +115,7 @@
     .cal-sub-tab { flex: 1; text-align: center; padding: 9px 4px; font-size: 12px; font-weight: 700; color: var(--sub-text); border-radius: 7px; cursor: pointer; transition: 0.15s; white-space: nowrap; }
     .cal-sub-tab.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
     .info-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-bottom: 14px; line-height: 1.4; }
+    .fixed-summary-box { background: #fff7ed; border: 1px solid #fdba74; border-radius: 10px; padding: 11px 13px; margin-bottom: 14px; font-size: 12px; color: #7c2d12; line-height: 1.55; }
     .cutoff-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
     .cutoff-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .cutoff-body { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 13px; font-weight: 600; color: var(--text); flex-wrap: wrap; }
@@ -238,7 +253,7 @@
       </div>
       <textarea id="book-condition" rows="2" placeholder="어깨 뻐근함, 무릎 허리 통증 등 (직접 써주세요 ^^)"></textarea>
 
-      <label>예약 날짜 선택 (이번 달 1일 ~ 말일)</label>
+      <label>예약 날짜 선택</label>
       <div class="calendar-strip" id="calendar-strip"></div>
       <label>예약 시간 선택</label>
       <div id="member-cutoff-notice" style="display:none; font-size:12px; color:#b45309; background:#fef3c7; padding:8px 10px; border-radius:6px; margin-bottom:10px; font-weight:600;"></div>
@@ -305,7 +320,10 @@
         <div class="cal-sub-tab" id="cal-sub-btn-fixed" onclick="switchCalendarSubTab('fixed')">🔒 고정 차단</div>
       </div>
 
-      <!-- 1) 일정 확인 (기존 캘린더 화면 그대로) -->
+      <!-- 🌟 실시간 고정 차단 적용 현황판 (회원 로그인 없이 바로 확인) 🌟 -->
+      <div id="fixed-status-summary-bar" class="fixed-summary-box"></div>
+
+      <!-- 1) 일정 확인 (기존 캘린더 화면 + 고정 차단 실시간 표시) -->
       <div id="cal-panel-view">
         <label>확인할 날짜 선택</label>
         <div class="calendar-strip" id="trainer-calendar-strip"></div>
@@ -360,16 +378,19 @@
 
       <!-- 3) 고정 차단 패널 (매주 휴무 요일 + 매일 고정 차단 시간) -->
       <div id="cal-panel-fixed" style="display: none;">
-        <div class="info-banner">🔒 수업을 할 수 없는 시간을 미리 닫아두세요. 설정한 요일과 시간은 회원 예약 화면에서 자동으로 마감 처리됩니다.</div>
+        <div class="info-banner">🔒 수업을 할 수 없는 시간을 미리 닫아두세요. 설정한 요일과 시간은 해제하기 전까지 모든 날짜·요일에 동일하게 회원 예약이 마감됩니다.</div>
         
         <label>매주 정기 휴무 요일 선택 (체크 시 해당 요일 전체 마감)</label>
         <div class="weekday-grid" id="fixed-weekday-grid"></div>
 
-        <label>매일 고정 차단 시간 선택 (예: 매일 점심시간)</label>
+        <label>매일 고정 차단 시간 선택 (해제 전까지 모든 요일 동일 적용)</label>
         <div style="font-size: 11px; color: var(--sub-text); margin-bottom: 8px;">※ 최근예약 및 구글 캘린더에 중복 등록되지 않으며, 대리예약에서는 예외 예약이 가능합니다.</div>
         <div class="grid-times" id="fixed-time-grid"></div>
 
-        <button type="button" onclick="saveFixedBlockSettings()" style="background: #0f172a;">🔒 고정 차단 설정 저장하기</button>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" onclick="saveFixedBlockSettings()" style="flex: 2; background: #0f172a;">🔒 고정 차단 설정 저장</button>
+          <button type="button" onclick="clearAllFixedBlocks()" class="danger-btn" style="flex: 1;">전체 해제</button>
+        </div>
       </div>
     </div>
 
@@ -455,6 +476,9 @@
   let allMembersData = [];
   let currentDaySchedules = [];
 
+  // 🌟 달력별 현재 보고 있는 년/월 상태 저장 🌟
+  const calendarViewState = {};
+
   // 🌟 실시간 다중 차단 & 고정 차단 상태 변수 🌟
   let blockSelectedDate = null;
   let blockExistingBookedTimes = [];
@@ -475,6 +499,18 @@
     "2026-05-24": "부처님오신날", "2026-05-25": "대체휴일", "2026-09-24": "추석연휴", 
     "2026-09-25": "추석", "2026-09-26": "추석연휴"
   };
+
+  // 월~일 순서 표시용 요일 정보 (getDay() 값 유지: 월=1 ... 토=6, 일=0)
+  const monFirstWeekdays = [
+    { label: "월", dayIdx: 1 },
+    { label: "화", dayIdx: 2 },
+    { label: "수", dayIdx: 3 },
+    { label: "목", dayIdx: 4 },
+    { label: "금", dayIdx: 5 },
+    { label: "토", dayIdx: 6 },
+    { label: "일", dayIdx: 0 }
+  ];
+  const dayNamesKo = ["일", "월", "화", "수", "목", "금", "토"];
 
   async function loadHallOfFame() {
     const hofList = document.getElementById("hof-list");
@@ -581,6 +617,44 @@
     return set;
   }
 
+  // 🌟 캘린더 상단 실시간 고정 차단 현황판 업데이트 🌟
+  function renderFixedStatusSummary() {
+    const box = document.getElementById("fixed-status-summary-bar");
+    if (!box || !currentGymData) return;
+
+    const closedDays = Array.isArray(currentGymData.fixedClosedDays) ? currentGymData.fixedClosedDays : [];
+    const closedTimes = Array.isArray(currentGymData.fixedClosedTimes) ? currentGymData.fixedClosedTimes : [];
+    const isCutoffOn = Boolean(currentGymData.cutoffEnabled);
+    const cutoffHours = Number(currentGymData.cutoffHours) || 3;
+
+    // 월~일 순서로 정기 휴무 요일 표시
+    const orderedDayLabels = monFirstWeekdays
+      .filter(d => closedDays.includes(d.dayIdx))
+      .map(d => `${d.label}요일`);
+
+    const dayText = orderedDayLabels.length > 0
+      ? `<strong style="color:#dc2626;">매주 ${orderedDayLabels.join(", ")} 전체 휴무</strong>`
+      : `<span style="color:#64748b;">없음</span>`;
+
+    const timeText = closedTimes.length > 0
+      ? `<strong style="color:#c2410c;">${closedTimes.join(", ")}</strong> <span style="font-size:11px; color:#9a3412;">(모든 요일 동일 적용)</span>`
+      : `<span style="color:#64748b;">없음</span>`;
+
+    const cutoffText = isCutoffOn
+      ? `<strong style="color:#2563eb;">수업 ${cutoffHours}시간 전 자동 마감</strong>`
+      : `<span style="color:#64748b;">비활성</span>`;
+
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span style="font-weight:800; color:#9a3412;">📌 현재 적용 중인 고정 차단 현황 (실시간)</span>
+        <span onclick="switchCalendarSubTab('fixed')" style="font-size:11px; font-weight:700; color:#2563eb; cursor:pointer; text-decoration:underline;">수정/해제</span>
+      </div>
+      <div>• 정기 휴무 요일: ${dayText}</div>
+      <div>• 매일 고정 차단: ${timeText}</div>
+      <div>• 예약 마감 시간: ${cutoffText}</div>
+    `;
+  }
+
   async function initGym() {
     try {
       const doc = await db.collection("settings").doc(currentGymId).get();
@@ -636,6 +710,12 @@
   async function showMemberView(isAuto = false) {
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
     document.getElementById("view-member").classList.add("active");
+
+    // 최신 고정 차단/마감 설정 반영 후 달력 렌더링
+    try {
+      const setDoc = await db.collection("settings").doc(currentGymId).get();
+      if (setDoc.exists) currentGymData = setDoc.data();
+    } catch (e) {}
     
     const total = currentUser.totalSessions || 0;
     const remain = currentUser.remainingSessions || 0;
@@ -663,10 +743,11 @@
       document.getElementById("dash-upcoming-count").innerText = schedules.length;
       const listEl = document.getElementById("dash-upcoming-list");
       if(schedules.length === 0) { listEl.innerHTML = "예약된 수업이 없습니다."; } else {
-        const daysArr = ["일", "월", "화", "수", "목", "금", "토"];
         let html = "";
         schedules.forEach(s => {
-          const d = new Date(s.date); const dayStr = daysArr[d.getDay()]; const [yyyy, mm, dd] = s.date.split('-');
+          const [yyyy, mm, dd] = s.date.split('-');
+          const d = new Date(Number(yyyy), Number(mm) - 1, Number(dd));
+          const dayStr = dayNamesKo[d.getDay()];
           html += `<div style="margin-bottom:2px;">• ${mm}월 ${dd}일 (${dayStr}) ${s.time}</div>`;
         });
         listEl.innerHTML = html;
@@ -689,46 +770,140 @@
   }
   function setNoPain() { document.getElementById("book-condition").value = "특이사항 없음 (이상 없음)"; }
 
-  function renderMonthCalendar(containerId, isMember) {
-    const strip = document.getElementById(containerId); strip.innerHTML = "";
-    const days = ["일", "월", "화", "수", "목", "금", "토"];
-    const now = new Date(); const year = now.getFullYear(); const month = now.getMonth();
-    const todayDate = now.getDate(); const lastDay = new Date(year, month + 1, 0).getDate();
+  // 🌟 월~일 기준 월간 달력 렌더링 (◀ YYYY년 M월 ▶) 🌟
+  function changeCalendarMonth(containerId, isMember, delta) {
+    const now = new Date();
+    const state = calendarViewState[containerId] || { year: now.getFullYear(), month: now.getMonth() };
+    const nextDate = new Date(state.year, state.month + delta, 1);
+    renderMonthCalendar(containerId, isMember, nextDate.getFullYear(), nextDate.getMonth());
+  }
 
-    // 🌟 마지막 주(말일까지 6일 이하 남았을 때)면 다음 달 5일까지 추가 표시, 1일이 되면 자동 초기화 🌟
-    const isLastWeek = (lastDay - todayDate) <= 6;
-    const endDay = isLastWeek ? lastDay + 5 : lastDay;
-    
-    for (let i = 1; i <= endDay; i++) {
+  function renderMonthCalendar(containerId, isMember, targetYear, targetMonth) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = "";
+
+    const now = new Date();
+    const todayYear = now.getFullYear();
+    const todayMonth = now.getMonth();
+    const todayDate = now.getDate();
+
+    const year = (typeof targetYear === 'number') ? targetYear : todayYear;
+    const month = (typeof targetMonth === 'number') ? targetMonth : todayMonth;
+    calendarViewState[containerId] = { year, month };
+
+    const lastDay = new Date(year, month + 1, 0).getDate();
+    const firstDayOfWeek = new Date(year, month, 1).getDay(); // 0=일, 1=월, ..., 6=토
+    const startOffset = (firstDayOfWeek + 6) % 7; // 월요일 시작 기준 앞 빈칸 수
+
+    // 1) 상단 월 이동 헤더 (◀ 2026년 12월 ▶)
+    const header = document.createElement("div");
+    header.className = "cal-header";
+    header.innerHTML = `
+      <button type="button" class="cal-nav-btn" onclick="changeCalendarMonth('${containerId}', ${isMember}, -1)">◀</button>
+      <div class="cal-month-title">${year}년 ${month + 1}월</div>
+      <button type="button" class="cal-nav-btn" onclick="changeCalendarMonth('${containerId}', ${isMember}, 1)">▶</button>
+    `;
+    container.appendChild(header);
+
+    // 2) 요일 헤더 (월 화 수 목 금 토 일)
+    const weekdaysRow = document.createElement("div");
+    weekdaysRow.className = "cal-weekdays";
+    monFirstWeekdays.forEach(w => {
+      const wd = document.createElement("div");
+      wd.className = `cal-weekday ${w.dayIdx === 6 ? 'sat' : (w.dayIdx === 0 ? 'sun' : '')}`;
+      wd.innerText = w.label;
+      weekdaysRow.appendChild(wd);
+    });
+    container.appendChild(weekdaysRow);
+
+    // 3) 날짜 바둑판 (월~일 정렬)
+    const grid = document.createElement("div");
+    grid.className = "cal-grid";
+
+    for (let blank = 0; blank < startOffset; blank++) {
+      const empty = document.createElement("div");
+      empty.className = "cal-empty-cell";
+      grid.appendChild(empty);
+    }
+
+    const closedDays = (currentGymData && Array.isArray(currentGymData.fixedClosedDays)) ? currentGymData.fixedClosedDays : [];
+    const isCurrentMonth = (year === todayYear && month === todayMonth);
+    const defaultSelectDay = isCurrentMonth ? todayDate : 1;
+    let defaultBtn = null;
+
+    for (let i = 1; i <= lastDay; i++) {
       const d = new Date(year, month, i);
-      const mm = String(d.getMonth() + 1).padStart(2, '0'); const dd = String(d.getDate()).padStart(2, '0');
-      const dateStr = `${d.getFullYear()}-${mm}-${dd}`; const shortDate = `${mm}-${dd}`;
-      
+      const mm = String(month + 1).padStart(2, '0');
+      const dd = String(i).padStart(2, '0');
+      const dateStr = `${year}-${mm}-${dd}`;
+      const shortDate = `${mm}-${dd}`;
+      const dow = d.getDay();
+
       const holidayName = holidays[dateStr] || holidays[shortDate];
+      const isFixedClosedDay = closedDays.includes(dow);
+      const isToday = (isCurrentMonth && i === todayDate);
+
       let colorClass = "";
-      if (holidayName || d.getDay() === 0) colorClass = "sunday"; else if (d.getDay() === 6) colorClass = "saturday";
-      
+      if (holidayName || dow === 0) colorClass = "sunday";
+      else if (dow === 6) colorClass = "saturday";
+
       const btn = document.createElement("div");
-      btn.className = `cal-day-btn ${i === todayDate ? 'active' : ''} ${colorClass}`;
-      
-      const isNextMonth = i > lastDay;
-      const dayText = isNextMonth ? `${d.getMonth() + 1}/${days[d.getDay()]}` : days[d.getDay()];
-      
-      let html = `<div class="day-label">${dayText}</div><div class="date-label">${dd}</div>`;
+      btn.dataset.date = dateStr;
+      btn.className = `cal-day-btn ${colorClass} ${isFixedClosedDay ? 'fixed-closed-day' : ''} ${isToday ? 'today-mark' : ''}`;
+
+      let html = `<div class="date-label">${i}</div>`;
       if (holidayName) html += `<div class="holiday-name">${holidayName}</div>`;
-      
+      if (isFixedClosedDay) html += `<div class="cal-closed-tag">휴무</div>`;
+
       btn.innerHTML = html;
       btn.onclick = () => {
-        document.querySelectorAll(`#${containerId} .cal-day-btn`).forEach(b => b.classList.remove("active"));
+        container.querySelectorAll(".cal-day-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         if (isMember) { selectedDate = dateStr; loadAvailableSlots(); }
         else if (containerId === "trainer-calendar-strip") { trainerSelectedDate = dateStr; loadTrainerSchedule(); }
         else if (containerId === "trainer-block-cal-strip") { blockSelectedDate = dateStr; loadTrainerBlockSlots(dateStr); }
         else { loadTrainerSelfSlots(dateStr); }
       };
-      strip.appendChild(btn);
-      if (i === todayDate) btn.onclick();
+
+      grid.appendChild(btn);
+      if (i === defaultSelectDay) defaultBtn = btn;
     }
+
+    container.appendChild(grid);
+    if (defaultBtn) defaultBtn.onclick();
+
+    // 트레이너 일정 확인 달력에서는 일정이 있는 날짜에 점(•) 표시
+    if (containerId === "trainer-calendar-strip") {
+      loadMonthScheduleDots(containerId, year, month);
+    }
+  }
+
+  async function loadMonthScheduleDots(containerId, year, month) {
+    try {
+      const mm = String(month + 1).padStart(2, '0');
+      const prefix = `${year}-${mm}-`;
+      const snap = await db.collection("reservations").where("gymId", "==", currentGymId).get();
+      const scheduledDates = new Set();
+      snap.docs.forEach(doc => {
+        const d = doc.data();
+        if (d.status === "예약완료" && d.date && d.date.startsWith(prefix)) {
+          scheduledDates.add(d.date);
+        }
+      });
+
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.querySelectorAll(".cal-day-btn").forEach(btn => {
+        const existingDot = btn.querySelector(".cal-dot");
+        if (existingDot) existingDot.remove();
+        if (scheduledDates.has(btn.dataset.date)) {
+          const dot = document.createElement("span");
+          dot.className = "cal-dot";
+          btn.appendChild(dot);
+        }
+      });
+    } catch (e) {}
   }
 
   function drawTimeGrid(grid, rawBookedTimes, onSelectCallback, options = {}) {
@@ -820,7 +995,19 @@
     const condition = document.getElementById("book-condition").value || "이상 없음";
     if (!selectedDate || !selectedTimeSlot) return alert("날짜와 시간을 선택하세요.");
 
-    // 예약 직전 마감 시간 재검증
+    // 예약 직전 고정 차단 및 마감 시간 재검증
+    try {
+      const setDoc = await db.collection("settings").doc(currentGymId).get();
+      if (setDoc.exists) currentGymData = setDoc.data();
+    } catch (e) {}
+
+    const fixedSet = getFixedClosedTimesSetForDate(selectedDate);
+    if (fixedSet.has(selectedTimeSlot)) {
+      alert("고정 차단(휴무)된 시간입니다. 다른 시간을 선택해 주세요.");
+      loadAvailableSlots();
+      return;
+    }
+
     const cutoffSet = getCutoffBlockedSetForDate(selectedDate);
     if (cutoffSet.has(selectedTimeSlot)) {
       alert(`수업 시작 ${currentGymData.cutoffHours}시간 전부터는 예약이 마감됩니다.`);
@@ -873,6 +1060,7 @@
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
     document.getElementById("view-trainer").classList.add("active");
     syncBlockSettingsUI();
+    renderFixedStatusSummary();
     loadUnbookedMembers();
   }
 
@@ -901,7 +1089,7 @@
   }
 
   // 🌟 캘린더 내부 3단 서브 카테고리 전환 🌟
-  function switchCalendarSubTab(sub) {
+  async function switchCalendarSubTab(sub) {
     document.getElementById("cal-sub-btn-view").classList.toggle("active", sub === 'view');
     document.getElementById("cal-sub-btn-realtime").classList.toggle("active", sub === 'realtime');
     document.getElementById("cal-sub-btn-fixed").classList.toggle("active", sub === 'fixed');
@@ -913,13 +1101,20 @@
     // 일정 차단(실시간/고정) 화면일 때 상단에 예약 마감 스위치 노출
     document.getElementById("cal-cutoff-card").style.display = (sub === 'realtime' || sub === 'fixed') ? 'block' : 'none';
 
+    // 최신 설정 동기화
+    try {
+      const setDoc = await db.collection("settings").doc(currentGymId).get();
+      if (setDoc.exists) currentGymData = setDoc.data();
+    } catch (e) {}
+
+    renderFixedStatusSummary();
+    syncBlockSettingsUI();
+
     if (sub === 'view') {
       renderMonthCalendar("trainer-calendar-strip", false);
     } else if (sub === 'realtime') {
-      syncBlockSettingsUI();
       renderMonthCalendar("trainer-block-cal-strip", false);
     } else if (sub === 'fixed') {
-      syncBlockSettingsUI();
       renderFixedBlockUI();
     }
   }
@@ -963,6 +1158,7 @@
       currentGymData.cutoffEnabled = isOn;
       currentGymData.cutoffHours = hours;
       syncBlockSettingsUI();
+      renderFixedStatusSummary();
       if (!silent) alert(isOn ? `수업 ${hours}시간 전 예약 마감이 적용되었습니다.` : "예약 마감 시간 설정이 저장되었습니다. (현재 비활성 상태)");
     } catch (err) {
       alert("설정 저장 실패");
@@ -1074,7 +1270,7 @@
     }
   }
 
-  // 🌟 고정 차단 설정 UI & 저장 🌟
+  // 🌟 고정 차단 설정 UI & 저장 (월~일 순서로 달력과 통일) 🌟
   function renderFixedBlockUI() {
     const dayGrid = document.getElementById("fixed-weekday-grid");
     const timeGrid = document.getElementById("fixed-time-grid");
@@ -1084,18 +1280,17 @@
     fixedSelectedDays = new Set(savedDays);
     fixedSelectedTimes = new Set(savedTimes);
 
-    const dayLabels = ["일", "월", "화", "수", "목", "금", "토"];
     dayGrid.innerHTML = "";
-    dayLabels.forEach((label, idx) => {
+    monFirstWeekdays.forEach(w => {
       const chip = document.createElement("div");
-      chip.className = `weekday-chip ${fixedSelectedDays.has(idx) ? 'selected' : ''}`;
-      chip.innerText = label;
+      chip.className = `weekday-chip ${fixedSelectedDays.has(w.dayIdx) ? 'selected' : ''}`;
+      chip.innerText = w.label;
       chip.onclick = () => {
-        if (fixedSelectedDays.has(idx)) {
-          fixedSelectedDays.delete(idx);
+        if (fixedSelectedDays.has(w.dayIdx)) {
+          fixedSelectedDays.delete(w.dayIdx);
           chip.classList.remove("selected");
         } else {
-          fixedSelectedDays.add(idx);
+          fixedSelectedDays.add(w.dayIdx);
           chip.classList.add("selected");
         }
       };
@@ -1119,9 +1314,29 @@
       });
       currentGymData.fixedClosedDays = daysArr;
       currentGymData.fixedClosedTimes = timesArr;
-      alert("고정 차단 설정이 저장되었습니다.\n(회원 예약 화면에 즉시 반영됩니다)");
+      renderFixedStatusSummary();
+      alert("고정 차단 설정이 저장되었습니다.\n(해제 전까지 모든 요일과 회원 예약 화면에 동일하게 적용됩니다)");
     } catch (err) {
       alert("고정 차단 저장 실패");
+    }
+  }
+
+  async function clearAllFixedBlocks() {
+    if (!confirm("설정된 정기 휴무 요일과 매일 고정 차단 시간을 모두 해제하시겠습니까?")) return;
+    fixedSelectedDays.clear();
+    fixedSelectedTimes.clear();
+    try {
+      await db.collection("settings").doc(currentGymId).update({
+        fixedClosedDays: [],
+        fixedClosedTimes: []
+      });
+      currentGymData.fixedClosedDays = [];
+      currentGymData.fixedClosedTimes = [];
+      renderFixedBlockUI();
+      renderFixedStatusSummary();
+      alert("고정 차단이 모두 해제되었습니다.");
+    } catch (err) {
+      alert("해제 실패");
     }
   }
 
@@ -1228,17 +1443,58 @@
     } catch (err) { list.innerHTML = "조회 실패"; }
   }
 
+  // 🌟 트레이너 일정 확인 (해당 날짜의 고정 차단 내역까지 실시간 표시) 🌟
   async function loadTrainerSchedule() {
     if (!trainerSelectedDate) return;
-    document.getElementById("disp-trainer-date").innerText = trainerSelectedDate;
+    const parts = trainerSelectedDate.split('-').map(Number);
+    const dayOfWeek = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+    const dayName = dayNamesKo[dayOfWeek];
+
+    document.getElementById("disp-trainer-date").innerText = `${trainerSelectedDate} (${dayName})`;
     const list = document.getElementById("trainer-schedule-list"); list.innerHTML = "조회 중...";
     const btnBatch = document.getElementById("btn-batch-gcal");
     const btnUnblock = document.getElementById("btn-batch-unblock");
     
     try {
       const snap = await db.collection("reservations").where("gymId", "==", currentGymId).where("date", "==", trainerSelectedDate).where("status", "==", "예약완료").get();
+      list.innerHTML = "";
+
+      // 1) 이 날짜에 적용 중인 고정 차단 내역을 맨 위에 실시간 카드 표시
+      const closedDays = (currentGymData && Array.isArray(currentGymData.fixedClosedDays)) ? currentGymData.fixedClosedDays : [];
+      const closedTimes = (currentGymData && Array.isArray(currentGymData.fixedClosedTimes)) ? currentGymData.fixedClosedTimes : [];
+      const isFixedDayClosed = closedDays.includes(dayOfWeek);
+
+      if (isFixedDayClosed) {
+        const fixedCard = document.createElement("div");
+        fixedCard.className = "fixed-schedule-card";
+        fixedCard.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="font-size:14px; color:#dc2626;">🔒 정기 휴무일 (매주 ${dayName}요일 고정 차단)</strong>
+            <button type="button" onclick="switchCalendarSubTab('fixed')" style="width:auto; padding:4px 10px; font-size:11px; background:#fff; color:#c2410c; border:1px solid #fdba74;">해제/수정</button>
+          </div>
+          <div style="font-size:12px; color:#9a3412;">회원 예약 화면에서 이 요일 전체 시간이 마감 처리됩니다.</div>
+        `;
+        list.appendChild(fixedCard);
+      } else if (closedTimes.length > 0) {
+        const fixedCard = document.createElement("div");
+        fixedCard.className = "fixed-schedule-card";
+        fixedCard.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="font-size:13px; color:#c2410c;">🔒 매일 고정 차단 적용 시간</strong>
+            <button type="button" onclick="switchCalendarSubTab('fixed')" style="width:auto; padding:4px 10px; font-size:11px; background:#fff; color:#c2410c; border:1px solid #fdba74;">해제/수정</button>
+          </div>
+          <div style="font-size:13px; font-weight:800; color:#7c2d12; margin-bottom:2px;">${closedTimes.join(", ")}</div>
+          <div style="font-size:11px; color:#9a3412;">고정 차단을 풀기 전까지 모든 요일에 동일하게 회원 예약이 마감됩니다.</div>
+        `;
+        list.appendChild(fixedCard);
+      }
+
+      // 2) 실제 예약 및 실시간 차단 내역 표시
       if (snap.empty) { 
-        list.innerHTML = "<p style='text-align:center;'>일정이 없습니다.</p>"; 
+        const emptyP = document.createElement("p");
+        emptyP.style = "text-align:center; color:var(--sub-text); font-size:13px; padding:12px 0;";
+        emptyP.innerText = "예약된 수업이 없습니다.";
+        list.appendChild(emptyP);
         btnBatch.style.display = "none";
         btnUnblock.style.display = "none";
         currentDaySchedules = [];
@@ -1258,7 +1514,6 @@
         btnUnblock.style.display = "none";
       }
       
-      list.innerHTML = "";
       schedules.forEach(s => {
         const isSelf = (s.memberId === "admin-self-booking");
         const badgeTxt = isSelf ? "일정 차단" : "예약됨";
@@ -1289,6 +1544,8 @@
       await Promise.all(blocks.map(b => db.collection("reservations").doc(b.id).update({ status: "취소", updatedAt: nowIso })));
       alert(`${blocks.length}건의 차단 일정이 일괄 해제되었습니다.`);
       loadTrainerSchedule();
+      const st = calendarViewState["trainer-calendar-strip"];
+      if (st) loadMonthScheduleDots("trainer-calendar-strip", st.year, st.month);
     } catch (err) {
       alert("일괄 해제 중 오류가 발생했습니다.");
     }
@@ -1350,6 +1607,8 @@
         if (mDoc.exists) await db.collection("members").doc(mId).update({ remainingSessions: (mDoc.data().remainingSessions || 0) + 1 });
       }
       alert("일정이 취소되었습니다."); loadTrainerSchedule(); loadHallOfFame();
+      const st = calendarViewState["trainer-calendar-strip"];
+      if (st) loadMonthScheduleDots("trainer-calendar-strip", st.year, st.month);
     } catch (err) { alert("취소 중 오류"); }
   }
 
@@ -1397,6 +1656,19 @@
     const mId = document.getElementById("proxy-member-id").value;
     if (!mId) return alert("대리 예약할 회원을 먼저 검색해서 선택해 주세요.");
     const targetM = allMembersData.find(m => m.id === mId);
+    if (!targetM) return alert("회원 정보를 찾을 수 없습니다.");
+    if (!confirm(`[${targetM.name}] ${date} ${time} 대리 예약 진행 시 횟수가 1회 즉시 차감됩니다.`)) return;
+
+    try {
+      await db.collection("reservations").add({ gymId: currentGymId, memberId: targetM.id, memberName: targetM.name, phone: targetM.phone, date: date, time: time, condition: "트레이너 대리 예약", trainer: currentGymData.name, status: "예약완료", createdAt: new Date().toISOString() });
+      await db.collection("members").doc(targetM.id).update({ remainingSessions: targetM.remainingSessions - 1, lastBookingDate: date });
+      alert("대리 예약 확정(차감됨)"); 
+      loadUnbookedMembers(); 
+      loadTrainerSelfSlots(date);
+      loadHallOfFame(); 
+      document.getElementById("proxy-member-search").value = "";
+      document.getElementById("proxy-member-id").value = "";
+    } catch (err) { alert("오류발 === mId);
     if (!targetM) return alert("회원 정보를 찾을 수 없습니다.");
     if (!confirm(`[${targetM.name}] ${date} ${time} 대리 예약 진행 시 횟수가 1회 즉시 차감됩니다.`)) return;
 
