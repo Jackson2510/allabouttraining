@@ -131,9 +131,22 @@
     .quick-select-btn { padding: 8px 4px; font-size: 12px; font-weight: 700; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 6px; cursor: pointer; }
     .quick-select-btn:hover { background: #dbeafe; }
     .quick-select-btn.reset { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
-    .weekday-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 16px; }
-    .weekday-chip { padding: 10px 0; text-align: center; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; background: #fff; color: var(--text); user-select: none; }
-    .weekday-chip.selected { background: #ef4444; color: #fff; border-color: #ef4444; }
+    .quick-select-btn.offday { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+    .weekday-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 14px; }
+    .weekday-tab-btn { padding: 8px 2px; text-align: center; border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer; background: #fff; color: var(--text); user-select: none; transition: 0.15s; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .weekday-tab-btn .w-name { font-size: 13px; font-weight: 800; }
+    .weekday-tab-btn .w-stat { font-size: 10px; font-weight: 700; color: #64748b; }
+    .weekday-tab-btn.has-partial { background: #fff7ed; border-color: #fdba74; }
+    .weekday-tab-btn.has-partial .w-stat { color: #c2410c; }
+    .weekday-tab-btn.is-off { background: #fef2f2; border-color: #fca5a5; }
+    .weekday-tab-btn.is-off .w-stat { color: #dc2626; }
+    .weekday-tab-btn.editing { background: #0f172a !important; border-color: #0f172a !important; color: #fff !important; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.25); }
+    .weekday-tab-btn.editing .w-stat { color: #fde047 !important; }
+    .copy-day-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+    .copy-pills { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 8px 0 10px; }
+    .copy-pill { padding: 7px 0; text-align: center; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; font-weight: 700; background: #fff; cursor: pointer; user-select: none; }
+    .copy-pill.selected { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .copy-pill.current { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -376,20 +389,36 @@
         <button type="button" id="btn-submit-batch-block" onclick="submitBatchBlock()" disabled>차단할 시간을 선택하세요</button>
       </div>
 
-      <!-- 3) 고정 차단 패널 (매주 휴무 요일 + 매일 고정 차단 시간) -->
+      <!-- 3) 요일별 고정 차단 + 복사 패널 -->
       <div id="cal-panel-fixed" style="display: none;">
-        <div class="info-banner">🔒 수업을 할 수 없는 시간을 미리 닫아두세요. 설정한 요일과 시간은 해제하기 전까지 모든 날짜·요일에 동일하게 회원 예약이 마감됩니다.</div>
+        <div class="info-banner">🔒 요일을 선택하고 그 요일에 닫을 시간만 체크하세요. 요일마다 다르게 설정하거나, 다른 요일로 복사할 수 있습니다.</div>
         
-        <label>매주 정기 휴무 요일 선택 (체크 시 해당 요일 전체 마감)</label>
+        <label>1. 설정할 요일 선택 (각 요일별 상태 실시간 표시)</label>
         <div class="weekday-grid" id="fixed-weekday-grid"></div>
 
-        <label>매일 고정 차단 시간 선택 (해제 전까지 모든 요일 동일 적용)</label>
-        <div style="font-size: 11px; color: var(--sub-text); margin-bottom: 8px;">※ 최근예약 및 구글 캘린더에 중복 등록되지 않으며, 대리예약에서는 예외 예약이 가능합니다.</div>
+        <label id="fixed-active-day-label" style="color: #0f172a; font-size: 14px; font-weight: 800; margin-bottom: 8px;">2. [월요일] 고정 차단 시간 설정</label>
+        <div class="quick-select-bar">
+          <button type="button" class="quick-select-btn" onclick="quickSelectFixedDay('morning')">오전 닫기</button>
+          <button type="button" class="quick-select-btn" onclick="quickSelectFixedDay('evening')">오후 닫기</button>
+          <button type="button" class="quick-select-btn offday" onclick="quickSelectFixedDay('all')">종일 휴무</button>
+          <button type="button" class="quick-select-btn reset" onclick="quickSelectFixedDay('clear')">전체 오픈</button>
+        </div>
+        <div style="font-size: 11px; color: var(--sub-text); margin-bottom: 8px;">※ 체크한 시간 버튼만 정확히 마감됩니다. (최근예약·구글캘린더 미중복 / 대리예약 예외 허용)</div>
         <div class="grid-times" id="fixed-time-grid"></div>
 
+        <div class="copy-day-box">
+          <div id="copy-day-title" style="font-size: 12px; font-weight: 800; color: #334155;">📋 현재 [월요일] 시간 설정을 다른 요일에 복사</div>
+          <div class="copy-pills" id="fixed-copy-pills"></div>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" onclick="applyCopyFixedDay()" style="flex: 2; padding: 9px; font-size: 12px; background: #2563eb;">선택 요일에 복사 적용</button>
+            <button type="button" onclick="selectWeekdayCopyPreset('weekdays')" class="sub-btn" style="flex: 1; margin: 0; padding: 9px 4px; font-size: 11px;">평일 선택</button>
+            <button type="button" onclick="selectWeekdayCopyPreset('all')" class="sub-btn" style="flex: 1; margin: 0; padding: 9px 4px; font-size: 11px;">전체 선택</button>
+          </div>
+        </div>
+
         <div style="display: flex; gap: 8px;">
-          <button type="button" onclick="saveFixedBlockSettings()" style="flex: 2; background: #0f172a;">🔒 고정 차단 설정 저장</button>
-          <button type="button" onclick="clearAllFixedBlocks()" class="danger-btn" style="flex: 1;">전체 해제</button>
+          <button type="button" onclick="saveFixedBlockSettings()" style="flex: 2; background: #0f172a;">🔒 요일별 고정 차단 저장</button>
+          <button type="button" onclick="clearAllFixedBlocks()" class="danger-btn" style="flex: 1;">전체 초기화</button>
         </div>
       </div>
     </div>
@@ -483,8 +512,9 @@
   let blockSelectedDate = null;
   let blockExistingBookedTimes = [];
   let selectedBlockTimes = new Set();
-  let fixedSelectedDays = new Set();
-  let fixedSelectedTimes = new Set();
+  let activeFixedDay = "1";
+  let fixedDraftSchedule = { "0": new Set(), "1": new Set(), "2": new Set(), "3": new Set(), "4": new Set(), "5": new Set(), "6": new Set() };
+  let copyTargetDays = new Set();
 
   const morningTimes = ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00"];
   const eveningTimes = ["16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"];
@@ -584,21 +614,36 @@
     return overlap;
   }
 
-  function getFixedClosedTimesSetForDate(dateStr) {
-    const set = new Set();
-    if (!currentGymData) return set;
-    const closedDays = Array.isArray(currentGymData.fixedClosedDays) ? currentGymData.fixedClosedDays : [];
-    const closedTimes = Array.isArray(currentGymData.fixedClosedTimes) ? currentGymData.fixedClosedTimes : [];
-    const parts = dateStr.split('-').map(Number);
-    const dayOfWeek = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
-    if (closedDays.includes(dayOfWeek)) {
-      allTimes.forEach(t => set.add(t));
-      return set;
+  // 요일별 고정 차단 정규화 (기존 설정 하위 호환 포함)
+  function getNormalizedWeeklySchedule() {
+    const result = { "0": [], "1": [], "2": [], "3": [], "4": [], "5": [], "6": [] };
+    if (!currentGymData) return result;
+    if (currentGymData.fixedWeeklySchedule && typeof currentGymData.fixedWeeklySchedule === "object") {
+      Object.keys(result).forEach(k => {
+        const arr = currentGymData.fixedWeeklySchedule[k];
+        result[k] = Array.isArray(arr) ? arr.filter(t => allTimes.includes(t)) : [];
+      });
+      return result;
     }
-    closedTimes.forEach(t => {
-      getOverlapTimes(t).forEach(ot => set.add(ot));
+    const legacyDays = Array.isArray(currentGymData.fixedClosedDays) ? currentGymData.fixedClosedDays : [];
+    const legacyTimes = Array.isArray(currentGymData.fixedClosedTimes) ? currentGymData.fixedClosedTimes : [];
+    Object.keys(result).forEach(k => {
+      if (legacyDays.includes(Number(k))) result[k] = [...allTimes];
+      else result[k] = legacyTimes.filter(t => allTimes.includes(t));
     });
-    return set;
+    return result;
+  }
+
+  function isDayAllClosed(dayIdx) {
+    const arr = getNormalizedWeeklySchedule()[String(dayIdx)] || [];
+    return allTimes.every(t => arr.includes(t));
+  }
+
+  function getFixedClosedTimesSetForDate(dateStr) {
+    if (!currentGymData || !dateStr) return new Set();
+    const parts = dateStr.split('-').map(Number);
+    const dow = String(new Date(parts[0], parts[1] - 1, parts[2]).getDay());
+    return new Set(getNormalizedWeeklySchedule()[dow] || []);
   }
 
   function getCutoffBlockedSetForDate(dateStr) {
@@ -622,23 +667,35 @@
     const box = document.getElementById("fixed-status-summary-bar");
     if (!box || !currentGymData) return;
 
-    const closedDays = Array.isArray(currentGymData.fixedClosedDays) ? currentGymData.fixedClosedDays : [];
-    const closedTimes = Array.isArray(currentGymData.fixedClosedTimes) ? currentGymData.fixedClosedTimes : [];
+    const sched = getNormalizedWeeklySchedule();
     const isCutoffOn = Boolean(currentGymData.cutoffEnabled);
     const cutoffHours = Number(currentGymData.cutoffHours) || 3;
 
-    // 월~일 순서로 정기 휴무 요일 표시
-    const orderedDayLabels = monFirstWeekdays
-      .filter(d => closedDays.includes(d.dayIdx))
-      .map(d => `${d.label}요일`);
+    const fullOffDays = [];
+    const partialMap = new Map();
+    monFirstWeekdays.forEach(w => {
+      const arr = sched[String(w.dayIdx)] || [];
+      if (arr.length === 0) return;
+      if (allTimes.every(t => arr.includes(t))) {
+        fullOffDays.push(w.label);
+      } else {
+        const key = [...arr].sort().join(", ");
+        if (!partialMap.has(key)) partialMap.set(key, []);
+        partialMap.get(key).push(w.label);
+      }
+    });
 
-    const dayText = orderedDayLabels.length > 0
-      ? `<strong style="color:#dc2626;">매주 ${orderedDayLabels.join(", ")} 전체 휴무</strong>`
-      : `<span style="color:#64748b;">없음</span>`;
-
-    const timeText = closedTimes.length > 0
-      ? `<strong style="color:#c2410c;">${closedTimes.join(", ")}</strong> <span style="font-size:11px; color:#9a3412;">(모든 요일 동일 적용)</span>`
-      : `<span style="color:#64748b;">없음</span>`;
+    let rowsHtml = "";
+    if (fullOffDays.length > 0) {
+      rowsHtml += `<div>• 정기 휴무: <strong style="color:#dc2626;">매주 ${fullOffDays.join("·")}요일 전체 휴무</strong></div>`;
+    }
+    partialMap.forEach((daysList, timeStr) => {
+      const dayTitle = daysList.length === 7 ? "매일" : `${daysList.join("·")}`;
+      rowsHtml += `<div>• ${dayTitle} 차단: <strong style="color:#c2410c;">${timeStr}</strong></div>`;
+    });
+    if (!rowsHtml) {
+      rowsHtml = `<div>• 요일별 고정 차단: <span style="color:#64748b;">없음 (모든 요일 정상 오픈)</span></div>`;
+    }
 
     const cutoffText = isCutoffOn
       ? `<strong style="color:#2563eb;">수업 ${cutoffHours}시간 전 자동 마감</strong>`
@@ -649,8 +706,7 @@
         <span style="font-weight:800; color:#9a3412;">📌 현재 적용 중인 고정 차단 현황 (실시간)</span>
         <span onclick="switchCalendarSubTab('fixed')" style="font-size:11px; font-weight:700; color:#2563eb; cursor:pointer; text-decoration:underline;">수정/해제</span>
       </div>
-      <div>• 정기 휴무 요일: ${dayText}</div>
-      <div>• 매일 고정 차단: ${timeText}</div>
+      ${rowsHtml}
       <div>• 예약 마감 시간: ${cutoffText}</div>
     `;
   }
@@ -827,7 +883,7 @@
       grid.appendChild(empty);
     }
 
-    const closedDays = (currentGymData && Array.isArray(currentGymData.fixedClosedDays)) ? currentGymData.fixedClosedDays : [];
+
     const isCurrentMonth = (year === todayYear && month === todayMonth);
     const defaultSelectDay = isCurrentMonth ? todayDate : 1;
     let defaultBtn = null;
@@ -841,7 +897,7 @@
       const dow = d.getDay();
 
       const holidayName = holidays[dateStr] || holidays[shortDate];
-      const isFixedClosedDay = closedDays.includes(dow);
+      const isFixedClosedDay = isDayAllClosed(dow);
       const isToday = (isCurrentMonth && i === todayDate);
 
       let colorClass = "";
@@ -973,8 +1029,7 @@
       // 안내 배너 표시
       const parts = selectedDate.split('-').map(Number);
       const dayOfWeek = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
-      const closedDays = Array.isArray(currentGymData.fixedClosedDays) ? currentGymData.fixedClosedDays : [];
-      if (closedDays.includes(dayOfWeek)) {
+      if (isDayAllClosed(dayOfWeek)) {
         noticeEl.style.display = "block";
         noticeEl.innerText = "🔒 정기 휴무일입니다. 다른 날짜를 선택해 주세요.";
       } else if (currentGymData.cutoffEnabled && Number(currentGymData.cutoffHours) > 0) {
@@ -1089,7 +1144,7 @@
   }
 
   // 🌟 캘린더 내부 3단 서브 카테고리 전환 🌟
-  async function switchCalendarSubTab(sub) {
+  async function switchCalendarSubTab(sub, targetDayIdx) {
     document.getElementById("cal-sub-btn-view").classList.toggle("active", sub === 'view');
     document.getElementById("cal-sub-btn-realtime").classList.toggle("active", sub === 'realtime');
     document.getElementById("cal-sub-btn-fixed").classList.toggle("active", sub === 'fixed');
@@ -1115,6 +1170,8 @@
     } else if (sub === 'realtime') {
       renderMonthCalendar("trainer-block-cal-strip", false);
     } else if (sub === 'fixed') {
+      if (targetDayIdx !== undefined && targetDayIdx !== null) activeFixedDay = String(targetDayIdx);
+      initFixedDraftFromData();
       renderFixedBlockUI();
     }
   }
@@ -1270,73 +1327,167 @@
     }
   }
 
-  // 🌟 고정 차단 설정 UI & 저장 (월~일 순서로 달력과 통일) 🌟
+  // 🌟 요일별 고정 차단 + 복사 UI & 저장 🌟
+  function initFixedDraftFromData() {
+    const sched = getNormalizedWeeklySchedule();
+    Object.keys(fixedDraftSchedule).forEach(k => {
+      fixedDraftSchedule[k] = new Set(sched[k] || []);
+    });
+    copyTargetDays.clear();
+  }
+
   function renderFixedBlockUI() {
     const dayGrid = document.getElementById("fixed-weekday-grid");
     const timeGrid = document.getElementById("fixed-time-grid");
-
-    const savedDays = Array.isArray(currentGymData.fixedClosedDays) ? currentGymData.fixedClosedDays : [];
-    const savedTimes = Array.isArray(currentGymData.fixedClosedTimes) ? currentGymData.fixedClosedTimes : [];
-    fixedSelectedDays = new Set(savedDays);
-    fixedSelectedTimes = new Set(savedTimes);
+    const activeName = dayNamesKo[Number(activeFixedDay)];
+    document.getElementById("fixed-active-day-label").innerText = `2. [${activeName}요일] 고정 차단 시간 설정`;
+    document.getElementById("copy-day-title").innerText = `📋 현재 [${activeName}요일] 시간 설정을 다른 요일에 복사`;
 
     dayGrid.innerHTML = "";
     monFirstWeekdays.forEach(w => {
-      const chip = document.createElement("div");
-      chip.className = `weekday-chip ${fixedSelectedDays.has(w.dayIdx) ? 'selected' : ''}`;
-      chip.innerText = w.label;
-      chip.onclick = () => {
-        if (fixedSelectedDays.has(w.dayIdx)) {
-          fixedSelectedDays.delete(w.dayIdx);
-          chip.classList.remove("selected");
-        } else {
-          fixedSelectedDays.add(w.dayIdx);
-          chip.classList.add("selected");
-        }
+      const key = String(w.dayIdx);
+      const set = fixedDraftSchedule[key];
+      const isOff = allTimes.every(t => set.has(t));
+      const statText = isOff ? "휴무" : (set.size > 0 ? `${set.size}개` : "오픈");
+      const btn = document.createElement("div");
+      btn.className = `weekday-tab-btn ${isOff ? 'is-off' : (set.size > 0 ? 'has-partial' : '')} ${activeFixedDay === key ? 'editing' : ''}`;
+      btn.innerHTML = `<span class="w-name">${w.label}</span><span class="w-stat">${statText}</span>`;
+      btn.onclick = () => {
+        activeFixedDay = key;
+        copyTargetDays.delete(key);
+        renderFixedBlockUI();
       };
-      dayGrid.appendChild(chip);
+      dayGrid.appendChild(btn);
     });
 
-    drawTimeGrid(timeGrid, [], null, {
+    drawTimeGrid(timeGrid, [], () => renderFixedWeekdayBadgesOnly(), {
       multiSelect: true,
-      selectedSet: fixedSelectedTimes
+      selectedSet: fixedDraftSchedule[activeFixedDay]
+    });
+    renderCopyDayPills();
+  }
+
+  function renderFixedWeekdayBadgesOnly() {
+    const dayGrid = document.getElementById("fixed-weekday-grid");
+    const btns = dayGrid.querySelectorAll(".weekday-tab-btn");
+    monFirstWeekdays.forEach((w, idx) => {
+      const btn = btns[idx];
+      if (!btn) return;
+      const key = String(w.dayIdx);
+      const set = fixedDraftSchedule[key];
+      const isOff = allTimes.every(t => set.has(t));
+      btn.className = `weekday-tab-btn ${isOff ? 'is-off' : (set.size > 0 ? 'has-partial' : '')} ${activeFixedDay === key ? 'editing' : ''}`;
+      btn.querySelector(".w-stat").innerText = isOff ? "휴무" : (set.size > 0 ? `${set.size}개` : "오픈");
     });
   }
 
+  function quickSelectFixedDay(type) {
+    const set = fixedDraftSchedule[activeFixedDay];
+    if (type === 'clear') {
+      set.clear();
+    } else if (type === 'all') {
+      allTimes.forEach(t => set.add(t));
+    } else if (type === 'morning') {
+      morningTimes.forEach(t => set.add(t));
+    } else if (type === 'evening') {
+      eveningTimes.forEach(t => set.add(t));
+    }
+    renderFixedBlockUI();
+  }
+
+  function renderCopyDayPills() {
+    const container = document.getElementById("fixed-copy-pills");
+    container.innerHTML = "";
+    monFirstWeekdays.forEach(w => {
+      const key = String(w.dayIdx);
+      const isCur = (key === activeFixedDay);
+      const pill = document.createElement("div");
+      pill.className = `copy-pill ${isCur ? 'current' : (copyTargetDays.has(key) ? 'selected' : '')}`;
+      pill.innerText = w.label;
+      if (!isCur) {
+        pill.onclick = () => {
+          if (copyTargetDays.has(key)) {
+            copyTargetDays.delete(key);
+            pill.classList.remove("selected");
+          } else {
+            copyTargetDays.add(key);
+            pill.classList.add("selected");
+          }
+        };
+      }
+      container.appendChild(pill);
+    });
+  }
+
+  function selectWeekdayCopyPreset(preset) {
+    copyTargetDays.clear();
+    const targets = preset === 'weekdays' ? ["1", "2", "3", "4", "5"] : ["0", "1", "2", "3", "4", "5", "6"];
+    targets.forEach(k => {
+      if (k !== activeFixedDay) copyTargetDays.add(k);
+    });
+    renderCopyDayPills();
+  }
+
+  function applyCopyFixedDay() {
+    if (copyTargetDays.size === 0) return alert("복사할 대상 요일을 먼저 선택해 주세요.");
+    const sourceTimes = Array.from(fixedDraftSchedule[activeFixedDay]);
+    const copiedLabels = [];
+    monFirstWeekdays.forEach(w => {
+      const key = String(w.dayIdx);
+      if (copyTargetDays.has(key)) {
+        fixedDraftSchedule[key] = new Set(sourceTimes);
+        copiedLabels.push(w.label);
+      }
+    });
+    copyTargetDays.clear();
+    renderFixedBlockUI();
+    alert(`[${dayNamesKo[Number(activeFixedDay)]}요일] 설정이 ${copiedLabels.join("·")}요일에 복사되었습니다.\n하단의 [요일별 고정 차단 저장] 버튼을 눌러야 최종 반영됩니다.`);
+  }
+
   async function saveFixedBlockSettings() {
-    const daysArr = Array.from(fixedSelectedDays).sort((a, b) => a - b);
-    const timesArr = Array.from(fixedSelectedTimes).sort();
+    const weeklyObj = {};
+    const fullOffDays = [];
+    Object.keys(fixedDraftSchedule).forEach(k => {
+      const arr = Array.from(fixedDraftSchedule[k]).sort();
+      weeklyObj[k] = arr;
+      if (allTimes.every(t => arr.includes(t))) fullOffDays.push(Number(k));
+    });
 
     try {
       await db.collection("settings").doc(currentGymId).update({
-        fixedClosedDays: daysArr,
-        fixedClosedTimes: timesArr
+        fixedWeeklySchedule: weeklyObj,
+        fixedClosedDays: fullOffDays.sort((a, b) => a - b),
+        fixedClosedTimes: []
       });
-      currentGymData.fixedClosedDays = daysArr;
-      currentGymData.fixedClosedTimes = timesArr;
+      currentGymData.fixedWeeklySchedule = weeklyObj;
+      currentGymData.fixedClosedDays = fullOffDays.sort((a, b) => a - b);
+      currentGymData.fixedClosedTimes = [];
       renderFixedStatusSummary();
-      alert("고정 차단 설정이 저장되었습니다.\n(해제 전까지 모든 요일과 회원 예약 화면에 동일하게 적용됩니다)");
+      alert("요일별 고정 차단 설정이 저장되었습니다.\n(회원 예약 화면과 캘린더에 즉시 반영됩니다)");
     } catch (err) {
       alert("고정 차단 저장 실패");
     }
   }
 
   async function clearAllFixedBlocks() {
-    if (!confirm("설정된 정기 휴무 요일과 매일 고정 차단 시간을 모두 해제하시겠습니까?")) return;
-    fixedSelectedDays.clear();
-    fixedSelectedTimes.clear();
+    if (!confirm("월~일 모든 요일의 고정 차단 설정을 전부 초기화(전체 오픈) 하시겠습니까?")) return;
+    const emptyWeekly = { "0": [], "1": [], "2": [], "3": [], "4": [], "5": [], "6": [] };
+    Object.keys(fixedDraftSchedule).forEach(k => fixedDraftSchedule[k].clear());
+    copyTargetDays.clear();
     try {
       await db.collection("settings").doc(currentGymId).update({
+        fixedWeeklySchedule: emptyWeekly,
         fixedClosedDays: [],
         fixedClosedTimes: []
       });
+      currentGymData.fixedWeeklySchedule = emptyWeekly;
       currentGymData.fixedClosedDays = [];
       currentGymData.fixedClosedTimes = [];
       renderFixedBlockUI();
       renderFixedStatusSummary();
-      alert("고정 차단이 모두 해제되었습니다.");
+      alert("모든 요일의 고정 차단이 초기화되었습니다.");
     } catch (err) {
-      alert("해제 실패");
+      alert("초기화 실패");
     }
   }
 
@@ -1459,32 +1610,31 @@
       const snap = await db.collection("reservations").where("gymId", "==", currentGymId).where("date", "==", trainerSelectedDate).where("status", "==", "예약완료").get();
       list.innerHTML = "";
 
-      // 1) 이 날짜에 적용 중인 고정 차단 내역을 맨 위에 실시간 카드 표시
-      const closedDays = (currentGymData && Array.isArray(currentGymData.fixedClosedDays)) ? currentGymData.fixedClosedDays : [];
-      const closedTimes = (currentGymData && Array.isArray(currentGymData.fixedClosedTimes)) ? currentGymData.fixedClosedTimes : [];
-      const isFixedDayClosed = closedDays.includes(dayOfWeek);
+      // 1) 이 날짜(요일)에 적용 중인 고정 차단 내역을 맨 위에 실시간 카드 표시
+      const dayFixedTimes = (getNormalizedWeeklySchedule()[String(dayOfWeek)] || []);
+      const isFixedDayClosed = allTimes.every(t => dayFixedTimes.includes(t));
 
       if (isFixedDayClosed) {
         const fixedCard = document.createElement("div");
         fixedCard.className = "fixed-schedule-card";
         fixedCard.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <strong style="font-size:14px; color:#dc2626;">🔒 정기 휴무일 (매주 ${dayName}요일 고정 차단)</strong>
-            <button type="button" onclick="switchCalendarSubTab('fixed')" style="width:auto; padding:4px 10px; font-size:11px; background:#fff; color:#c2410c; border:1px solid #fdba74;">해제/수정</button>
+            <strong style="font-size:14px; color:#dc2626;">🔒 정기 휴무일 (매주 ${dayName}요일 전체 휴무)</strong>
+            <button type="button" onclick="switchCalendarSubTab('fixed', ${dayOfWeek})" style="width:auto; padding:4px 10px; font-size:11px; background:#fff; color:#c2410c; border:1px solid #fdba74;">수정/해제</button>
           </div>
-          <div style="font-size:12px; color:#9a3412;">회원 예약 화면에서 이 요일 전체 시간이 마감 처리됩니다.</div>
+          <div style="font-size:12px; color:#9a3412;">회원 예약 화면에서 매주 ${dayName}요일 전체 시간이 마감 처리됩니다.</div>
         `;
         list.appendChild(fixedCard);
-      } else if (closedTimes.length > 0) {
+      } else if (dayFixedTimes.length > 0) {
         const fixedCard = document.createElement("div");
         fixedCard.className = "fixed-schedule-card";
         fixedCard.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <strong style="font-size:13px; color:#c2410c;">🔒 매일 고정 차단 적용 시간</strong>
-            <button type="button" onclick="switchCalendarSubTab('fixed')" style="width:auto; padding:4px 10px; font-size:11px; background:#fff; color:#c2410c; border:1px solid #fdba74;">해제/수정</button>
+            <strong style="font-size:13px; color:#c2410c;">🔒 매주 ${dayName}요일 고정 차단 시간 (${dayFixedTimes.length}개)</strong>
+            <button type="button" onclick="switchCalendarSubTab('fixed', ${dayOfWeek})" style="width:auto; padding:4px 10px; font-size:11px; background:#fff; color:#c2410c; border:1px solid #fdba74;">수정/해제</button>
           </div>
-          <div style="font-size:13px; font-weight:800; color:#7c2d12; margin-bottom:2px;">${closedTimes.join(", ")}</div>
-          <div style="font-size:11px; color:#9a3412;">고정 차단을 풀기 전까지 모든 요일에 동일하게 회원 예약이 마감됩니다.</div>
+          <div style="font-size:13px; font-weight:800; color:#7c2d12; margin-bottom:2px;">${[...dayFixedTimes].sort().join(", ")}</div>
+          <div style="font-size:11px; color:#9a3412;">해제 전까지 매주 ${dayName}요일 회원 예약 화면에서 자동 마감됩니다.</div>
         `;
         list.appendChild(fixedCard);
       }
