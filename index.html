@@ -1349,3 +1349,432 @@
     
     filtered.forEach(m => {
       let badgeClass = "";
+      let badgeStyle = "";
+      let cardStyle = "";
+      let alertText = "";
+      let shareMsg = `안녕하세요 ${m.name} 회원님! ${currentGymData.name}입니다. `;
+      
+      if (m.diffDays === 0) {
+        alertText = "오늘 수업입니다";
+        badgeStyle = "background:#fee2e2; color:#dc2626;"; 
+        cardStyle = "background:#fef08a; border: 2px solid #facc15;"; 
+        shareMsg += `오늘 예약된 수업이 있습니다. 이따 뵙겠습니다 ^^`;
+      } 
+      else if (m.diffDays < 0) {
+        const absDays = Math.abs(m.diffDays);
+        alertText = `${absDays}일 후 수업 예정되어 있습니다`;
+        badgeStyle = "background:#dbeafe; color:#1d4ed8;"; 
+        shareMsg += `${absDays}일 후 수업 예정되어 있습니다. 컨디션 관리 잘 하시고 뵙겠습니다 ^^`;
+      } 
+      else {
+        alertText = `마지막 수업으로부터 ${m.diffDays}일 지났습니다`;
+        if (m.diffDays >= 14) badgeClass = "badge-danger"; else if (m.diffDays >= 7) badgeClass = "badge-warn";
+        shareMsg += `마지막 수업 이후 ${m.diffDays}일이 지났습니다. 다음 운동 일정 확인차 연락드렸습니다 ^^`;
+      }
+
+      const card = document.createElement("div"); 
+      card.className = "card";
+      if (cardStyle) card.style = cardStyle; 
+      
+      card.innerHTML = `<div class="card-title"><span>${m.name} (${m.gender==='female'?'여':'남'})</span><span class="badge ${badgeClass}" style="${badgeStyle}">${alertText}</span></div>
+        <p style="font-size: 13px; color: var(--sub-text); margin-bottom: 10px;">잔여 <strong>${m.remainingSessions}</strong>회 / 만료: ${m.expireDate||'없음'}</p>
+        <div style="display: flex; gap: 4px;">
+          <button type="button" class="sub-btn" style="margin: 0; flex: 1; padding: 10px 0; font-size: 14px;" onclick="shareContact('${m.name}', '${m.phone}', '${shareMsg}')">공유하기</button>
+          <button type="button" class="sub-btn" style="margin: 0; flex: 1; padding: 10px 0; font-size: 14px; background: #e0e7ff; color: #1d4ed8;" onclick="editMemberInfo('${m.id}', '${m.name}', ${m.remainingSessions}, ${m.totalSessions}, '${m.goal || ''}', '${m.phone}', '${m.gender||'male'}', '${m.expireDate||''}')">정보수정</button>
+          <button type="button" class="sub-btn" style="margin: 0; flex: 0.5; padding: 10px 0; font-size: 14px; background: #fee2e2; color: #b91c1c;" onclick="deleteMember('${m.id}', '${m.name}')">삭제</button>
+        </div>`;
+      list.appendChild(card);
+    });
+  }
+
+  function shareContact(name, phone, text) {
+    if (navigator.share) {
+      navigator.share({ title: `[수업 안내] ${name} 회원님`, text: text }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(text).then(() => {
+        alert("문구가 복사되었습니다.");
+        window.location.href = `sms:${phone}?body=${encodeURIComponent(text)}`;
+      });
+    }
+  }
+
+  async function deleteMember(mId, mName) {
+    const inputPin = prompt(`정말 [${mName}] 회원을 삭제하시겠습니까?\n삭제하시려면 관리자 비밀번호를 입력해 주세요.`);
+    if (inputPin === null) return; 
+    if (inputPin !== currentGymData.pin) return alert("비밀번호 불일치");
+    try { await db.collection("members").doc(mId).delete(); alert("삭제 완료"); loadUnbookedMembers(); loadHallOfFame(); } catch (err) { alert("삭제 오류"); }
+  }
+
+  // 🌟 회원 데이터 불러오기 (한국 시간 시차 버그 완벽 해결) 🌟
+  async function loadUnbookedMembers() {
+    const list = document.getElementById("unbooked-members-list"); list.innerHTML = "조회 중...";
+    try {
+      const snap = await db.collection("members").where("gymId", "==", currentGymId).get();
+      
+      const today = new Date();
+      today.setHours(0, 0, 0, 0); 
+      
+      allMembersData = [];
+      snap.docs.forEach(doc => {
+        const m = doc.data(); 
+        if (m.role === 'trainer' || m.role === 'admin') return;
+        m.id = doc.id;
+        
+        let lastDate;
+        if (m.lastBookingDate) {
+          const parts = m.lastBookingDate.split('-');
+          lastDate = new Date(parts[0], parts[1] - 1, parts[2]);
+        } else {
+          lastDate = new Date(2026, 0, 1);
+        }
+        lastDate.setHours(0, 0, 0, 0);
+        
+        m.diffDays = Math.round((today - lastDate) / 86400000);
+        allMembersData.push(m);
+      });
+      
+      allMembersData.sort((a, b) => {
+        if (a.diffDays === 0 && b.diffDays !== 0) return -1;
+        if (b.diffDays === 0 && a.diffDays !== 0) return 1;
+        return b.diffDays - a.diffDays;
+      });
+      
+      filterMembers();
+    } catch (err) { list.innerHTML = "조회 실패"; }
+  }
+
+  // 🌟 트레이너 일정 확인 (해당 날짜의 고정 차단 내역까지 실시간 표시) 🌟
+  async function loadTrainerSchedule() {
+    if (!trainerSelectedDate) return;
+    const parts = trainerSelectedDate.split('-').map(Number);
+    const dayOfWeek = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+    const dayName = dayNamesKo[dayOfWeek];
+
+    document.getElementById("disp-trainer-date").innerText = `${trainerSelectedDate} (${dayName})`;
+    const list = document.getElementById("trainer-schedule-list"); list.innerHTML = "조회 중...";
+    const btnBatch = document.getElementById("btn-batch-gcal");
+    const btnUnblock = document.getElementById("btn-batch-unblock");
+    
+    try {
+      const snap = await db.collection("reservations").where("gymId", "==", currentGymId).where("date", "==", trainerSelectedDate).where("status", "==", "예약완료").get();
+      list.innerHTML = "";
+
+      // 1) 이 날짜에 적용 중인 고정 차단 내역을 맨 위에 실시간 카드 표시
+      const closedDays = (currentGymData && Array.isArray(currentGymData.fixedClosedDays)) ? currentGymData.fixedClosedDays : [];
+      const closedTimes = (currentGymData && Array.isArray(currentGymData.fixedClosedTimes)) ? currentGymData.fixedClosedTimes : [];
+      const isFixedDayClosed = closedDays.includes(dayOfWeek);
+
+      if (isFixedDayClosed) {
+        const fixedCard = document.createElement("div");
+        fixedCard.className = "fixed-schedule-card";
+        fixedCard.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="font-size:14px; color:#dc2626;">🔒 정기 휴무일 (매주 ${dayName}요일 고정 차단)</strong>
+            <button type="button" onclick="switchCalendarSubTab('fixed')" style="width:auto; padding:4px 10px; font-size:11px; background:#fff; color:#c2410c; border:1px solid #fdba74;">해제/수정</button>
+          </div>
+          <div style="font-size:12px; color:#9a3412;">회원 예약 화면에서 이 요일 전체 시간이 마감 처리됩니다.</div>
+        `;
+        list.appendChild(fixedCard);
+      } else if (closedTimes.length > 0) {
+        const fixedCard = document.createElement("div");
+        fixedCard.className = "fixed-schedule-card";
+        fixedCard.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="font-size:13px; color:#c2410c;">🔒 매일 고정 차단 적용 시간</strong>
+            <button type="button" onclick="switchCalendarSubTab('fixed')" style="width:auto; padding:4px 10px; font-size:11px; background:#fff; color:#c2410c; border:1px solid #fdba74;">해제/수정</button>
+          </div>
+          <div style="font-size:13px; font-weight:800; color:#7c2d12; margin-bottom:2px;">${closedTimes.join(", ")}</div>
+          <div style="font-size:11px; color:#9a3412;">고정 차단을 풀기 전까지 모든 요일에 동일하게 회원 예약이 마감됩니다.</div>
+        `;
+        list.appendChild(fixedCard);
+      }
+
+      // 2) 실제 예약 및 실시간 차단 내역 표시
+      if (snap.empty) { 
+        const emptyP = document.createElement("p");
+        emptyP.style = "text-align:center; color:var(--sub-text); font-size:13px; padding:12px 0;";
+        emptyP.innerText = "예약된 수업이 없습니다.";
+        list.appendChild(emptyP);
+        btnBatch.style.display = "none";
+        btnUnblock.style.display = "none";
+        currentDaySchedules = [];
+        return; 
+      }
+      const schedules = snap.docs.map(doc => ({id: doc.id, ...doc.data()}));
+      schedules.sort((a, b) => a.time.localeCompare(b.time));
+      
+      currentDaySchedules = schedules; 
+      btnBatch.style.display = "block";
+
+      const blockCount = schedules.filter(s => s.memberId === "admin-self-booking").length;
+      if (blockCount >= 2) {
+        btnUnblock.style.display = "block";
+        btnUnblock.innerText = `🔓 이 날짜의 차단 일정 ${blockCount}건 일괄 해제`;
+      } else {
+        btnUnblock.style.display = "none";
+      }
+      
+      schedules.forEach(s => {
+        const isSelf = (s.memberId === "admin-self-booking");
+        const badgeTxt = isSelf ? "일정 차단" : "예약됨";
+        const badgeColor = isSelf ? "background:#fef3c7; color:#b45309;" : "background:#dbeafe; color:#1d4ed8;";
+        
+        let displayName = s.memberName;
+        if (!isSelf) {
+          const mem = allMembersData.find(m => m.id === s.memberId);
+          const rem = mem ? mem.remainingSessions : '?';
+          displayName = `${s.memberName} (${rem}회)`;
+        }
+
+        const item = document.createElement("div"); item.className = "schedule-item";
+        item.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:15px; color:var(--primary);">${s.time}</strong><div><span style="font-weight:700; margin-right:6px;">${displayName}</span><span class="badge" style="${badgeColor}">${badgeTxt}</span></div></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;"><div style="font-size:13px; color:var(--sub-text);">메모: ${s.condition}</div><button type="button" class="danger-btn" style="padding: 6px 12px; font-size: 12px; width: auto;" onclick="forceCancelReservation('${s.id}', '${s.memberName}', '${s.memberId}')">예약 취소</button></div>`;
+        list.appendChild(item);
+      });
+    } catch (err) { list.innerHTML = "조회 실패"; }
+  }
+
+  async function batchCancelBlocks() {
+    const blocks = currentDaySchedules.filter(s => s.memberId === "admin-self-booking");
+    if (blocks.length === 0) return;
+    if (!confirm(`${trainerSelectedDate}의 차단 일정 ${blocks.length}건을 모두 해제하시겠습니까?\n(회원 예약은 건드리지 않습니다)`)) return;
+
+    try {
+      const nowIso = new Date().toISOString();
+      await Promise.all(blocks.map(b => db.collection("reservations").doc(b.id).update({ status: "취소", updatedAt: nowIso })));
+      alert(`${blocks.length}건의 차단 일정이 일괄 해제되었습니다.`);
+      loadTrainerSchedule();
+      const st = calendarViewState["trainer-calendar-strip"];
+      if (st) loadMonthScheduleDots("trainer-calendar-strip", st.year, st.month);
+    } catch (err) {
+      alert("일괄 해제 중 오류가 발생했습니다.");
+    }
+  }
+
+  // 🌟 구글 캘린더 다이렉트 일괄 등록 함수 (GAS 연동) 🌟
+  function batchRegisterCalendar() {
+    if (!currentDaySchedules || currentDaySchedules.length === 0) return alert("등록할 일정이 없습니다.");
+
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfQhgt-t29YJUYt6paJJxTCDnyovPqqqA1_etxPrPsHzSll21qKGOcgyNtx2JhU_s/exec";
+    if (SCRIPT_URL === "여기에_복사한_URL을_붙여넣으세요") return alert("개발자 도구: 웹 앱 URL을 먼저 입력해 주세요.");
+    if (!confirm(`총 ${currentDaySchedules.length}개의 일정을 구글 캘린더에 다이렉트로 등록하시겠습니까?`)) return;
+
+    let successCount = 0;
+
+    currentDaySchedules.forEach(s => {
+      if (s.status === "취소") return;
+
+      let title = s.memberName;
+      if (s.memberId !== "admin-self-booking") {
+        const mem = allMembersData.find(m => m.id === s.memberId);
+        const rem = mem ? mem.remainingSessions : '?';
+        title = `${s.memberName} (${rem}회)`;
+      }
+
+      const [yyyy, mm, dd] = s.date.split("-");
+      const [hh, min] = s.time.split(":");
+      let endH = parseInt(hh, 10) + 1;
+
+      const payload = {
+        title: title,
+        startTime: `${yyyy}-${mm}-${dd}T${hh}:${min}:00+09:00`,
+        endTime: `${yyyy}-${mm}-${dd}T${String(endH).padStart(2, '0')}:${min}:00+09:00`,
+        description: s.condition || '특이사항 없음'
+      };
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(err => console.log("전송 에러", err));
+      
+      successCount++;
+    });
+
+    if (successCount > 0) {
+      alert(`${successCount}개의 일정이 구글 캘린더로 전송되었습니다.\n(구글 캘린더 앱을 켜서 새로고침 해보세요!)`);
+    } else {
+      alert("등록할 유효한 일정이 없습니다.");
+    }
+  }
+
+  async function forceCancelReservation(resId, mName, mId) {
+    if (!confirm(`[${mName}] 예약을 정말 취소(차단 해제) 하시겠습니까?`)) return;
+    try {
+      await db.collection("reservations").doc(resId).update({ status: "취소", updatedAt: new Date().toISOString() });
+      if (mId && mId !== "admin-self-booking") {
+        const mDoc = await db.collection("members").doc(mId).get();
+        if (mDoc.exists) await db.collection("members").doc(mId).update({ remainingSessions: (mDoc.data().remainingSessions || 0) + 1 });
+      }
+      alert("일정이 취소되었습니다."); loadTrainerSchedule(); loadHallOfFame();
+      const st = calendarViewState["trainer-calendar-strip"];
+      if (st) loadMonthScheduleDots("trainer-calendar-strip", st.year, st.month);
+    } catch (err) { alert("취소 중 오류"); }
+  }
+
+  function filterProxyMembers() {
+    const query = document.getElementById("proxy-member-search").value.toLowerCase();
+    const listDiv = document.getElementById("proxy-member-list");
+    document.getElementById("proxy-member-id").value = ""; 
+    
+    if (!query) { listDiv.style.display = "none"; return; }
+    if (allMembersData.length === 0) { listDiv.style.display = "none"; return; }
+
+    const filtered = allMembersData.filter(m => m.name.toLowerCase().includes(query) && m.remainingSessions > 0);
+    
+    if (filtered.length === 0) {
+      listDiv.innerHTML = "<div style='padding:12px; font-size:13px; color:#64748b;'>검색 결과가 없습니다.</div>";
+    } else {
+      listDiv.innerHTML = filtered.map(m => `<div class="proxy-member-item" onclick="selectProxyMember('${m.id}', '${m.name}')">${m.name} (잔여: ${m.remainingSessions}회)</div>`).join("");
+    }
+    listDiv.style.display = "block";
+  }
+
+  function selectProxyMember(id, name) {
+    document.getElementById("proxy-member-id").value = id;
+    document.getElementById("proxy-member-search").value = name;
+    document.getElementById("proxy-member-list").style.display = "none";
+  }
+
+  // 🌟 대리예약 시간 조회 (고정 차단·마감 시간 예외 허용, 고정 시간은 힌트만 표시) 🌟
+  async function loadTrainerSelfSlots(dateStr) {
+    const grid = document.getElementById("trainer-self-time-grid"); grid.innerHTML = "조회 중...";
+    try {
+      const snap = await db.collection("reservations").where("gymId", "==", currentGymId).where("date", "==", dateStr).where("status", "==", "예약완료").get();
+      const btnSubmit = document.getElementById("btn-submit-trainer-booking");
+      btnSubmit.disabled = true; btnSubmit.dataset.selectedTime = ""; btnSubmit.dataset.selectedDate = dateStr;
+      const fixedHintSet = getFixedClosedTimesSetForDate(dateStr);
+      drawTimeGrid(grid, snap.docs.map(d => d.data().time), (time) => { btnSubmit.dataset.selectedTime = time; btnSubmit.disabled = false; }, { fixedHintSet });
+    } catch (err) { grid.innerHTML = "조회 실패"; }
+  }
+
+  async function submitTrainerBooking() {
+    const btn = document.getElementById("btn-submit-trainer-booking");
+    const date = btn.dataset.selectedDate; const time = btn.dataset.selectedTime;
+    if (!time) return alert("시간 선택 필수");
+
+    const mId = document.getElementById("proxy-member-id").value;
+    if (!mId) return alert("대리 예약할 회원을 먼저 검색해서 선택해 주세요.");
+    const targetM = allMembersData.find(m => m.id === mId);
+    if (!targetM) return alert("회원 정보를 찾을 수 없습니다.");
+    if (!confirm(`[${targetM.name}] ${date} ${time} 대리 예약 진행 시 횟수가 1회 즉시 차감됩니다.`)) return;
+
+    try {
+      await db.collection("reservations").add({ gymId: currentGymId, memberId: targetM.id, memberName: targetM.name, phone: targetM.phone, date: date, time: time, condition: "트레이너 대리 예약", trainer: currentGymData.name, status: "예약완료", createdAt: new Date().toISOString() });
+      await db.collection("members").doc(targetM.id).update({ remainingSessions: targetM.remainingSessions - 1, lastBookingDate: date });
+      alert("대리 예약 확정(차감됨)"); 
+      loadUnbookedMembers(); 
+      loadTrainerSelfSlots(date);
+      loadHallOfFame(); 
+      document.getElementById("proxy-member-search").value = "";
+      document.getElementById("proxy-member-id").value = "";
+    } catch (err) { alert("오류발생"); }
+  }
+
+  async function loadRecentBookings() {
+    const list = document.getElementById("trainer-recent-list"); list.innerHTML = "조회 중...";
+    try {
+      const snap = await db.collection("reservations").where("gymId", "==", currentGymId).get();
+      if (snap.empty) return list.innerHTML = "<p>내역 없음</p>";
+      let schedules = snap.docs.map(doc => doc.data()).sort((a,b) => new Date(b.createdAt||0) - new Date(a.createdAt||0)).slice(0, 30);
+      list.innerHTML = "";
+      schedules.forEach(s => {
+        const item = document.createElement("div"); item.className = "card";
+        if(s.status === "취소") item.style.opacity = "0.6";
+        item.innerHTML = `<div class="card-title"><span>${s.memberName}</span><span class="badge" style="${s.status==='취소'?'background:#fee2e2;color:#b91c1c;':'background:#dbeafe;color:#1d4ed8;'}">${s.status}</span></div>
+          <div style="font-size:14px; margin-bottom:6px;">예약일: <strong>${s.date} ${s.time}</strong></div>`;
+        list.appendChild(item);
+      });
+    } catch (err) { list.innerHTML = "조회 실패"; }
+  }
+
+  function editMemberInfo(mId, name, rem, tot, goal, phone, gender, expire) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById("view-edit-member").classList.add("active");
+    
+    const attended = Math.max(0, tot - rem);
+    let level = Math.floor(attended / 10) + 1;
+    if (level > 10) level = 10;
+    if (level < 1) level = 1;
+    const g = gender === 'female' ? 'female' : 'male';
+    
+    document.getElementById("edit-char-img").src = `./images/${g}_member_${level}.png`;
+    document.getElementById("edit-level-disp").innerText = level;
+    document.getElementById("edit-rank-disp").innerText = rankNames[level];
+    document.getElementById("edit-attended-disp").innerText = attended;
+
+    document.getElementById("edit-member-id").value = mId; document.getElementById("edit-name").value = name;
+    document.getElementById("edit-phone").value = phone; document.getElementById("edit-total").value = tot;
+    document.getElementById("edit-remaining").value = rem; document.getElementById("edit-goal").value = goal;
+    document.getElementById("edit-gender").value = gender; document.getElementById("edit-expire").value = expire;
+  }
+  function cancelEditMember() { document.getElementById("view-edit-member").classList.remove("active"); document.getElementById("view-trainer").classList.add("active"); }
+
+  async function saveMemberInfo() {
+    const mId = document.getElementById("edit-member-id").value;
+    const n = document.getElementById("edit-name").value.trim(); const p = document.getElementById("edit-phone").value.trim();
+    if (!n || !p) return alert("이름/번호 필수");
+    try {
+      await db.collection("members").doc(mId).update({
+        name: n, phone: p, totalSessions: parseInt(document.getElementById("edit-total").value, 10),
+        remainingSessions: parseInt(document.getElementById("edit-remaining").value, 10),
+        goal: document.getElementById("edit-goal").value.trim(),
+        gender: document.getElementById("edit-gender").value,
+        expireDate: document.getElementById("edit-expire").value
+      });
+      alert("수정 완료"); cancelEditMember(); loadUnbookedMembers(); loadHallOfFame();
+    } catch (err) { alert("오류"); }
+  }
+
+  async function registerMember() {
+    const n = document.getElementById("new-name").value.trim(); const p = document.getElementById("new-phone").value.trim();
+    const t = parseInt(document.getElementById("new-total").value, 10) || 0; 
+    const r = parseInt(document.getElementById("new-remaining").value, 10) || 0;
+    const g = document.getElementById("new-goal").value.trim();
+    const gender = document.getElementById("new-gender").value; const expire = document.getElementById("new-expire").value;
+    
+    if (!n || !p) return alert("이름/번호를 입력하세요.");
+    if (!expire) return alert("유효기간(만료 날짜)을 선택해 주세요.");
+
+    try {
+      const checkSnap = await db.collection("members").where("gymId", "==", currentGymId).where("phone", "==", p).get();
+      if (!checkSnap.empty) return alert(`중복 번호입니다. (${checkSnap.docs[0].data().name} 회원님)`);
+
+      await db.collection("members").add({ gymId: currentGymId, name: n, phone: p, totalSessions: t, remainingSessions: r, goal: g || "체력 증진", role: "member", gender: gender, expireDate: expire, lastBookingDate: new Date().toISOString().split("T")[0] });
+      alert("등록되었습니다."); 
+      document.getElementById("new-name").value = ""; document.getElementById("new-phone").value = ""; document.getElementById("new-expire").value = "";
+      switchTrainerSubTab('unbooked');
+      loadHallOfFame();
+    } catch (err) { alert("등록 실패"); }
+  }
+
+  // 🌟 비밀번호 변경 모달 함수 보완 🌟
+  function openPinModal() {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById("view-change-pin").classList.add("active");
+    document.getElementById("pin-current").value = "";
+    document.getElementById("pin-new").value = "";
+    document.getElementById("pin-confirm").value = "";
+  }
+  function cancelChangePin() {
+    document.getElementById("view-change-pin").classList.remove("active");
+    document.getElementById("view-trainer").classList.add("active");
+  }
+  async function submitChangePin() {
+    const cur = document.getElementById("pin-current").value.trim();
+    const nw = document.getElementById("pin-new").value.trim();
+    const cf = document.getElementById("pin-confirm").value.trim();
+    if (!currentGymData || cur !== currentGymData.pin) return alert("현재 비밀번호가 일치하지 않습니다.");
+    if (!nw) return alert("새 비밀번호를 입력하세요.");
+    if (nw !== cf) return alert("새 비밀번호 확인이 일치하지 않습니다.");
+    try {
+      await db.collection("settings").doc(currentGymId).update({ pin: nw });
+      currentGymData.pin = nw;
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ role: 'trainer', pin: nw }));
+      alert("비밀번호가 변경되었습니다.");
+      cancelChangePin();
+    } catch (err) { alert("비밀번호 변경 실패"); }
+  }
+</script>
+</body>
+</html>
