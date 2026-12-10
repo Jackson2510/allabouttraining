@@ -440,7 +440,13 @@
       <button type="button" id="btn-submit-trainer-booking" onclick="submitTrainerBooking()" disabled>회원 대리 예약 확정하기</button>
     </div>
 
-    <div id="sub-trainer-recent" style="display: none;"><div id="trainer-recent-list">조회 중...</div></div>
+    <div id="sub-trainer-recent" style="display: none;">
+      <div style="margin-bottom: 10px;">
+        <input type="text" id="search-recent-member" placeholder="회원 이름 검색 (전체 수업 이력 조회)" oninput="filterRecentBookings()" style="margin-bottom: 6px;">
+        <div id="recent-search-summary" style="display: none; font-size: 12px; font-weight: 700; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; padding: 8px 10px; border-radius: 8px;"></div>
+      </div>
+      <div id="trainer-recent-list">조회 중...</div>
+    </div>
   </div>
 
   <!-- 4. 정보 수정 화면 -->
@@ -504,6 +510,7 @@
   let selectedDate = null; let selectedTimeSlot = null; let trainerSelectedDate = null;
   let allMembersData = [];
   let currentDaySchedules = [];
+  let allRecentBookings = [];
 
   // 🌟 달력별 현재 보고 있는 년/월 상태 저장 🌟
   const calendarViewState = {};
@@ -1825,17 +1832,59 @@
     const list = document.getElementById("trainer-recent-list"); list.innerHTML = "조회 중...";
     try {
       const snap = await db.collection("reservations").where("gymId", "==", currentGymId).get();
-      if (snap.empty) return list.innerHTML = "<p>내역 없음</p>";
-      let schedules = snap.docs.map(doc => doc.data()).sort((a,b) => new Date(b.createdAt||0) - new Date(a.createdAt||0)).slice(0, 30);
-      list.innerHTML = "";
-      schedules.forEach(s => {
-        const item = document.createElement("div"); item.className = "card";
-        if(s.status === "취소") item.style.opacity = "0.6";
-        item.innerHTML = `<div class="card-title"><span>${s.memberName}</span><span class="badge" style="${s.status==='취소'?'background:#fee2e2;color:#b91c1c;':'background:#dbeafe;color:#1d4ed8;'}">${s.status}</span></div>
-          <div style="font-size:14px; margin-bottom:6px;">예약일: <strong>${s.date} ${s.time}</strong></div>`;
-        list.appendChild(item);
-      });
+      if (snap.empty) {
+        allRecentBookings = [];
+        document.getElementById("recent-search-summary").style.display = "none";
+        return list.innerHTML = "<p style='text-align:center;'>내역 없음</p>";
+      }
+      allRecentBookings = snap.docs.map(doc => doc.data());
+      filterRecentBookings();
     } catch (err) { list.innerHTML = "조회 실패"; }
+  }
+
+  function filterRecentBookings() {
+    const list = document.getElementById("trainer-recent-list");
+    const summaryEl = document.getElementById("recent-search-summary");
+    const query = (document.getElementById("search-recent-member")?.value || "").trim().toLowerCase();
+
+    let schedules = [];
+    if (!query) {
+      summaryEl.style.display = "none";
+      schedules = [...allRecentBookings]
+        .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+        .slice(0, 30);
+    } else {
+      schedules = allRecentBookings
+        .filter(s => (s.memberName || "").toLowerCase().includes(query))
+        .sort((a, b) => {
+          if (a.date !== b.date) return (b.date || "").localeCompare(a.date || "");
+          return (b.time || "").localeCompare(a.time || "");
+        });
+
+      const bookedCnt = schedules.filter(s => s.status === "예약완료").length;
+      const cancelCnt = schedules.filter(s => s.status === "취소").length;
+      summaryEl.style.display = "block";
+      summaryEl.innerText = `검색 결과: 총 ${schedules.length}건 (수업 ${bookedCnt}건 · 취소 ${cancelCnt}건)`;
+    }
+
+    if (schedules.length === 0) {
+      list.innerHTML = "<p style='text-align:center; color:var(--sub-text); padding:16px 0;'>해당 회원의 수업 이력이 없습니다.</p>";
+      return;
+    }
+
+    list.innerHTML = "";
+    schedules.forEach(s => {
+      let dayLabel = "";
+      if (s.date && s.date.includes("-")) {
+        const [yy, mm, dd] = s.date.split("-").map(Number);
+        dayLabel = ` (${dayNamesKo[new Date(yy, mm - 1, dd).getDay()]})`;
+      }
+      const item = document.createElement("div"); item.className = "card";
+      if (s.status === "취소") item.style.opacity = "0.6";
+      item.innerHTML = `<div class="card-title"><span>${s.memberName}</span><span class="badge" style="${s.status==='취소'?'background:#fee2e2;color:#b91c1c;':'background:#dbeafe;color:#1d4ed8;'}">${s.status}</span></div>
+        <div style="font-size:14px; margin-bottom:4px;">예약일: <strong>${s.date}${dayLabel} ${s.time}</strong></div>`;
+      list.appendChild(item);
+    });
   }
 
   function editMemberInfo(mId, name, rem, tot, goal, phone, gender, expire) {
