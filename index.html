@@ -119,11 +119,12 @@
     @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
     .speech { position: relative; background: #fff; color: #451a03; border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 800; margin-top: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .speech:before { content: ""; position: absolute; top: -8px; left: 50px; border: 8px solid transparent; border-top: 0; border-bottom-color: #fff; }
-    .streak-box { display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1px solid #fdba74; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; cursor: pointer; }
+    .streak-box { display: flex; align-items: flex-start; gap: 10px; background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1px solid #fdba74; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; cursor: pointer; }
     .streak-flame { font-size: 30px; line-height: 1; }
     .streak-flame.off { filter: grayscale(1); opacity: 0.5; }
     .streak-num { font-size: 18px; font-weight: 900; color: #c2410c; }
     .streak-sub { font-size: 12px; color: #9a3412; font-weight: 600; margin-top: 2px; }
+    .streak-guide { font-size: 11px; color: #7c2d12; font-weight: 600; line-height: 1.6; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fdba74; }
     .fb-alert { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #eff6ff; border: 1px solid #93c5fd; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; font-weight: 800; color: #1d4ed8; cursor: pointer; }
     .new-tag { display: inline-block; font-size: 10px; font-weight: 900; color: #fff; background: #ef4444; border-radius: 4px; padding: 1px 5px; margin-left: 4px; vertical-align: middle; }
 
@@ -239,6 +240,11 @@
     .weight-summary { font-size: 12px; color: var(--sub-text); font-weight: 700; text-align: center; margin-bottom: 10px; }
 
     .promo-title { white-space: pre-line; }
+    .home-promo { display: flex; align-items: center; gap: 12px; text-decoration: none; padding: 14px; margin-bottom: 16px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #4ade80; border-radius: 14px; }
+    .home-promo-icon { width: 42px; height: 42px; min-width: 42px; border-radius: 50%; background: #16a34a; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .home-promo-tag { font-size: 12px; color: #16a34a; font-weight: 800; margin-bottom: 2px; }
+    .home-promo-title { font-size: 15px; font-weight: 800; color: #14532d; line-height: 1.25; }
+    .home-promo-btn { font-size: 12px; font-weight: 700; background: #16a34a; color: #fff; padding: 8px 10px; border-radius: 8px; white-space: nowrap; }
     .holiday-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
   </style>
 </head>
@@ -311,6 +317,11 @@
       </div>
 
       <div id="home-fb-alert"></div>
+      <a id="home-promo" href="#" target="_blank" rel="noopener" class="home-promo" style="display:none;">
+        <div class="home-promo-icon">🛒</div>
+        <div style="flex:1; min-width:0;"><div id="home-promo-tag" class="home-promo-tag"></div><div id="home-promo-title" class="home-promo-title promo-title"></div></div>
+        <span id="home-promo-btn" class="home-promo-btn"></span>
+      </a>
       <div id="home-streak"></div>
 
       <div class="box">
@@ -533,13 +544,13 @@
           <span>📣 추천 배너</span>
           <label class="toggle-switch"><input type="checkbox" id="promo-enabled"><span class="toggle-slider"></span></label>
         </div>
-        <div style="font-size: 11px; color: var(--sub-text); margin-bottom: 10px;">로그인 화면과 회원 화면 위쪽에 보여요. 트레이너 인스타그램, 추천 제품 링크 등을 넣을 수 있어요.</div>
+        <div style="font-size: 11px; color: var(--sub-text); margin-bottom: 10px;">스위치를 켜고 저장하면 로그인 화면, 회원 홈 화면, 회원 화면 맨 위에 보여요. 트레이너 인스타그램, 추천 제품 링크 등을 넣을 수 있어요.</div>
         <label>작은 제목</label><input type="text" id="promo-in-tag" placeholder="예: 📸 트레이너 인스타그램">
         <label>큰 제목 (줄바꿈 가능)</label><textarea id="promo-in-title" rows="2" placeholder="예: 운동 꿀팁과&#10;식단 정보 보러가기"></textarea>
         <label>버튼 글자</label><input type="text" id="promo-in-button" placeholder="예: 팔로우">
         <label>연결할 주소</label><input type="url" id="promo-in-url" placeholder="https://instagram.com/아이디">
         <label>회원 화면 상단 버튼 글자</label><input type="text" id="promo-in-short" placeholder="예: 📸 트레이너 인스타그램 보러가기">
-        <button type="button" class="sub-btn" onclick="fillInstagramPreset()" style="margin-top: 0;">인스타그램 예시로 채우기</button>
+        <div class="row"><button type="button" class="sub-btn" onclick="fillInstagramPreset()" style="margin-top: 0;">인스타그램 예시</button><button type="button" class="sub-btn" onclick="fillProductPreset()" style="margin-top: 0;">추천 제품 예시</button></div>
       </div>
 
       <button type="button" onclick="saveGymSettings()" style="margin-bottom: 16px;">💾 위 설정 모두 저장</button>
@@ -646,7 +657,7 @@
   };
 
   // 🌟 AI 식단 분석 서버 주소 (구글 앱스 스크립트 배포 후 받은 웹 앱 URL) 🌟
-  const AI_SCRIPT_URL = "여기에_AI_웹앱_URL을_붙여넣으세요";
+  const AI_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbznA1kjbi7AxCz_unS5A1OO6zbo1jSSIswJregTSDPaXEY2TPQQ33G0mgnSlh_fI1_2/exec";
 
   if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   const db = firebase.firestore();
@@ -802,10 +813,15 @@
     const show = p.enabled && /^https?:\/\//.test(p.url || "");
     const banner = document.getElementById("login-banner");
     const top = document.getElementById("member-top-link");
+    const home = document.getElementById("home-promo");
     banner.style.display = show ? "flex" : "none";
     top.style.display = show && p.short ? "block" : "none";
+    home.style.display = show ? "flex" : "none";
     if (!show) return;
-    banner.href = p.url; top.href = p.url;
+    banner.href = p.url; top.href = p.url; home.href = p.url;
+    document.getElementById("home-promo-tag").innerText = p.tag || "";
+    document.getElementById("home-promo-title").innerText = p.title || "";
+    document.getElementById("home-promo-btn").innerText = p.button || "보러가기";
     document.getElementById("promo-tag").innerText = p.tag || "";
     document.getElementById("promo-title").innerText = p.title || "";
     document.getElementById("promo-btn").innerText = p.button || "보러가기";
@@ -987,12 +1003,12 @@
       sbox.innerHTML = `<div class="streak-box" onclick="switchMemberTab('diet')">
         <div class="streak-flame">🔥</div>
         <div><div class="streak-num">식단 ${streak.n}일 연속 기록 중!</div>
-        <div class="streak-sub">${streak.todayDone ? "오늘도 기록 완료 👏 내일도 이어가요" : `오늘 기록하면 ${streak.n + 1}일째! 끊기기 전에 올려주세요`}</div></div></div>`;
+        <div class="streak-sub">${streak.todayDone ? "오늘도 기록 완료 👏 내일도 이어가요" : `오늘 기록하면 ${streak.n + 1}일째! 끊기기 전에 올려주세요`}</div><div class="streak-guide">📸 식단을 올리면 AI가 자동으로 분석해 드려요<br>📊 매달 마지막 날, 한 달 식단을 평가해 드려요</div></div></div>`;
     } else {
       sbox.innerHTML = `<div class="streak-box" onclick="switchMemberTab('diet')">
         <div class="streak-flame off">🔥</div>
-        <div><div class="streak-num" style="color:#9a3412;">오늘 식단을 올려 불꽃을 켜보세요</div>
-        <div class="streak-sub">매일 한 끼만 올려도 연속 기록이 쌓여요</div></div></div>`;
+        <div><div class="streak-num" style="color:#9a3412;">오늘의 식단을 올려 불꽃을 켜보세요</div>
+        <div class="streak-sub">매일 한 끼만 올려도 연속 기록이 쌓여요</div><div class="streak-guide">📸 식단을 올리면 AI가 자동으로 분석해 드려요<br>📊 매달 마지막 날, 한 달 식단을 평가해 드려요</div></div></div>`;
     }
 
     // 새 피드백 알림
@@ -1918,6 +1934,14 @@
     if (!document.getElementById("promo-in-url").value) document.getElementById("promo-in-url").value = "https://instagram.com/";
     document.getElementById("promo-in-short").value = "📸 트레이너 인스타그램 보러가기";
   }
+  function fillProductPreset() {
+    document.getElementById("promo-enabled").checked = true;
+    document.getElementById("promo-in-tag").value = "🔥 잭슨쌤이 강력 추천";
+    document.getElementById("promo-in-title").value = "성분 완벽!\n가성비 식단 아이템 모음";
+    document.getElementById("promo-in-button").value = "보러가기 >";
+    if (!document.getElementById("promo-in-url").value) document.getElementById("promo-in-url").value = "https://link.inpock.co.kr/real_health_consume";
+    document.getElementById("promo-in-short").value = "🛒 잭슨쌤 추천 식단 아이템 보러가기";
+  }
   async function saveGymSettings() {
     const promo = {
       enabled: document.getElementById("promo-enabled").checked,
@@ -2267,6 +2291,7 @@
       avgCarb: mn ? Math.round(c / mn) : 0, avgProtein: mn ? Math.round(p / mn) : 0, avgFat: mn ? Math.round(f / mn) : 0
     };
   }
+  function isLastDayOfMonth() { const n = new Date(); return addDays(n, 1).getMonth() !== n.getMonth(); }
   function scoreComment(s) {
     if (s >= 85) return "훌륭해요! 이대로만 하세요 👏";
     if (s >= 70) return "잘하고 있어요, 수고하셨어요 💪";
@@ -2299,7 +2324,7 @@
       reportCache[`${member.id}_${month}`] = { member, month, stats, report: repDoc.exists ? repDoc.data() : null };
       let html = statsHtml(stats);
       if (repDoc.exists) html += reportHtml(repDoc.data());
-      else if (month >= monthStr(new Date())) html += `<div class="note-box">🤖 AI 총평은 이 달이 끝난 뒤(다음 달 1일부터) 한 번 받을 수 있어요.</div>`;
+      else if (month > monthStr(new Date()) || (month === monthStr(new Date()) && !isLastDayOfMonth())) html += `<div class="note-box">🤖 AI 총평은 매달 마지막 날부터 한 번 받을 수 있어요.</div>`;
       else if (stats.graded < MIN_MEALS_FOR_SCORE) html += `<div class="note-box">AI 분석 식단이 ${MIN_MEALS_FOR_SCORE}끼 이상이어야 총평을 만들 수 있어요.</div>`;
       else if (!isAiReady()) html += `<div class="note-box">AI 분석이 아직 연결되지 않았어요.</div>`;
       else html += `<button type="button" onclick="generateMonthlyReport('${member.id}', '${month}', '${el.id}')" class="dark-btn" style="margin-bottom:8px;">🤖 AI 식단 총평 받기 (월 1회)</button>`;
