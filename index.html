@@ -119,6 +119,35 @@
     @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
     .speech { position: relative; background: #fff; color: #451a03; border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 800; margin-top: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .speech:before { content: ""; position: absolute; top: -8px; left: 50px; border: 8px solid transparent; border-top: 0; border-bottom-color: #fff; }
+    .mtabs { margin-bottom: 18px; }
+    .mtabs .tab { font-size: 18px; font-weight: 900; padding: 14px 2px; color: #64748b; }
+    .mtabs .tab.active { color: var(--primary); }
+    .go-box { border-radius: 14px; padding: 16px; margin-bottom: 14px; cursor: pointer; border: 2px solid; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+    .go-box:active { transform: scale(0.99); }
+    .go-diet { background: #fff7ed; border-color: #fb923c; }
+    .go-book { background: #eff6ff; border-color: #60a5fa; }
+    .go-title { display: flex; justify-content: space-between; align-items: center; font-size: 20px; font-weight: 900; letter-spacing: -0.4px; }
+    .go-diet .go-title { color: #c2410c; } .go-book .go-title { color: #1d4ed8; }
+    .go-arrow { font-size: 26px; line-height: 1; }
+    .go-sub { font-size: 13px; font-weight: 700; color: #475569; margin-top: 6px; line-height: 1.5; }
+    .go-pro { margin-top: 10px; background: #fff; border-radius: 10px; padding: 10px 12px; }
+    .pro-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #1e293b; }
+    .pro-head b { font-size: 16px; color: #1d4ed8; }
+    .pro-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 6px 0 4px; }
+    .pro-bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.4s; }
+    .pro-sub { font-size: 11px; font-weight: 700; color: #64748b; }
+    .pro-line { font-size: 13px; font-weight: 700; color: #334155; line-height: 1.55; margin-top: 6px; }
+    .pro-target { font-size: 14px; font-weight: 800; color: #1e293b; background: #eff6ff; border-radius: 10px; padding: 10px 12px; margin: 4px 0 8px; }
+    .pro-target b { color: #1d4ed8; font-size: 17px; } .pro-target span { font-size: 11px; color: #64748b; font-weight: 700; }
+    .diet-pet { display: flex; gap: 12px; align-items: center; background: #fbbf24; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; color: #451a03; }
+    .diet-pet-img { width: 84px; min-width: 84px; height: 88px; background: #fef3c7; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .diet-pet-img svg { width: 80px; height: 86px; overflow: visible; }
+    .diet-pet-say { font-size: 13px; font-weight: 800; line-height: 1.5; background: #fff; border-radius: 10px; padding: 8px 10px; }
+    .fav-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .fav-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fav-chip { display: inline-flex; align-items: center; gap: 4px; background: #fffbeb; border: 1.5px solid #fcd34d; color: #78350f; border-radius: 999px; padding: 7px 10px 7px 12px; font-size: 13px; font-weight: 800; cursor: pointer; max-width: 100%; }
+    .fav-chip .x { color: #b45309; font-size: 12px; padding: 0 2px 0 4px; opacity: 0.7; }
+    .fav-add { display: inline-block; font-size: 11px; font-weight: 800; color: #b45309; margin-top: 6px; cursor: pointer; }
     .streak-box { display: flex; align-items: flex-start; gap: 10px; background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1px solid #fdba74; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; cursor: pointer; }
     .streak-flame { font-size: 30px; line-height: 1; }
     .streak-flame.off { filter: grayscale(1); opacity: 0.5; }
@@ -252,6 +281,8 @@
     .pet-jump .pet-body { animation: petJump 0.6s ease-out 1; }
     @keyframes petIdle { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.97); } }
     @keyframes petHop { 0%,100% { transform: translateY(0) scale(1,1); } 15% { transform: translateY(0) scale(1.06,0.92); } 45% { transform: translateY(-12px) scale(0.96,1.05); } 70% { transform: translateY(0) scale(1.04,0.96); } }
+    .pet-sick .pet-body { animation: petShiver 0.45s ease-in-out infinite; }
+    @keyframes petShiver { 0%,100% { transform: translateX(-1.5px); } 50% { transform: translateX(1.5px); } }
     @keyframes petSway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
     @keyframes petWobble { 0%,70%,100% { transform: rotate(0); } 78% { transform: rotate(-7deg); } 86% { transform: rotate(7deg); } 93% { transform: rotate(-4deg); } }
     @keyframes petJump { 0% { transform: translateY(0) scale(1.08,0.9); } 40% { transform: translateY(-22px) scale(0.95,1.06); } 100% { transform: translateY(0) scale(1,1); } }
@@ -354,7 +385,7 @@
       <button type="button" onclick="logout()" class="sub-btn small" style="margin-left: auto; white-space: nowrap;">로그아웃</button>
     </div>
 
-    <div class="tabs">
+    <div class="tabs mtabs">
       <div class="tab active" id="mtab-home" onclick="switchMemberTab('home')">🏠 홈</div>
       <div class="tab" id="mtab-book" onclick="switchMemberTab('book')">📅 예약</div>
       <div class="tab" id="mtab-diet" onclick="switchMemberTab('diet')">🥗 식단</div>
@@ -407,12 +438,17 @@
       </div>
 
       <div id="home-fb-alert"></div>
-      <a id="home-promo" href="#" target="_blank" rel="noopener" class="home-promo" style="display:none;">
-        <div class="home-promo-icon">🛒</div>
-        <div style="flex:1; min-width:0;"><div id="home-promo-tag" class="home-promo-tag"></div><div id="home-promo-title" class="home-promo-title promo-title"></div></div>
-        <span id="home-promo-btn" class="home-promo-btn"></span>
-      </a>
       <div id="home-streak"></div>
+      <div id="home-book-go"></div>
+
+      <div class="box">
+        <div class="box-title">⚖️ 체중 · 목표 단백질</div>
+        <div class="row" style="align-items: flex-start;">
+          <input type="number" id="weight-input" step="0.1" inputmode="decimal" placeholder="오늘 체중 (kg)" style="flex: 2;">
+          <button type="button" onclick="saveWeight()" style="flex: 1; padding: 12px 4px;">기록</button>
+        </div>
+        <div id="home-weight"></div>
+      </div>
 
       <div class="box">
         <div class="box-title">📅 다가오는 수업</div>
@@ -424,14 +460,12 @@
         <div id="home-workouts">불러오는 중...</div>
       </div>
 
-      <div class="box">
-        <div class="box-title">⚖️ 체중 기록</div>
-        <div class="row" style="align-items: flex-start;">
-          <input type="number" id="weight-input" step="0.1" inputmode="decimal" placeholder="오늘 체중 (kg)" style="flex: 2;">
-          <button type="button" onclick="saveWeight()" style="flex: 1; padding: 12px 4px;">기록</button>
-        </div>
-        <div id="home-weight"></div>
-      </div>
+      <a id="home-promo" href="#" target="_blank" rel="noopener" class="home-promo" style="display:none;">
+        <div class="home-promo-icon">🛒</div>
+        <div style="flex:1; min-width:0;"><div id="home-promo-tag" class="home-promo-tag"></div><div id="home-promo-title" class="home-promo-title promo-title"></div></div>
+        <span id="home-promo-btn" class="home-promo-btn"></span>
+      </a>
+
     </div>
 
     <!-- 예약 -->
@@ -457,6 +491,11 @@
     </div>
 
     <div id="msub-diet" style="display: none;">
+      <div class="diet-pet" id="diet-pet-strip">
+        <div class="diet-pet-img" id="diet-pet-img"></div>
+        <div style="flex: 1; min-width: 0;"><div class="diet-pet-say" id="diet-pet-say"></div></div>
+      </div>
+      <div class="box" id="diet-protein-box"></div>
       <div class="box">
         <div class="box-title">📸 식단 올리기</div>
         <label>언제 드셨어요?</label>
@@ -467,6 +506,7 @@
         <button type="button" id="btn-meal-photo" onclick="document.getElementById('meal-photo-input').click()">📷 식단 사진 올리기</button>
         <div id="meal-sub-hint" style="font-size: 11px; color: var(--sub-text); text-align: center; margin-top: 8px;">사진 한 장이면 끝! AI가 음식과 탄단지를 대략 알려드려요.</div>
         <div id="meal-flow"></div>
+        <div id="fav-meals"></div>
       </div>
 
       <div class="box">
@@ -861,6 +901,8 @@
   ];
   const dayNamesKo = ["일", "월", "화", "수", "목", "금", "토"];
 
+  const PROTEIN_PER_KG = 1.6;
+  let myLatestKg = null;
   const MEAL_TYPES = ["아침", "점심", "저녁", "간식", "야식"];
   const GRADE_LIST = ["A", "B", "C", "D", "E", "F"];
   const GRADE_POINTS = { A: 100, B: 80, C: 60, D: 40, E: 20, F: 0 };
@@ -873,6 +915,7 @@
     { key: "control", label: "⚠️ 조절" }
   ];
   const FEEDBACK_LONG = { good: "👍 좋아요!", best: "🔥 최고예요!", protein: "💪 단백질을 더 챙겨주세요", control: "⚠️ 양이나 메뉴 조절이 필요해요" };
+  const FAV_PHOTO = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#fef3c7'/><text x='32' y='30' font-size='20' text-anchor='middle'>⭐</text><text x='32' y='48' font-size='8' text-anchor='middle' fill='#92400e' font-family='sans-serif'>자주 먹는</text></svg>");
   const NO_PHOTO = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#e2e8f0'/><text x='32' y='36' font-size='9' text-anchor='middle' fill='#94a3b8' font-family='sans-serif'>사진 없음</text></svg>");
 
   let mealFlow = null;
@@ -1132,7 +1175,7 @@
 
   async function renderMemberHome() {
     try {
-      await Promise.all([loadMyReservations(), loadMyMealsRange(2), loadMyMessages(), loadMyPetData()]);
+      await Promise.all([loadMyReservations(), loadMyMealsRange(2), loadMyMessages(), loadMyPetData(), loadMyWeight()]);
       updateInboxBadge();
     } catch (e) { document.getElementById("home-upcoming").innerText = "불러오기 실패"; return; }
     const st = memberStats(currentUser, myReservations);
@@ -1157,18 +1200,7 @@
     const evolved = await checkEvolution(myPet);
     if (!evolved) maybeShowDailyCheck(myPet, st);
 
-    const sbox = document.getElementById("home-streak");
-    if (streak.n > 0) {
-      sbox.innerHTML = `<div class="streak-box" onclick="switchMemberTab('diet')">
-        <div class="streak-flame">🔥</div>
-        <div><div class="streak-num">식단 ${streak.n}일 연속 기록 중!</div>
-        <div class="streak-sub">${streak.todayDone ? "오늘도 기록 완료 👏 내일도 이어가요" : `오늘 기록하면 ${streak.n + 1}일째! 끊기기 전에 올려주세요`}</div><div class="streak-guide">📸 식단을 올리면 AI가 자동으로 분석해 드려요<br>📊 매달 마지막 날, 한 달 식단을 평가해 드려요</div></div></div>`;
-    } else {
-      sbox.innerHTML = `<div class="streak-box" onclick="switchMemberTab('diet')">
-        <div class="streak-flame off">🔥</div>
-        <div><div class="streak-num" style="color:#9a3412;">오늘의 식단을 올려 불꽃을 켜보세요</div>
-        <div class="streak-sub">매일 한 끼만 올려도 연속 기록이 쌓여요</div><div class="streak-guide">📸 식단을 올리면 AI가 자동으로 분석해 드려요<br>📊 매달 마지막 날, 한 달 식단을 평가해 드려요</div></div></div>`;
-    }
+    renderHomeGoBoxes();
 
     // 새 피드백 알림
     const unseen = unseenFeedbackMeals();
@@ -1204,6 +1236,78 @@
     loadWeightPanel(currentUser.id, document.getElementById("home-weight"));
   }
 
+  function renderHomeGoBoxes() {
+    const streak = computeStreak(myMeals);
+    const sline = streak.n > 0
+      ? (streak.todayDone ? `✅ 식단 ${streak.n}일 연속 기록 중! 내일도 이어가요` : `식단 ${streak.n}일 연속 기록 중 · 오늘 올리면 ${streak.n + 1}일째!`)
+      : `오늘의 식단을 올려보세요 · 한 끼만 올려도 기록이 쌓여요`;
+    document.getElementById("home-streak").innerHTML = `<div class="go-box go-diet" onclick="switchMemberTab('diet')">
+      <div class="go-title"><span>🥗 식단 올리러 가기</span><span class="go-arrow">›</span></div>
+      <div class="go-sub">${sline}</div>
+      <div class="go-pro">${proteinGaugeHtml(true)}</div>
+      <div class="streak-guide">📸 식단을 올리면 AI가 자동으로 분석해 드려요<br>📊 매달 마지막 날, 한 달 식단을 평가해 드려요</div></div>`;
+    const st = memberStats(currentUser, myReservations);
+    const nxt = st.next ? `다음 수업: <b>${shortDate(st.next.date)} ${esc(st.next.time)}</b>${st.next.date === todayStr() ? " (오늘!)" : ""}` : `예약된 수업이 없어요 · 원하는 날짜를 골라보세요`;
+    document.getElementById("home-book-go").innerHTML = `<div class="go-box go-book" onclick="switchMemberTab('book')">
+      <div class="go-title"><span>📅 수업 예약하러 가기</span><span class="go-arrow">›</span></div>
+      <div class="go-sub">${nxt} · 남은 수업 ${currentUser.remainingSessions || 0}회</div></div>`;
+  }
+
+  // ---------- 단백질 ----------
+  function proteinTarget() { return myLatestKg ? Math.round(myLatestKg * PROTEIN_PER_KG) : null; }
+  function mealProteinG(m) {
+    if (!m || m.source === "manual") return null;
+    if (Number(m.proteinG) > 0) return Number(m.proteinG);
+    const k = Number(m.kcal) || 0, p = Number(m.protein) || 0;
+    return k > 0 ? Math.round(k * p / 100 / 4) : null;
+  }
+  function todayProtein() {
+    const today = todayStr();
+    const meals = myMeals.filter(m => m.date === today);
+    let g = 0, unknown = 0;
+    meals.forEach(m => { const v = mealProteinG(m); if (v === null) unknown++; else g += v; });
+    return { g, unknown, meals };
+  }
+  const PROTEIN_FOODS = [
+    [10, "계란 2개(약 12g)나 우유 1팩+두유 1팩"],
+    [18, "두부 반 모(약 15g)나 그릭요거트+계란 1개"],
+    [28, "닭가슴살 1팩(약 25g)이나 생선 한 토막"],
+    [40, "닭가슴살 1팩 + 계란 2개(약 37g)"],
+    [999, "살코기 고기 한 접시(150g, 약 40g)나 닭가슴살 2팩"]
+  ];
+  function proteinAdvice(t, tp) {
+    if (!t) return `⚖️ 홈에서 체중을 입력하면 하루 목표 단백질이 나와요`;
+    const left = t - tp.g, h = new Date().getHours();
+    if (left <= 0) return `🎉 오늘 단백질 목표 달성! 남은 끼니는 가볍게 드셔도 좋아요`;
+    if (h >= 21) return `🌙 오늘은 ${left}g 부족했어요. 지금 먹으면 야식이 되니까, 내일 아침을 계란·그릭요거트로 시작해요`;
+    const order = ["아침", "점심", "저녁"];
+    let idx = h < 10 ? 0 : h < 15 ? 1 : 2;
+    while (idx < 3 && tp.meals.some(m => m.mealType === order[idx])) idx++;
+    if (idx >= 3) return `🥛 세 끼 다 드셨네요! 남은 ${left}g은 간식으로 채워요 → ${PROTEIN_FOODS.find(f => left <= f[0])[1]}`;
+    const slots = 3 - idx, next = order[idx];
+    const per = Math.ceil(left / slots);
+    const food = PROTEIN_FOODS.find(f => per <= f[0])[1];
+    const last = tp.meals.filter(m => m.source !== "manual").sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""))[0];
+    const lowPrev = last && Number(last.protein) < 15 ? `${esc(last.mealType)} 단백질이 부족했어요. ` : "";
+    return `💡 ${lowPrev}${slots > 1 ? `${next}부터 한 끼에` : `${next}에`} 단백질 약 <b>${per}g</b> 챙겨주세요 → ${food}`;
+  }
+  function proteinGaugeHtml(compact) {
+    const t = proteinTarget(), tp = todayProtein();
+    if (!t) return `<div class="pro-line">${proteinAdvice(t, tp)}</div>`;
+    const pct = Math.min(100, Math.round(tp.g * 100 / t)), left = Math.max(0, t - tp.g);
+    return `<div class="pro-head"><span>💪 오늘 단백질</span><span><b>${tp.g}g</b> / 목표 ${t}g</span></div>
+      <div class="pro-bar"><i style="width:${Math.max(3, pct)}%; background:${pct >= 100 ? "#16a34a" : "#2563eb"};"></i></div>
+      <div class="pro-sub">${left ? `${left}g 남았어요` : "목표 달성! 🎉"}${tp.unknown ? ` · 직접 입력 ${tp.unknown}끼는 계산에서 빠져요` : ""}</div>
+      ${compact ? "" : `<div class="pro-line">${proteinAdvice(t, tp)}</div>`}`;
+  }
+  async function loadMyWeight() {
+    try {
+      const snap = await db.collection("weights").where("memberId", "==", currentUser.id).get();
+      const list = snap.docs.map(d => d.data()).filter(w => w.gymId === currentGymId).sort((a, b) => a.date.localeCompare(b.date));
+      myLatestKg = list.length ? Number(list[list.length - 1].kg) : null;
+    } catch (e) {}
+  }
+
   // ---------- 체중 ----------
   async function saveWeight() {
     const v = parseFloat(document.getElementById("weight-input").value);
@@ -1214,7 +1318,10 @@
         gymId: currentGymId, memberId: currentUser.id, date, kg: Math.round(v * 10) / 10, visibility: "trainer", createdAt: new Date().toISOString()
       });
       document.getElementById("weight-input").value = "";
-      loadWeightPanel(currentUser.id, document.getElementById("home-weight"));
+      myLatestKg = Math.round(v * 10) / 10;
+      await loadWeightPanel(currentUser.id, document.getElementById("home-weight"));
+      renderHomeGoBoxes();
+      alert(`⚖️ 기록했어요!\n하루 목표 단백질은 ${proteinTarget()}g이에요.`);
     } catch (e) { alert("저장 실패"); }
   }
 
@@ -1223,10 +1330,12 @@
     try {
       const snap = await db.collection("weights").where("memberId", "==", memberId).get();
       const list = snap.docs.map(d => d.data()).sort((a, b) => a.date.localeCompare(b.date)).slice(-12);
-      if (list.length === 0) { el.innerHTML = `<div class="note-box">일주일에 한 번만 기록해도 변화가 그래프로 보여요.</div>`; return; }
+      if (list.length === 0) { el.innerHTML = `<div class="note-box">체중을 입력하면 하루 목표 단백질(체중 × ${PROTEIN_PER_KG}g)을 알려드려요.<br>일주일에 한 번만 기록해도 변화가 그래프로 보여요.</div>`; return; }
       const first = list[0], last = list[list.length - 1];
       const diff = Math.round((last.kg - first.kg) * 10) / 10;
-      el.innerHTML = weightChartSvg(list) + `<div class="weight-summary">최근 ${esc(last.kg)}kg${list.length > 1 ? ` · ${shortDate(first.date)}부터 <span style="color:${diff <= 0 ? '#16a34a' : '#dc2626'};">${diff > 0 ? "+" : ""}${diff}kg</span>` : ""}</div>`;
+      if (currentUser && memberId === currentUser.id) myLatestKg = Number(last.kg);
+      const tgt = currentUser && memberId === currentUser.id ? `<div class="pro-target">🎯 하루 목표 단백질 <b>${Math.round(last.kg * PROTEIN_PER_KG)}g</b> <span>(체중 ${esc(last.kg)}kg × ${PROTEIN_PER_KG})</span></div>` : "";
+      el.innerHTML = tgt + weightChartSvg(list) + `<div class="weight-summary">최근 ${esc(last.kg)}kg${list.length > 1 ? ` · ${shortDate(first.date)}부터 <span style="color:${diff <= 0 ? '#16a34a' : '#dc2626'};">${diff > 0 ? "+" : ""}${diff}kg</span>` : ""}</div>`;
     } catch (e) { el.innerHTML = "불러오기 실패"; }
   }
 
@@ -2183,8 +2292,9 @@
     if (!selectedMealType) selectedMealType = guessMealType();
     renderMealPickers();
     renderMealFlow();
-    try { await loadMyMealsRange(1); } catch (e) {}
+    try { await Promise.all([loadMyMealsRange(1), myLatestKg === null ? loadMyWeight() : null, myPet ? null : loadMyPetData()]); } catch (e) {}
     renderMyMeals();
+    renderDietTop();
     // 피드백 확인 처리
     if (unseenFeedbackMeals().length) {
       const nowIso = new Date().toISOString();
@@ -2252,7 +2362,9 @@
   function renderMealFlow() {
     const box = document.getElementById("meal-flow");
     const pb = document.getElementById("btn-meal-photo"), hint = document.getElementById("meal-sub-hint");
+    renderFavMeals();
     if (!mealFlow) { box.innerHTML = ""; pb.style.display = "block"; hint.style.display = "block"; return; }
+    if (!mealFlow.thumb) { pb.style.display = "none"; hint.style.display = "none"; box.innerHTML = `<div class="meal-flow-box"><div class="spinner"></div><div style="text-align:center; font-size:13px; color:var(--sub-text);">저장하는 중...</div></div>`; return; }
     pb.style.display = "none"; hint.style.display = "none";
     const st = mealFlow.stage;
     let html = `<div class="meal-flow-box"><img class="meal-flow-photo" src="${mealFlow.thumb}" alt="식단 사진">`;
@@ -2269,6 +2381,66 @@
     if (st !== "analyzing" && st !== "saving") html += `<span class="link-btn" onclick="cancelMealFlow()">취소</span>`;
     box.innerHTML = html + `</div>`;
   }
+  function renderDietTop() {
+    try {
+      myPet = computePet(currentUser, myReservations, myAllMeals, myWorkoutLogs, myQuizLogs);
+      const p = myPet, N = petName(currentUser);
+      const box = document.getElementById("diet-pet-img");
+      box.className = `diet-pet-img pet-${p.stage === 0 ? "egg" : p.mood}`;
+      box.innerHTML = petSvg(p.stage, p.mood, p.xp, p.branch);
+      const tp = todayProtein();
+      let say;
+      if (p.mood === "sick") say = petMessage(p);
+      else if (!tp.meals.length) say = `${N}: 배고파요! 🍚 오늘 첫 끼를 올려주세요`;
+      else if (proteinTarget() && tp.g >= proteinTarget()) say = `${N}: 단백질 꽉 채웠어요! 근육이 자라는 느낌 💪`;
+      else say = `${N}: 오늘 ${tp.meals.length}끼 먹었어요 😋 단백질 조금만 더!`;
+      document.getElementById("diet-pet-say").innerText = say;
+    } catch (e) {}
+    document.getElementById("diet-protein-box").innerHTML = proteinGaugeHtml(false);
+    renderFavMeals();
+  }
+
+  // ---------- 자주 먹는 식단 ----------
+  function favMeals() { return Array.isArray(currentUser.favMeals) ? currentUser.favMeals : []; }
+  function renderFavMeals() {
+    const el = document.getElementById("fav-meals");
+    if (!el) return;
+    const favs = favMeals();
+    if (mealFlow) { el.innerHTML = ""; return; }
+    el.innerHTML = `<div class="fav-wrap"><div style="font-size: 13px; font-weight: 900; margin-bottom: 8px;">⭐ 자주 먹는 식단 <span style="font-size: 11px; color: var(--sub-text); font-weight: 700;">사진 없이 한 번에 기록</span></div>
+      ${favs.length ? `<div class="fav-chips">${favs.map((f, i) => `<span class="fav-chip" onclick="logFavMeal(${i})">${gradeBadge(f.grade, true)} ${esc(f.food)}<span class="x" onclick="event.stopPropagation(); removeFavMeal(${i})">✕</span></span>`).join("")}</div>`
+        : `<div style="font-size: 12px; color: var(--sub-text); line-height: 1.5;">아래 '최근 7일 식단'에서 <b>⭐ 자주 먹는 식단으로 저장</b>을 누르면 여기에 생겨요. (최대 6개)</div>`}</div>`;
+  }
+  async function saveFavMeals(list) {
+    await db.collection("members").doc(currentUser.id).update({ favMeals: list });
+    currentUser.favMeals = list;
+  }
+  async function addFavMeal(mealId) {
+    const m = myMeals.find(x => x.id === mealId);
+    if (!m) return;
+    const favs = favMeals();
+    if (favs.some(f => f.food === m.food)) return alert("이미 자주 먹는 식단에 있어요.");
+    if (favs.length >= 6) return alert("자주 먹는 식단은 6개까지예요. 안 쓰는 것을 ✕로 지워주세요.");
+    try {
+      await saveFavMeals([...favs, { food: m.food, carb: m.carb, protein: m.protein, fat: m.fat, kcal: m.kcal || 0, grade: m.grade, reason: m.reason || "" }]);
+      renderFavMeals(); renderMyMeals();
+    } catch (e) { alert("저장 실패"); }
+  }
+  async function removeFavMeal(i) {
+    const favs = favMeals();
+    if (!favs[i] || !confirm(`'${favs[i].food}'을(를) 자주 먹는 식단에서 지울까요?`)) return;
+    try { await saveFavMeals(favs.filter((_, k) => k !== i)); renderFavMeals(); renderMyMeals(); } catch (e) { alert("삭제 실패"); }
+  }
+  async function logFavMeal(i) {
+    const f = favMeals()[i];
+    if (!f) return;
+    const date = toDateStr(selectedMealDay === "yesterday" ? addDays(new Date(), -1) : new Date());
+    if (myMeals.some(m => m.date === date && m.mealType === selectedMealType && m.food === f.food)) return alert(`${selectedMealType}에 이미 '${f.food}'을(를) 기록했어요.`);
+    if (!confirm(`[${selectedMealDay === "yesterday" ? "어제" : "오늘"} ${selectedMealType}] ${f.food}\n이대로 기록할까요?`)) return;
+    mealFlow = { token: Date.now(), stage: "saving", thumb: null, mealType: selectedMealType, day: selectedMealDay, attempt: 1, hint: "", result: { ...f }, notice: "" };
+    await saveMeal("fav");
+  }
+
   function cancelMealFlow() { mealFlow = null; renderMealFlow(); }
   function mealYes() { saveMeal(mealFlow.attempt === 1 ? "ai" : "ai_retry"); }
   function mealNo() { if (!mealFlow) return; mealFlow.stage = mealFlow.stage === "confirm1" ? "askName" : "manual"; renderMealFlow(); }
@@ -2288,7 +2460,7 @@
 
   async function saveMeal(source) {
     if (!mealFlow || !mealFlow.result) return;
-    const r = mealFlow.result;
+    const r = mealFlow.result, savedType = mealFlow.mealType;
     mealFlow.stage = "saving"; renderMealFlow();
     const now = new Date();
     const date = toDateStr(mealFlow.day === "yesterday" ? addDays(now, -1) : now);
@@ -2301,20 +2473,22 @@
         date, month, time: `${pad2(now.getHours())}:${pad2(now.getMinutes())}`, mealType: mealFlow.mealType,
         food: r.food || "", carb: Number(r.carb) || 0, protein: Number(r.protein) || 0, fat: Number(r.fat) || 0,
         kcal: Number(r.kcal) || 0, grade: GRADE_LIST.includes(r.grade) ? r.grade : "-", reason: r.reason || "",
-        source, feedback: null, visibility: "trainer",
+        source, feedback: null, visibility: "trainer", noPhoto: !mealFlow.thumb, proteinG: mealProteinG({ kcal: r.kcal, protein: r.protein, source }) || 0,
         gymDate: `${currentGymId}_${date}`, memberMonth: `${currentUser.id}_${month}`, createdAt: now.toISOString()
       });
-      batch.set(db.collection("mealPhotos").doc(ref.id), { gymId: currentGymId, memberId: currentUser.id, gymDate: `${currentGymId}_${date}`, thumb: mealFlow.thumb, createdAt: now.toISOString() });
+      if (mealFlow.thumb) batch.set(db.collection("mealPhotos").doc(ref.id), { gymId: currentGymId, memberId: currentUser.id, gymDate: `${currentGymId}_${date}`, thumb: mealFlow.thumb, createdAt: now.toISOString() });
       await batch.commit();
-      photoCache.set(ref.id, mealFlow.thumb);
+      if (mealFlow.thumb) photoCache.set(ref.id, mealFlow.thumb);
       mealFlow = null; selectedMealDay = "today"; selectedMealType = guessMealType();
       renderMealPickers(); renderMealFlow();
       await loadMyMealsRange(1);
       const s = computeStreak(myMeals);
       const gain = mealXp({ grade: GRADE_LIST.includes(r.grade) ? r.grade : "-" });
-      alert(`🍚 ${petName(currentUser)}에게 밥을 줬어요! (+${gain})${s.n >= 2 ? `\n🔥 식단 ${s.n}일 연속 기록 중!` : ""}`);
-      renderMyMeals(); loadMemberReportPanel(); loadRanking(document.getElementById("member-ranking"), false);
+      const sickMsg = mealFlow === null && savedType === "야식" ? `\n\n🤢 앗, 야식이에요! ${petName(currentUser)}가 배탈이 났어요...` : "";
+      alert(`🍚 ${petName(currentUser)}에게 밥을 줬어요! (+${gain})${s.n >= 2 ? `\n🔥 식단 ${s.n}일 연속 기록 중!` : ""}${sickMsg}`);
+      renderMyMeals(); renderDietTop(); loadMemberReportPanel(); loadRanking(document.getElementById("member-ranking"), false);
     } catch (e) {
+      if (source === "fav") { mealFlow = null; renderMealFlow(); alert("저장에 실패했어요. 잠시 후 다시 시도해 주세요."); return; }
       mealFlow.stage = source === "manual" ? "manual" : (mealFlow.attempt === 1 ? "confirm1" : "confirm2");
       renderMealFlow();
       alert("저장에 실패했어요. 잠시 후 다시 시도해 주세요.");
@@ -2330,7 +2504,7 @@
       catch (e) { img.src = NO_PHOTO; }
     }));
   }
-  function sourceTag(source) { return source === "manual" ? `<span class="src-tag">직접 입력</span>` : (source === "ai_retry" ? `<span class="src-tag">이름 보정</span>` : ""); }
+  function sourceTag(source) { return source === "fav" ? `<span class="src-tag" style="background:#fef3c7; color:#92400e;">⭐ 자주 먹는</span>` : source === "manual" ? `<span class="src-tag">직접 입력</span>` : (source === "ai_retry" ? `<span class="src-tag">이름 보정</span>` : ""); }
   async function fetchMemberMonthMeals(memberId, month) {
     const snap = await db.collection("meals").where("memberMonth", "==", `${memberId}_${month}`).get();
     return snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -2346,13 +2520,15 @@
     meals.forEach(m => {
       if (m.date !== last) { last = m.date; html += `<div class="meal-date-head">${m.date === todayStr() ? "오늘" : shortDate(m.date)}</div>`; }
       const fresh = (m.feedback || m.comment) && (m.feedbackAt || "") > prevSeen;
-      html += `<div class="meal-item ${fresh ? 'fresh' : ''}"><img class="meal-item-thumb" data-photo="${m.id}" alt="">
+      html += `<div class="meal-item ${fresh ? 'fresh' : ''}"><img class="meal-item-thumb" ${m.noPhoto ? `src="${FAV_PHOTO}"` : `data-photo="${m.id}"`} alt="">
         <div style="flex:1; min-width:0;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><div style="font-size:12px; color:var(--sub-text); font-weight:700;">${esc(m.mealType)}${sourceTag(m.source)}</div>${gradeBadge(m.grade, true)}</div>
           <div style="font-size:14px; font-weight:800; margin-top:2px; word-break:keep-all;">${esc(m.food)}</div>
           ${m.source === "manual" ? "" : macroHtml(m)}
+          ${mealProteinG(m) ? `<div style="font-size:12px; font-weight:800; color:#1d4ed8; margin-top:2px;">💪 단백질 약 ${mealProteinG(m)}g</div>` : ""}
           ${m.reason ? `<div style="font-size:12px; color:#475569; margin-top:4px;">${esc(m.reason)}</div>` : ""}
           ${(m.feedback || m.comment) ? `<div class="fb-text">💬 쌤${m.feedback ? `: ${esc(FEEDBACK_LONG[m.feedback] || "")}` : ""}${fresh ? '<span class="new-tag">NEW</span>' : ''}${m.comment ? `<div class="fb-comment">${esc(m.comment)}</div>` : ""}</div>` : ""}
+          ${m.source !== "manual" && GRADE_LIST.includes(m.grade) ? (favMeals().some(f => f.food === m.food) ? `<div class="fav-add" style="color:#16a34a; cursor:default;">⭐ 자주 먹는 식단에 있어요</div>` : `<div class="fav-add" onclick="addFavMeal('${m.id}')">⭐ 자주 먹는 식단으로 저장</div>`) : ""}
         </div></div>`;
     });
     list.innerHTML = html;
@@ -2586,7 +2762,7 @@
     if (q) meals = meals.filter(m => (m.memberName || "").toLowerCase().includes(q));
     if (meals.length === 0) { list.innerHTML = `<div class="note-box">${trainerMealFilter === "pending" ? "피드백할 식단이 없어요 🎉" : "최근 3일간 올라온 식단이 없어요."}</div>`; return; }
     list.innerHTML = meals.map(m => `<div class="meal-item ${(m.feedback || m.comment) ? "" : "pending"}">
-      <img class="meal-item-thumb" data-photo="${m.id}" alt="" style="width:76px; height:76px;">
+      <img class="meal-item-thumb" ${m.noPhoto ? `src="${FAV_PHOTO}"` : `data-photo="${m.id}"`} alt="" style="width:76px; height:76px;">
       <div style="flex:1; min-width:0;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><div style="font-size:13px; font-weight:800;">${esc(m.memberName)} <span style="font-size:11px; color:var(--sub-text); font-weight:600;">${shortDate(m.date)} ${esc(m.mealType)}</span></div>${gradeBadge(m.grade, true)}</div>
         <div style="font-size:14px; font-weight:700; margin-top:2px; word-break:keep-all;">${esc(m.food)}${sourceTag(m.source)}</div>
@@ -2943,8 +3119,12 @@
       if (todayLog && todayLog.status === "rest") energy = Math.max(energy, 70);
     }
     const h = now.getHours();
+    const lateToday = (meals || []).some(m => m.mealType === "야식" && m.date === today);
+    const lateYest = (meals || []).some(m => m.mealType === "야식" && m.date === yest);
+    const sick = lateToday || (lateYest && h < 14);
     let mood;
-    if (h >= 23 || h < 6) mood = "sleep";
+    if (sick) mood = "sick";
+    else if (h >= 23 || h < 6) mood = "sleep";
     else if (hunger <= 35 && energy <= 25) mood = "sad";
     else if (hunger <= 35) mood = "hungry";
     else if (energy <= 25) mood = "tired";
@@ -2952,7 +3132,7 @@
     else mood = "normal";
     return {
       xp, stage, branch, key: formKey(stage, branch), name: formName(stage, branch),
-      cur, nxt, hunger, energy, mood, lastDays, todayLog, attendedToday, checkedToday: Boolean(todayLog) || attendedToday,
+      cur, nxt, hunger, energy, mood, lateToday, lastDays, todayLog, attendedToday, checkedToday: Boolean(todayLog) || attendedToday,
       workouts30, mealDays30, avg30, quizN, quizRate, misses, todayQuiz
     };
   }
@@ -3172,13 +3352,15 @@
         [-1, 1].forEach(sd => {
           const ex = Math.round(X(F.dx * sd)) - (sd < 0 ? 1 : 0);
           if (F.style === "cute") {
-            if (fm === "happy") { set(ex - 1, ey + 1, MX_OUT); set(ex, ey, MX_OUT); set(ex + 1, ey + 1, MX_OUT); }
+            if (fm === "sick") { set(ex - 1, ey - 1, MX_OUT); set(ex + 1, ey - 1, MX_OUT); set(ex, ey, MX_OUT); set(ex - 1, ey + 1, MX_OUT); set(ex + 1, ey + 1, MX_OUT); set(ex, ey + 3, "#8fd16a"); set(ex + 1, ey + 3, "#8fd16a"); }
+            else if (fm === "happy") { set(ex - 1, ey + 1, MX_OUT); set(ex, ey, MX_OUT); set(ex + 1, ey + 1, MX_OUT); }
             else if (fm === "sleep" || fm === "tired") { set(ex - 1, ey, MX_OUT); set(ex, ey + (fm === "sleep" ? 1 : 0), MX_OUT); set(ex + 1, ey, MX_OUT); }
             else { for (let yy = 0; yy < 3; yy++) for (let xx = 0; xx < 2; xx++) set(ex + xx, ey - 1 + yy, MX_OUT); set(ex, ey - 1, "#ffffff"); if (fm === "sad") { set(ex, ey + 2, "#6cc7ff"); set(ex, ey + 3, "#6cc7ff"); } }
             return;
           }
           // 보스 눈: 빛나는 눈 + 찌푸린 눈썹
-          if (fm === "happy") { set(ex - 1, ey + 1, F.eye); set(ex, ey, F.eye); set(ex + 1, ey, F.eye); set(ex + 2, ey + 1, F.eye); }
+          if (fm === "sick") { set(ex - 1, ey - 1, MX_OUT); set(ex + 2, ey - 1, MX_OUT); set(ex, ey, MX_OUT); set(ex + 1, ey, MX_OUT); set(ex - 1, ey + 1, MX_OUT); set(ex + 2, ey + 1, MX_OUT); set(ex, ey + 3, "#8fd16a"); set(ex + 1, ey + 3, "#8fd16a"); }
+          else if (fm === "happy") { set(ex - 1, ey + 1, F.eye); set(ex, ey, F.eye); set(ex + 1, ey, F.eye); set(ex + 2, ey + 1, F.eye); }
           else if (fm === "sleep") { set(ex - 1, ey, MX_OUT); set(ex, ey + 1, MX_OUT); set(ex + 1, ey + 1, MX_OUT); set(ex + 2, ey, MX_OUT); }
           else if (fm === "tired") { set(ex - 1, ey + 1, MX_OUT); for (let i = 0; i < 3; i++) set(ex + i, ey + 1, F.eye); set(ex - 1, ey, MX_OUT); set(ex, ey, MX_OUT); set(ex + 1, ey, MX_OUT); set(ex + 2, ey, MX_OUT); }
           else {
@@ -3192,7 +3374,8 @@
         if (F.mouth !== "none") {
           const my = Math.round(Y(F.mouthY)), mx = Math.round(X(0));
           const dark = "#3a0614", red = "#8e1b33", wt = "#ffffff";
-          if (fm === "happy") { for (let i = -3; i <= 2; i++) { set(mx + i, my, dark); set(mx + i, my + 1, red); } for (let i = -2; i <= 1; i++) set(mx + i, my + 2, dark); set(mx - 2, my, wt); set(mx + 1, my, wt); }
+          if (fm === "sick") { for (let i = -3; i <= 2; i++) set(mx + i, my + ((i + 4) % 2), dark); set(mx + 3, my + 2, "#8fd16a"); set(mx + 3, my + 3, "#8fd16a"); }
+          else if (fm === "happy") { for (let i = -3; i <= 2; i++) { set(mx + i, my, dark); set(mx + i, my + 1, red); } for (let i = -2; i <= 1; i++) set(mx + i, my + 2, dark); set(mx - 2, my, wt); set(mx + 1, my, wt); }
           else if (fm === "hungry") { for (let i = -2; i <= 1; i++) { set(mx + i, my - 1, dark); set(mx + i, my + 2, dark); } for (let i = -2; i <= 1; i++) { set(mx + i, my, red); set(mx + i, my + 1, red); } set(mx - 3, my, dark); set(mx + 2, my, dark); set(mx - 3, my + 1, dark); set(mx + 2, my + 1, dark); set(mx + 3, my + 3, "#6cc7ff"); set(mx + 3, my + 4, "#6cc7ff"); }
           else if (fm === "sad") { set(mx - 2, my + 1, dark); for (let i = -1; i <= 0; i++) set(mx + i, my, dark); set(mx + 1, my + 1, dark); }
           else if (fm === "sleep") { set(mx - 1, my, dark); set(mx, my, dark); }
@@ -3222,8 +3405,9 @@
     const fk = formKey(stage, branch);
     const url = (!silhouette && petImgOverride[fk]) || drawMonster(stage, mood, xp, branch, silhouette);
     const zz = (mood === "sleep" || (stage >= 6 && branch === "lazy")) && !silhouette ? `<text x="96" y="20" font-size="14" font-weight="900" fill="#92400e" class="pet-zz" font-family="monospace">Zz</text>` : "";
+    const ill = mood === "sick" && !silhouette ? `<text x="90" y="28" font-size="18">🤢</text>` : "";
     const q = silhouette ? `<text x="60" y="82" font-size="30" font-weight="900" fill="#64748b" text-anchor="middle" font-family="monospace">?</text>` : "";
-    return `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="pet-body"><image href="${url}" x="0" y="8" width="120" height="120" style="image-rendering: pixelated"/></g>${q}${zz}</svg>`;
+    return `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="pet-body"><image href="${url}" x="0" y="8" width="120" height="120" style="image-rendering: pixelated"/></g>${q}${zz}${ill}</svg>`;
   }
   // 직접 만든 그림(images/pet/<키>.png)이 있으면 자동으로 사용
   (function loadPetOverrides() {
@@ -3234,11 +3418,13 @@
 
   function petMessage(p, st) {
     const N = petName(currentUser);
+    if (p.stage === 0 && p.mood === "sick") return `알이 부들부들... 야식 냄새에 속이 안 좋대요 🤢 오늘은 가볍게!`;
     if (p.stage === 0 && p.mood !== "sleep") {
       if (p.xp >= 40) return `알에 금이 갔어요! 곧 ${josa(N, "이가", "가")} 태어나요 🐣`;
       return `${josa(N, "이는", "는")} 아직 알 속에 있어요. 식단과 운동으로 깨워주세요!`;
     }
     switch (p.mood) {
+      case "sick": return p.lateToday ? `야식 먹어서 배가 아파요... 🤢 오늘은 그만 먹고 자요` : `어젯밤 야식 때문에 아직 속이 더부룩해요 🤢 오늘은 가볍게!`;
       case "sleep": return `${josa(N, "이는", "는")} 쿨쿨 자는 중... 💤`;
       case "sad": return `배고프고 기운이 없어요... 😢 밥이랑 운동이 필요해요`;
       case "hungry": return `배고파요! 🍚 식단 사진으로 밥 주세요`;
