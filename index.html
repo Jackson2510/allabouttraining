@@ -240,6 +240,70 @@
     .weight-summary { font-size: 12px; color: var(--sub-text); font-weight: 700; text-align: center; margin-bottom: 10px; }
 
     .promo-title { white-space: pre-line; }
+    /* 다마고치 펫 */
+    .pet-box { flex: 0 0 124px; height: 158px; background: rgba(255,255,255,0.65); border-radius: 14px; margin-right: 14px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; cursor: pointer; position: relative; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .pet-box svg { width: 112px; height: 122px; overflow: visible; }
+    .pet-stage { font-size: 11px; font-weight: 900; color: #92400e; background: #fff; border-radius: 10px; padding: 2px 8px; margin-top: 2px; max-width: 116px; text-align: center; line-height: 1.25; word-break: keep-all; }
+    .pet-body { transform-origin: 60px 120px; animation: petIdle 2.4s ease-in-out infinite; }
+    .pet-happy .pet-body { animation: petHop 1.1s ease-in-out infinite; }
+    .pet-tired .pet-body, .pet-sad .pet-body { animation: petSway 4s ease-in-out infinite; }
+    .pet-sleep .pet-body { animation: petIdle 4.5s ease-in-out infinite; }
+    .pet-egg .pet-body { animation: petWobble 2.6s ease-in-out infinite; }
+    .pet-jump .pet-body { animation: petJump 0.6s ease-out 1; }
+    @keyframes petIdle { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.97); } }
+    @keyframes petHop { 0%,100% { transform: translateY(0) scale(1,1); } 15% { transform: translateY(0) scale(1.06,0.92); } 45% { transform: translateY(-12px) scale(0.96,1.05); } 70% { transform: translateY(0) scale(1.04,0.96); } }
+    @keyframes petSway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    @keyframes petWobble { 0%,70%,100% { transform: rotate(0); } 78% { transform: rotate(-7deg); } 86% { transform: rotate(7deg); } 93% { transform: rotate(-4deg); } }
+    @keyframes petJump { 0% { transform: translateY(0) scale(1.08,0.9); } 40% { transform: translateY(-22px) scale(0.95,1.06); } 100% { transform: translateY(0) scale(1,1); } }
+    .pet-zz { animation: petZz 2.4s ease-in-out infinite; }
+    @keyframes petZz { 0%,100% { opacity: 0.2; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+    .pet-gauges { background: rgba(255,255,255,0.55); border-radius: 12px; padding: 10px 12px; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .gauge { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: #78350f; }
+    .gauge > span { flex: 0 0 62px; }
+    .gauge .bar { flex: 1; height: 10px; background: rgba(120,53,15,0.15); border-radius: 5px; overflow: hidden; }
+    .gauge .bar i { display: block; height: 100%; border-radius: 5px; transition: width 0.6s; }
+    .gauge .val { flex: 0 0 34px; text-align: right; font-size: 11px; }
+    .pet-xp-text { font-size: 11px; color: #92400e; font-weight: 700; text-align: right; }
+    .pet-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .pet-actions button { flex: 1; margin: 0; padding: 11px 4px; font-size: 13px; font-weight: 900; background: #ffffff; color: #92400e; border-radius: 10px; }
+    .pet-actions button:hover { background: #fffbeb; }
+    .pet-actions button.done { background: #dcfce7; color: #166534; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 1000; }
+    .modal-card { background: #fff; border-radius: 20px; padding: 22px 20px 16px; width: 100%; max-width: 340px; text-align: center; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+    .modal-card button { margin: 0; }
+    .modal-title { font-size: 21px; font-weight: 900; }
+    .modal-sub { font-size: 13px; color: var(--sub-text); line-height: 1.5; }
+    .xp-pop { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 900; color: #16a34a; background: #fff; border-radius: 999px; padding: 2px 8px; animation: xpPop 1.6s ease-out forwards; pointer-events: none; white-space: nowrap; }
+    @keyframes xpPop { 0% { opacity: 0; transform: translate(-50%, 8px); } 20% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -18px); } }
+    .quiz-opt { text-align: left; background: #fff; color: #0f172a; border: 2px solid var(--border); font-size: 15px; font-weight: 700; padding: 13px 14px; line-height: 1.4; }
+    .quiz-opt:hover { background: #f8fafc; }
+    .quiz-opt:disabled { cursor: default; color: #0f172a; background: #fff; }
+    .quiz-opt.right, .quiz-opt.right:disabled { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-opt.wrong, .quiz-opt.wrong:disabled { border-color: #ef4444; background: #fee2e2; color: #7f1d1d; }
+    .quiz-verdict { font-size: 16px; font-weight: 900; margin-bottom: 6px; }
+    .quiz-verdict.ok { color: #15803d; } .quiz-verdict.no { color: #b91c1c; }
+    .quiz-exp { font-size: 13px; color: #334155; background: #f8fafc; border-radius: 10px; padding: 10px 12px; line-height: 1.55; }
+    /* 코멘트 */
+    .comment-row { display: flex; gap: 6px; margin-top: 8px; }
+    .comment-row input { margin: 0; padding: 8px 10px; font-size: 13px; flex: 1; min-width: 0; }
+    .comment-row button { width: auto; padding: 8px 12px; font-size: 12px; margin: 0; white-space: nowrap; }
+    .fb-comment { font-size: 13px; font-weight: 700; color: #0f172a; background: #eff6ff; border-radius: 8px; padding: 6px 9px; margin-top: 4px; line-height: 1.45; }
+    /* 쪽지 */
+    .inbox-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 8px; padding: 9px 8px; background: #ffffff; color: #92400e; border: 2px solid #ffffff; border-radius: 10px; font-size: 13px; font-weight: 900; box-shadow: 0 2px 6px rgba(146,64,14,0.18); }
+    .inbox-btn:hover { background: #fffbeb; }
+    .inbox-btn.has-new { border-color: #ef4444; animation: inboxPulse 1.6s ease-in-out infinite; }
+    @keyframes inboxPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    .inbox-badge { background: #ef4444; color: #fff; font-size: 11px; font-weight: 900; border-radius: 999px; min-width: 20px; height: 20px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; }
+    .thread { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; padding: 4px 2px 8px; }
+    .bubble-row { display: flex; flex-direction: column; }
+    .bubble-row.mine { align-items: flex-end; }
+    .bubble { max-width: 82%; padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+    .bubble-row.mine .bubble { background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
+    .bubble-row.theirs .bubble { background: #f1f5f9; color: #0f172a; border-bottom-left-radius: 4px; }
+    .bubble-meta { font-size: 10px; color: var(--sub-text); margin: 2px 4px 0; }
+    .msg-compose { display: flex; gap: 6px; align-items: flex-end; margin-top: 8px; }
+    .msg-compose textarea { margin: 0; flex: 1; min-width: 0; resize: none; font-size: 14px; }
+    .msg-compose button { width: auto; padding: 12px 16px; margin: 0; white-space: nowrap; }
     .home-promo { display: flex; align-items: center; gap: 12px; text-decoration: none; padding: 14px; margin-bottom: 16px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #4ade80; border-radius: 14px; }
     .home-promo-icon { width: 42px; height: 42px; min-width: 42px; border-radius: 50%; background: #16a34a; display: flex; align-items: center; justify-content: center; font-size: 20px; }
     .home-promo-tag { font-size: 12px; color: #16a34a; font-weight: 800; margin-bottom: 2px; }
@@ -300,8 +364,9 @@
     <div id="msub-home">
       <div class="rpg-dashboard">
         <div class="rpg-flex">
-          <div class="rpg-avatar" id="dash-avatar">
-            <img id="dash-char-img" src="./images/male_member_1.png" alt="캐릭터">
+          <div class="pet-box" id="pet-box" onclick="petTap()" role="button" aria-label="펫 쓰다듬기">
+            <div id="pet-svg"></div>
+            <div class="pet-stage" id="pet-stage" onclick="event.stopPropagation(); renamePet()">알</div>
           </div>
           <div style="flex: 1; min-width: 0;">
             <div style="font-size: 13px; font-weight: 800; color: #92400e; margin-bottom: 2px;">Lv.<span id="dash-level">1</span> <span id="dash-rank"></span></div>
@@ -309,9 +374,34 @@
             <div style="font-size: 12px; margin-bottom: 3px; font-weight: 600;">누적 수업: <span id="dash-attended" style="color: #ea580c; font-weight: 800;">0</span>회 <span style="font-size: 10px; opacity: 0.75;">(다음 레벨까지 <span id="dash-next">10</span>회)</span></div>
             <div style="font-size: 12px; margin-bottom: 3px; font-weight: 600;">남은 수업: <strong style="color: #dc2626; font-size: 14px;"><span id="dash-remain">0</span></strong>회</div>
             <div style="font-size: 11px; margin-top: 6px; font-weight: 500; opacity: 0.8;">유효기간: <span id="dash-expire"></span>까지</div>
+            <button type="button" class="inbox-btn" id="inbox-btn" onclick="openInbox()">✉️ 쪽지함 <span id="inbox-badge" class="inbox-badge" style="display:none;"></span></button>
           </div>
         </div>
+        <div class="pet-gauges">
+          <div class="gauge"><span>🍚 배부름</span><div class="bar"><i id="g-hunger" style="width:0; background:#f59e0b;"></i></div><span class="val" id="g-hunger-v"></span></div>
+          <div class="gauge"><span>⚡ 체력</span><div class="bar"><i id="g-energy" style="width:0; background:#3b82f6;"></i></div><span class="val" id="g-energy-v"></span></div>
+          <div class="gauge"><span>🌱 성장</span><div class="bar"><i id="g-xp" style="width:0; background:#16a34a;"></i></div><span class="val" id="g-xp-v"></span></div>
+          <div class="pet-xp-text" id="pet-xp-text"></div>
+          <div id="pet-branch-line" style="font-size: 11px; color: #78350f; line-height: 1.55; border-top: 1px dashed rgba(120,53,15,0.25); padding-top: 6px;"></div>
+        </div>
         <div class="speech" id="dash-speech">오늘도 화이팅! 💪</div>
+        <div class="pet-actions">
+          <button type="button" onclick="switchMemberTab('diet')">🍚 밥 주기 (식단)</button>
+          <button type="button" id="pet-workout-btn" onclick="openWorkoutCheck(true)">💪 오늘 운동 체크</button>
+        </div>
+        <div class="pet-actions" style="margin-top: 8px;">
+          <button type="button" id="pet-quiz-btn" onclick="openQuiz()">🧠 오늘의 건강 퀴즈 (+5)</button>
+        </div>
+        <div style="margin-top: 8px; font-size: 12px; text-align: center; color: #92400e; cursor: pointer; font-weight: 900;" onclick="toggleEl('pet-help')">📖 펫 도감 · 키우는 법 ▾</div>
+        <div id="pet-help" style="display: none; background: #fffbeb; border-radius: 10px; padding: 12px; margin-top: 6px; font-size: 12px; color: #78350f; line-height: 1.7;">
+          <div style="font-weight: 900; margin-bottom: 2px;">🌱 성장 점수</div>
+          🏋️ 수업 출석 +35 · 예약만 하면 +5<br>💪 혼자 운동 체크 +15<br>🍚 식단 올리기 +3~12 (등급이 좋을수록 많이, 하루 5끼까지)<br>🧠 건강 퀴즈 정답 +5 (하루 1문제)<br>
+          <div style="font-weight: 900; margin: 8px 0 2px;">⚠️ 돌봄 실수</div>
+          식단도 운동도(휴식 체크도) 없이 지나간 날은 '돌봄 실수'로 쌓여요. 실수가 많으면 좋은 진화를 못 해요.<br>
+          <div style="font-weight: 900; margin: 8px 0 2px;">🔀 진화 갈래</div>
+          청소년부터는 <b>최근 30일 운동·식단·퀴즈·돌봄 실수</b>로 모습이 정해져요. 위에서부터 먼저 맞는 조건으로 진화하고, 습관이 바뀌면 방향도 바뀌어요!
+          <div id="pet-dex" style="margin-top: 10px;"></div>
+        </div>
         <div style="margin-top: 12px; font-size: 12px; text-align: center; background: #fef3c7; color: #b45309; padding: 8px; border-radius: 8px; cursor: pointer; font-weight: bold; border: 1px solid #fde68a;" onclick="toggleEl('dash-benefits-list')">🏆 레벨별 등급 및 혜택 보기 ▾</div>
         <div id="dash-benefits-list" style="display: none; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px; margin-top: 6px; font-size: 12px; color: #78350f; line-height: 1.6;"></div>
       </div>
@@ -355,6 +445,17 @@
     </div>
 
     <!-- 식단 -->
+    <div id="msub-inbox" style="display: none;">
+      <div class="box">
+        <div class="box-title"><span>✉️ 쌤과의 쪽지</span><button type="button" class="sub-btn small" onclick="switchMemberTab('home')">← 홈으로</button></div>
+        <div class="thread" id="member-thread"></div>
+        <div class="msg-compose">
+          <textarea id="member-msg-input" rows="2" maxlength="300" placeholder="쌤에게 쪽지 보내기 (예: 내일 수업 30분 늦어요)"></textarea>
+          <button type="button" onclick="sendMemberMessage()">보내기</button>
+        </div>
+      </div>
+    </div>
+
     <div id="msub-diet" style="display: none;">
       <div class="box">
         <div class="box-title">📸 식단 올리기</div>
@@ -392,6 +493,36 @@
     </div>
   </div>
 
+  <div id="daily-modal" class="modal-bg" style="display: none;">
+    <div class="modal-card">
+      <div id="daily-pet" style="display: flex; justify-content: center;"></div>
+      <div class="modal-title">오늘 운동하셨나요?</div>
+      <div class="modal-sub" id="daily-sub"></div>
+      <button type="button" class="green-btn" onclick="answerWorkout('done')">💪 했어요! (+15)</button>
+      <button type="button" class="ghost-btn" onclick="answerWorkout('rest')">😌 오늘은 쉬어요</button>
+      <span class="link-btn" onclick="closeWorkoutLater()">이따 할게요</span>
+    </div>
+  </div>
+
+  <div id="quiz-modal" class="modal-bg" style="display: none;">
+    <div class="modal-card" style="text-align: left;">
+      <div id="quiz-count" style="font-size: 12px; font-weight: 800; color: #92400e;"></div>
+      <div id="quiz-q" style="font-size: 18px; font-weight: 900; line-height: 1.45;"></div>
+      <div id="quiz-opts" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      <div id="quiz-result"></div>
+      <span class="link-btn" id="quiz-close" onclick="closeQuiz()">나중에 풀게요</span>
+    </div>
+  </div>
+
+  <div id="evo-modal" class="modal-bg" style="display: none;">
+    <div class="modal-card">
+      <div id="evo-pet" style="display: flex; justify-content: center;"></div>
+      <div class="modal-title" id="evo-title">진화했어요! 🎉</div>
+      <div class="modal-sub" id="evo-sub"></div>
+      <button type="button" class="green-btn" onclick="closeEvolution()">좋아요!</button>
+    </div>
+  </div>
+
   <!-- ================= 3. 트레이너 화면 ================= -->
   <div id="view-trainer" class="section">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 6px;">
@@ -412,7 +543,13 @@
         <input type="text" id="search-member" placeholder="이름 또는 전화번호 검색" oninput="renderMemberList()" style="flex: 2; margin-bottom: 0;">
         <button type="button" onclick="openAddMember()" class="green-btn" style="flex: 1; padding: 12px 4px; font-size: 14px;">+ 회원 추가</button>
       </div>
-      <div id="member-summary-line" style="font-size: 12px; color: var(--sub-text); font-weight: 700; margin: 8px 0 12px;"></div>
+      <div id="member-summary-line" style="font-size: 12px; color: var(--sub-text); font-weight: 700; margin: 8px 0 8px;"></div>
+      <button type="button" class="ghost-btn" style="margin-bottom: 12px; padding: 10px; font-size: 13px;" onclick="toggleEl('broadcast-box')">📢 회원 전체에게 쪽지 보내기</button>
+      <div id="broadcast-box" class="box" style="display: none;">
+        <div class="box-title">📢 전체 쪽지</div>
+        <textarea id="broadcast-input" rows="3" maxlength="300" placeholder="예: 이번 주 토요일은 센터 휴무입니다. 일정 참고해 주세요!"></textarea>
+        <button type="button" onclick="sendBroadcast()">전체 회원에게 보내기</button>
+      </div>
       <div id="member-list">데이터 불러오는 중...</div>
     </div>
 
@@ -624,6 +761,17 @@
     </details>
 
     <details class="fold" open>
+      <summary>✉️ 쪽지</summary>
+      <div class="fold-body">
+        <div class="thread" id="trainer-thread"></div>
+        <div class="msg-compose">
+          <textarea id="trainer-msg-input" rows="2" maxlength="300" placeholder="회원에게 쪽지 보내기"></textarea>
+          <button type="button" onclick="sendTrainerMessage()">보내기</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="fold" open>
       <summary>📋 수업 이력</summary>
       <div class="fold-body" id="detail-history"></div>
     </details>
@@ -735,6 +883,14 @@
   const photoCache = new Map();
   let reportBusy = false;
   let bookingBusy = false;
+  let myMessages = [];
+  let allGymMessages = [];
+  let msgsByMember = {};
+  let msgBusy = false;
+  let myAllMeals = [];
+  let myWorkoutLogs = [];
+  let myPet = null;
+  let myQuizLogs = [];
 
   // ======================================================
   // 공통 도우미
@@ -755,7 +911,6 @@
   function toggleEl(id) { const el = document.getElementById(id); el.style.display = el.style.display === "none" ? "block" : "none"; }
   function showSection(id) { document.querySelectorAll(".section").forEach(s => s.classList.remove("active")); document.getElementById(id).classList.add("active"); window.scrollTo(0, 0); }
   function getLevel(attended) { return Math.min(10, Math.max(1, Math.floor(attended / 10) + 1)); }
-  function charImg(member, level) { return `./images/${member.gender === 'female' ? 'female' : 'male'}_member_${level}.png`; }
   function isExpiredOn(member, dateStr) { return Boolean(member && member.expireDate && dateStr > member.expireDate); }
   function cancelHours() { if (!currentGymData || currentGymData.cancelHours === undefined || currentGymData.cancelHours === null) return DEFAULT_CANCEL_HOURS; const h = Number(currentGymData.cancelHours); return isNaN(h) ? DEFAULT_CANCEL_HOURS : h; }
   function benefits() {
@@ -950,6 +1105,7 @@
       document.getElementById(`mtab-${t}`).classList.toggle("active", tab === t);
       document.getElementById(`msub-${t}`).style.display = tab === t ? 'block' : 'none';
     });
+    document.getElementById("msub-inbox").style.display = tab === 'inbox' ? 'block' : 'none';
     if (tab === 'home') renderMemberHome();
     if (tab === 'book') { const st = calendarViewState["calendar-strip"]; renderMonthCalendar("calendar-strip", true, st ? st.year : undefined, st ? st.month : undefined); }
     if (tab === 'diet') initDietTab();
@@ -957,7 +1113,7 @@
 
   function unseenFeedbackMeals() {
     const seen = currentUser.feedbackSeenAt || "";
-    return myMeals.filter(m => m.feedback && (m.feedbackAt || "") > seen);
+    return myMeals.filter(m => (m.feedback || m.comment) && (m.feedbackAt || "") > seen);
   }
   function updateMemberDietDot() {
     const n = unseenFeedbackMeals().length;
@@ -976,12 +1132,12 @@
 
   async function renderMemberHome() {
     try {
-      await Promise.all([loadMyReservations(), loadMyMealsRange(2)]);
+      await Promise.all([loadMyReservations(), loadMyMealsRange(2), loadMyMessages(), loadMyPetData()]);
+      updateInboxBadge();
     } catch (e) { document.getElementById("home-upcoming").innerText = "불러오기 실패"; return; }
     const st = memberStats(currentUser, myReservations);
     const level = st.level;
 
-    document.getElementById("dash-char-img").src = charImg(currentUser, level);
     document.getElementById("dash-level").innerText = level;
     document.getElementById("dash-rank").innerText = rankNames[level];
     document.getElementById("dash-name").innerText = currentUser.name;
@@ -996,7 +1152,10 @@
     const weekGraded = myMeals.filter(m => m.date >= weekFrom && GRADE_LIST.includes(m.grade));
     const weekAvg = weekGraded.length ? weekGraded.reduce((s, m) => s + GRADE_POINTS[m.grade], 0) / weekGraded.length : null;
     const sinceLast = st.lastPast ? daysBetween(st.lastPast, todayStr()) : null;
-    applyCharacterMood({ st, streak, weekAvg, weekCount: weekGraded.length, sinceLast });
+    myPet = computePet(currentUser, myReservations, myAllMeals, myWorkoutLogs, myQuizLogs);
+    renderPet(myPet, st);
+    const evolved = await checkEvolution(myPet);
+    if (!evolved) maybeShowDailyCheck(myPet, st);
 
     const sbox = document.getElementById("home-streak");
     if (streak.n > 0) {
@@ -1043,27 +1202,6 @@
     else wk.innerHTML = past.slice(0, 5).map(r => `<div class="hist-item"><div style="flex:1;"><b>${shortDate(r.date)} ${esc(r.time)}</b>${r.workoutMemo ? `<div class="memo-text">${esc(r.workoutMemo)}</div>` : `<div style="font-size:12px; color:var(--sub-text); margin-top:2px;">수업 완료</div>`}</div><span class="badge badge-gray">완료</span></div>`).join("");
 
     loadWeightPanel(currentUser.id, document.getElementById("home-weight"));
-  }
-
-  function applyCharacterMood({ st, streak, weekAvg, weekCount, sinceLast }) {
-    const av = document.getElementById("dash-avatar");
-    av.classList.remove("tired", "happy");
-    av.querySelectorAll(".sparkle").forEach(e => e.remove());
-    let msg;
-    if (st.todayRes) msg = `오늘 ${st.todayRes.time} 수업 날! 이따 만나요 💪`;
-    else if (sinceLast !== null && sinceLast >= 7 && !st.next) { av.classList.add("tired"); msg = `근손실 중... 😵 마지막 수업 ${sinceLast}일 전이에요`; }
-    else if (weekAvg !== null && weekCount >= 3 && weekAvg >= 80) {
-      av.classList.add("happy");
-      [["8%", "10%", "0s"], ["72%", "18%", ".7s"], ["15%", "70%", "1.3s"], ["78%", "64%", "1.8s"]].forEach(([l, t, delay]) => {
-        const s = document.createElement("span"); s.className = "sparkle"; s.innerText = "✨"; s.style.left = l; s.style.top = t; s.style.animationDelay = delay; av.appendChild(s);
-      });
-      msg = "이번 주 식단 최고예요! 몸이 가벼워지는 중 ✨";
-    }
-    else if (streak.n >= 3) msg = `식단 ${streak.n}일 연속! 이 기세 그대로 🔥`;
-    else if (st.next) msg = `다음 수업 ${shortDate(st.next.date)} ${st.next.time}. 준비됐죠? 💪`;
-    else if (st.attended === 0) msg = "반가워요! 첫 수업을 예약해 볼까요? 🙌";
-    else msg = ["오늘 물 2L 마시기! 💧", "단백질 챙겨 먹었나요? 🍗", "스트레칭 5분이면 충분해요 🧘", "오늘도 한 걸음씩! 🚶"][new Date().getDate() % 4];
-    document.getElementById("dash-speech").innerText = msg;
   }
 
   // ---------- 체중 ----------
@@ -1355,7 +1493,7 @@
   // ---------- 회원 목록 ----------
   async function loadMembersTab() {
     document.getElementById("member-list").innerHTML = "불러오는 중...";
-    try { await loadTrainerData(); renderMemberList(); }
+    try { await Promise.all([loadTrainerData(), loadGymMessages()]); updateMembersTabBadge(); renderMemberList(); }
     catch (e) { document.getElementById("member-list").innerHTML = "불러오기 실패"; }
   }
 
@@ -1388,6 +1526,7 @@
         <div class="card-title"><span>${esc(m.name)} <span style="font-size:11px; color:#b45309;">Lv.${m._st.level}</span></span><span class="badge ${s.cls}">${esc(s.text)}</span></div>
         <div style="font-size: 13px; color: var(--sub-text);">잔여 <strong style="color:var(--text);">${m.remainingSessions || 0}</strong>회 · 만료 ${esc(m.expireDate || '없음')}</div>
         ${warn ? `<div style="font-size:12px; font-weight:700; color:#dc2626; margin-top:6px;">${warn}</div>` : ""}
+        ${unreadFromMember(m.id) ? `<div style="font-size:12px; font-weight:800; color:#1d4ed8; margin-top:6px;">✉️ 새 쪽지 ${unreadFromMember(m.id)}개</div>` : ""}
         <div style="display:flex; gap:6px; margin-top:10px;">
           <button type="button" class="sub-btn" style="margin:0; flex:1; padding:9px 0; font-size:13px;" onclick="event.stopPropagation(); shareContactById('${m.id}')">💬 연락하기</button>
           <button type="button" class="sub-btn" style="margin:0; flex:1; padding:9px 0; font-size:13px; background:#e0e7ff; color:#1d4ed8;" onclick="event.stopPropagation(); openMemberDetail('${m.id}')">상세 보기 ›</button>
@@ -1450,6 +1589,8 @@
     if (!m) return;
     detailMemberId = mId;
     showSection("view-member-detail");
+    document.getElementById("trainer-msg-input").value = "";
+    try { await loadGymMessages(); } catch (e) {}
     renderMemberDetail(m);
   }
 
@@ -1457,7 +1598,7 @@
     const st = m._st, b = benefits();
     document.getElementById("detail-title").innerText = `${m.name} 회원님`;
     document.getElementById("detail-head").innerHTML = `<div class="detail-head">
-      <img src="${charImg(m, st.level)}" alt="">
+      <div id="detail-pet" style="width:76px; flex-shrink:0; text-align:center;"></div>
       <div style="flex:1; min-width:0;">
         <div style="font-size:13px; color:#92400e; font-weight:800;">Lv.${st.level} ${rankNames[st.level]} · ${m.gender === 'female' ? '여' : '남'}</div>
         <div style="font-size:12px; color:#b45309; margin-top:2px;">${esc(m.phone)} · 목표: ${esc(m.goal || '-')}</div>
@@ -1505,6 +1646,8 @@
         }).join("") + (hist.length > 40 ? `<div class="note-box" style="margin-top:6px;">최근 40건만 표시돼요.</div>` : "");
     }
 
+    renderTrainerThread(m.id);
+    loadDetailPet(m);
     loadWeightPanel(m.id, document.getElementById("detail-weight"));
     initMonthSelect("detail-month-select");
     loadDetailReport();
@@ -2168,7 +2311,8 @@
       renderMealPickers(); renderMealFlow();
       await loadMyMealsRange(1);
       const s = computeStreak(myMeals);
-      alert(s.n >= 2 ? `저장 완료! 🔥 식단 ${s.n}일 연속 기록 중이에요` : "식단이 저장되었어요! 👍");
+      const gain = mealXp({ grade: GRADE_LIST.includes(r.grade) ? r.grade : "-" });
+      alert(`🍚 ${petName(currentUser)}에게 밥을 줬어요! (+${gain})${s.n >= 2 ? `\n🔥 식단 ${s.n}일 연속 기록 중!` : ""}`);
       renderMyMeals(); loadMemberReportPanel(); loadRanking(document.getElementById("member-ranking"), false);
     } catch (e) {
       mealFlow.stage = source === "manual" ? "manual" : (mealFlow.attempt === 1 ? "confirm1" : "confirm2");
@@ -2201,14 +2345,14 @@
     let html = "", last = "";
     meals.forEach(m => {
       if (m.date !== last) { last = m.date; html += `<div class="meal-date-head">${m.date === todayStr() ? "오늘" : shortDate(m.date)}</div>`; }
-      const fresh = m.feedback && (m.feedbackAt || "") > prevSeen;
+      const fresh = (m.feedback || m.comment) && (m.feedbackAt || "") > prevSeen;
       html += `<div class="meal-item ${fresh ? 'fresh' : ''}"><img class="meal-item-thumb" data-photo="${m.id}" alt="">
         <div style="flex:1; min-width:0;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><div style="font-size:12px; color:var(--sub-text); font-weight:700;">${esc(m.mealType)}${sourceTag(m.source)}</div>${gradeBadge(m.grade, true)}</div>
           <div style="font-size:14px; font-weight:800; margin-top:2px; word-break:keep-all;">${esc(m.food)}</div>
           ${m.source === "manual" ? "" : macroHtml(m)}
           ${m.reason ? `<div style="font-size:12px; color:#475569; margin-top:4px;">${esc(m.reason)}</div>` : ""}
-          ${m.feedback ? `<div class="fb-text">💬 쌤: ${esc(FEEDBACK_LONG[m.feedback] || "")}${fresh ? '<span class="new-tag">NEW</span>' : ''}</div>` : ""}
+          ${(m.feedback || m.comment) ? `<div class="fb-text">💬 쌤${m.feedback ? `: ${esc(FEEDBACK_LONG[m.feedback] || "")}` : ""}${fresh ? '<span class="new-tag">NEW</span>' : ''}${m.comment ? `<div class="fb-comment">${esc(m.comment)}</div>` : ""}</div>` : ""}
         </div></div>`;
     });
     list.innerHTML = html;
@@ -2431,17 +2575,17 @@
     } catch (e) { if (!badgeOnly) document.getElementById("trainer-meal-list").innerHTML = "불러오기 실패"; }
   }
   function updateDietTabBadge() {
-    const n = trainerMeals.filter(m => !m.feedback).length;
+    const n = trainerMeals.filter(m => !m.feedback && !m.comment).length;
     document.getElementById("ttab-diet").innerHTML = n > 0 ? `🥗 식단<span class="cnt">(${n})</span>` : "🥗 식단";
   }
   function renderTrainerMeals() {
     const list = document.getElementById("trainer-meal-list");
     const q = (document.getElementById("tdiet-search").value || "").trim().toLowerCase();
     let meals = trainerMeals;
-    if (trainerMealFilter === "pending") meals = meals.filter(m => !m.feedback);
+    if (trainerMealFilter === "pending") meals = meals.filter(m => !m.feedback && !m.comment);
     if (q) meals = meals.filter(m => (m.memberName || "").toLowerCase().includes(q));
     if (meals.length === 0) { list.innerHTML = `<div class="note-box">${trainerMealFilter === "pending" ? "피드백할 식단이 없어요 🎉" : "최근 3일간 올라온 식단이 없어요."}</div>`; return; }
-    list.innerHTML = meals.map(m => `<div class="meal-item ${m.feedback ? "" : "pending"}">
+    list.innerHTML = meals.map(m => `<div class="meal-item ${(m.feedback || m.comment) ? "" : "pending"}">
       <img class="meal-item-thumb" data-photo="${m.id}" alt="" style="width:76px; height:76px;">
       <div style="flex:1; min-width:0;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><div style="font-size:13px; font-weight:800;">${esc(m.memberName)} <span style="font-size:11px; color:var(--sub-text); font-weight:600;">${shortDate(m.date)} ${esc(m.mealType)}</span></div>${gradeBadge(m.grade, true)}</div>
@@ -2449,6 +2593,7 @@
         ${m.source === "manual" ? "" : macroHtml(m)}
         ${m.reason ? `<div style="font-size:12px; color:#475569; margin-top:4px;">${esc(m.reason)}</div>` : ""}
         <div class="fb-row">${FEEDBACKS.map(f => `<button type="button" class="fb-btn ${m.feedback === f.key ? "on" : ""}" onclick="setMealFeedback('${m.id}', '${f.key}')">${f.label}</button>`).join("")}</div>
+        <div class="comment-row"><input type="text" id="cmt-${m.id}" maxlength="80" value="${esc(m.comment || "")}" placeholder="한 줄 코멘트 (예: 단백질 굿! 저녁 탄수만 줄여봐요)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveMealComment('${m.id}');}"><button type="button" class="${m.comment ? 'ghost-btn' : ''}" onclick="saveMealComment('${m.id}')">${m.comment ? '수정' : '저장'}</button></div>
       </div></div>`).join("");
     hydrateThumbs(list);
   }
@@ -2457,10 +2602,990 @@
     if (!m) return;
     const next = m.feedback === key ? null : key;
     try {
-      await db.collection("meals").doc(mealId).update({ feedback: next, feedbackAt: next ? new Date().toISOString() : null });
-      m.feedback = next;
+      const at = (next || m.comment) ? new Date().toISOString() : null;
+      await db.collection("meals").doc(mealId).update({ feedback: next, feedbackAt: at });
+      m.feedback = next; m.feedbackAt = at;
       updateDietTabBadge(); renderTrainerMeals();
     } catch (e) { alert("저장 실패"); }
+  }
+
+  async function saveMealComment(mealId) {
+    const m = trainerMeals.find(x => x.id === mealId);
+    const el = document.getElementById(`cmt-${mealId}`);
+    if (!m || !el) return;
+    const text = el.value.trim().slice(0, 80);
+    if (text === (m.comment || "")) return;
+    try {
+      const at = (text || m.feedback) ? new Date().toISOString() : null;
+      await db.collection("meals").doc(mealId).update({ comment: text, feedbackAt: at });
+      m.comment = text; m.feedbackAt = at;
+      updateDietTabBadge(); renderTrainerMeals();
+    } catch (e) { alert("코멘트 저장 실패"); }
+  }
+
+  // ======================================================
+  // 다마고치 펫
+  //  - 성장(XP): 출석 > 운동 체크 > 식단 > 예약
+  //  - 배부름: 오늘/어제 식단, 체력: 마지막 운동일
+  // ======================================================
+  // ======================================================
+  // 건강 상식 퀴즈 문제은행 — [질문, 정답, 오답1, 오답2, 해설]
+  // 보기 순서는 화면에서 섞여요. 문제를 추가하려면 같은 형식으로 한 줄 넣으면 돼요.
+  // ======================================================
+  const QUIZ_BANK = [
+    // 영양소 기본
+    ["단백질 1g의 열량은?", "4kcal", "9kcal", "7kcal", "단백질과 탄수화물은 1g에 4kcal, 지방은 9kcal예요."],
+    ["지방 1g의 열량은?", "9kcal", "4kcal", "2kcal", "지방은 1g에 9kcal로 3대 영양소 중 열량이 가장 높아요."],
+    ["탄수화물 1g의 열량은?", "4kcal", "9kcal", "12kcal", "탄수화물은 단백질과 같은 1g에 4kcal예요."],
+    ["알코올 1g의 열량은?", "약 7kcal", "0kcal", "약 1kcal", "술에도 열량이 있어요. 알코올은 1g에 약 7kcal예요."],
+    ["다음 중 3대 영양소가 아닌 것은?", "비타민", "단백질", "지방", "3대 영양소는 탄수화물·단백질·지방이에요. 비타민은 적은 양이 필요한 미량영양소예요."],
+    ["몸과 뇌가 가장 쉽게 쓰는 주 에너지원은?", "탄수화물", "비타민", "무기질", "탄수화물은 포도당으로 바뀌어 몸과 뇌의 주된 에너지원이 돼요."],
+    ["근육·피부·머리카락을 만드는 주재료는?", "단백질", "당류", "나트륨", "단백질은 근육과 피부, 머리카락 등 몸을 이루는 주재료예요."],
+    ["열량(칼로리)이 없는 것은?", "물", "지방", "단백질", "물은 열량이 없지만 몸의 절반 이상을 차지하는 꼭 필요한 성분이에요."],
+    ["영양성분표에서 가장 먼저 확인할 것은?", "몇 g 기준으로 표시했는지", "포장 색깔", "제조사 이름", "영양성분이 100g 기준인지 1봉지 기준인지 먼저 봐야 정확히 비교할 수 있어요."],
+    ["'총 내용량 300g, 100g당 200kcal' 제품을 다 먹으면 열량은?", "600kcal", "200kcal", "300kcal", "100g당 200kcal이니 300g이면 3배인 600kcal예요."],
+    ["가공식품 원재료명은 보통 어떤 순서로 적혀 있을까?", "많이 들어간 순서", "가나다 순서", "가격이 비싼 순서", "원재료명은 많이 들어간 것부터 적혀 있어요. 맨 앞이 설탕이면 설탕이 가장 많다는 뜻이에요."],
+    ["같은 양(g)일 때 열량이 가장 높은 것은?", "올리브유", "닭가슴살", "현미밥", "기름은 대부분 지방이라 같은 무게에서 열량이 가장 높아요."],
+    ["골고루 먹는 한 끼의 기본 구성은?", "곡류 + 단백질 반찬 + 채소", "밥 + 국만", "빵 + 음료만", "곡류, 단백질 반찬, 채소를 함께 먹으면 영양소를 고루 챙기기 쉬워요."],
+    ["식품의 열량을 나타내는 단위는?", "kcal", "mg", "mL", "열량은 kcal(킬로칼로리)로 표시해요."],
+    ["'무가당' 표시의 뜻으로 맞는 것은?", "당을 따로 넣지 않았다는 뜻", "당이 0g이라는 뜻", "열량이 0이라는 뜻", "무가당이어도 과일·우유 같은 원재료 자체의 당은 들어 있을 수 있어요."],
+    ["'제로 칼로리' 음료에 단맛을 내는 데 주로 쓰는 것은?", "대체감미료", "설탕", "꿀", "제로 음료는 설탕 대신 열량이 거의 없는 대체감미료로 단맛을 내요."],
+    ["영양성분표의 '1일 영양성분 기준치 %'가 뜻하는 것은?", "하루 기준량 중 몇 %를 채우는지", "제품 할인율", "수분 비율", "예를 들어 나트륨 50%면 하루 기준치의 절반을 이 제품 하나로 먹는다는 뜻이에요."],
+    ["탄수화물·단백질·지방을 묶어 부르는 말은?", "다량영양소", "미량영양소", "기초대사", "많은 양이 필요하고 열량을 내는 세 영양소를 다량영양소라고 해요."],
+    ["비타민과 무기질처럼 적은 양만 필요한 영양소는?", "미량영양소", "다량영양소", "식이섬유", "비타민과 무기질은 적은 양으로 몸의 기능을 조절하는 미량영양소예요."],
+    ["기초대사량이란?", "가만히 있어도 생명 유지에 쓰는 에너지", "운동할 때만 쓰는 에너지", "하루에 먹는 열량", "숨쉬기, 체온 유지처럼 가만히 있어도 쓰는 에너지가 기초대사량이에요."],
+    // 단백질
+    ["단백질이 풍부한 식품은?", "달걀", "식빵", "사과", "달걀은 단백질이 풍부한 대표 식품이에요."],
+    ["식물성 단백질이 풍부한 식품은?", "두부", "감자", "오이", "두부는 콩으로 만들어 식물성 단백질이 풍부해요."],
+    ["닭가슴살 100g의 단백질은 대략?", "약 20~30g", "약 2g", "약 80g", "닭가슴살 100g에는 단백질이 대략 20~30g 들어 있어요(조리 상태에 따라 달라요)."],
+    ["달걀 1개(큰 것)의 단백질은 대략?", "약 6~7g", "약 25g", "약 0.5g", "큰 달걀 1개에는 단백질이 약 6~7g 들어 있어요."],
+    ["근력운동 후 근육 회복에 특히 중요한 영양소는?", "단백질", "나트륨", "카페인", "근육은 단백질로 만들어져서 운동 후 단백질 섭취가 회복에 중요해요."],
+    ["단백질을 하루에 먹는 방법으로 더 좋은 것은?", "끼니마다 고르게 나눠 먹기", "저녁에 한 번에 몰아 먹기", "아침에만 먹기", "여러 끼에 나눠 먹으면 몸이 단백질을 활용하기 좋아요."],
+    ["100g 기준 단백질이 가장 많은 것은?", "참치캔(살코기)", "오이", "흰쌀밥", "참치 살코기는 100g에 단백질이 20g 이상인 고단백 식품이에요."],
+    ["그릭요거트와 일반 플레인 요거트 중 보통 단백질이 더 많은 것은?", "그릭요거트", "일반 요거트", "똑같다", "그릭요거트는 물기를 빼서 농축하기 때문에 보통 단백질이 더 많아요."],
+    ["단백질 보충제(프로틴)에 대한 설명으로 맞는 것은?", "식사로 부족한 단백질을 채우는 보조 수단", "먹기만 하면 근육이 생긴다", "밥 대신 매끼 먹어야 한다", "보충제는 음식으로 부족한 단백질을 채우는 도구일 뿐, 운동 없이 근육이 생기지는 않아요."],
+    ["일반 성인의 하루 단백질 권장 기준은 대략?", "체중 1kg당 약 0.8~1g", "체중 1kg당 약 5g", "하루 약 5g", "일반 성인은 체중 1kg당 약 0.8~1g이 기준이에요. 운동을 하면 더 필요할 수 있어요."],
+    ["근력운동을 꾸준히 하는 사람에게 흔히 권하는 단백질 범위는?", "체중 1kg당 약 1.2~2g", "체중 1kg당 약 0.1g", "체중 1kg당 약 10g", "근력운동을 하는 사람은 체중 1kg당 약 1.2~2g 정도를 흔히 권해요."],
+    ["콩, 두부, 렌틸콩의 공통점은?", "식물성 단백질이 풍부하다", "단백질이 전혀 없다", "대부분 지방이다", "콩류는 식물성 단백질과 식이섬유가 풍부해요."],
+    ["우유 200mL(1팩)의 단백질은 대략?", "약 6g", "약 30g", "0g", "우유는 100mL에 단백질이 약 3g이라 200mL면 약 6g이에요."],
+    ["단백질이 오래 부족하면 생기기 쉬운 일은?", "근육량 감소", "키가 갑자기 큰다", "시력이 좋아진다", "단백질이 부족하면 근육이 줄고 회복도 느려지기 쉬워요."],
+    ["지방이 적고 단백질이 많은 편인 고기 부위는?", "닭가슴살", "삼겹살", "차돌박이", "닭가슴살은 지방이 적고 단백질이 많은 대표 부위예요."],
+    ["달걀 노른자에 대한 설명으로 맞는 것은?", "지방·비타민 등 영양소가 들어 있다", "아무 영양이 없다", "탄수화물 덩어리다", "노른자에는 지방, 비타민, 무기질 등 여러 영양소가 들어 있어요."],
+    ["단백질바를 고를 때 꼭 함께 확인할 것은?", "당류 함량", "포장 색", "바의 길이", "단백질바 중에는 당이 많은 제품도 있어서 당류를 꼭 확인하세요."],
+    ["소고기 홍두깨살·우둔살의 특징은?", "지방이 적은 살코기 부위", "지방이 가장 많은 부위", "단백질이 없는 부위", "홍두깨살과 우둔살은 지방이 적은 살코기 부위예요."],
+    ["운동 후 간식으로 단백질과 탄수화물이 함께 든 조합은?", "바나나 + 우유", "콜라 + 감자칩", "아메리카노만", "바나나의 탄수화물과 우유의 단백질을 함께 챙길 수 있어요."],
+    ["두유와 우유 중 단백질이 들어 있는 것은?", "둘 다 들어 있다", "두유만", "우유만", "두유(콩)와 우유 모두 단백질이 들어 있어요."],
+    // 탄수화물·당
+    ["흰쌀밥보다 식이섬유가 많은 것은?", "현미밥", "흰 식빵", "떡", "현미는 겉껍질만 벗겨 식이섬유가 흰쌀보다 많아요."],
+    ["혈당을 비교적 천천히 올리는 식품은?", "통곡물·잡곡", "사탕", "콜라", "통곡물은 식이섬유가 있어 혈당이 천천히 올라가요."],
+    ["WHO가 권하는 첨가당(유리당) 섭취 기준은?", "하루 총열량의 10% 미만", "하루 총열량의 50% 이상", "제한 없음", "WHO는 첨가당을 하루 열량의 10% 미만, 가능하면 5% 미만으로 권해요."],
+    ["콜라 1캔(355mL)에 든 당은 대략?", "약 35~40g", "약 2g", "0g", "일반 콜라 1캔에는 당이 약 35~40g, 각설탕 10개 정도가 들어 있어요."],
+    ["운동 1~2시간 전에 먹기 좋은 것은?", "바나나처럼 소화 잘되는 탄수화물", "기름진 튀김", "술", "운동 전에는 소화가 잘되는 탄수화물이 에너지를 내기 좋아요."],
+    ["탄수화물을 극단적으로 끊으면 생기기 쉬운 일은?", "운동 능력과 집중력이 떨어지기 쉽다", "근육이 급격히 는다", "키가 큰다", "탄수화물이 너무 부족하면 힘이 빠지고 집중력이 떨어지기 쉬워요."],
+    ["과일 주스와 생과일 중 식이섬유가 더 많은 것은?", "생과일", "과일 주스", "똑같다", "주스로 만들면 식이섬유가 많이 빠져요. 과일은 통째로 먹는 게 좋아요."],
+    ["영양성분표의 '당류'에 포함되는 것은?", "설탕·과당 같은 단순당", "단백질", "식이섬유", "당류는 설탕, 과당, 포도당 같은 단순당을 말해요."],
+    ["고구마와 감자는 주로 어떤 영양소 식품일까?", "탄수화물", "단백질", "지방", "고구마와 감자는 탄수화물이 주성분인 식품이에요."],
+    ["빵·떡·면의 공통 주성분은?", "탄수화물", "단백질", "지방", "빵, 떡, 면은 곡물 가루로 만들어 탄수화물이 주성분이에요."],
+    ["당과 지방이 많은 과자·케이크를 자주 먹으면?", "열량이 넘쳐 체지방이 늘기 쉽다", "근육이 늘어난다", "아무 영향이 없다", "당과 지방이 함께 많은 간식은 열량이 높아 자주 먹으면 살이 찌기 쉬워요."],
+    ["단 음료 대신 마시기 좋은 것은?", "물이나 무가당 차", "에너지 음료", "과일맛 탄산음료", "물과 무가당 차는 열량과 당이 거의 없어요."],
+    ["식이섬유가 많은 음식을 먹으면?", "포만감이 오래가고 장 건강에 도움", "바로 근육이 된다", "열량이 아주 높다", "식이섬유는 포만감을 주고 장 운동을 도와요."],
+    ["오트밀(귀리)의 특징은?", "식이섬유가 풍부한 통곡물", "정제 설탕", "동물성 단백질", "귀리는 식이섬유가 풍부한 통곡물이에요."],
+    ["'저당' 표시 제품을 먹을 때도 확인할 것은?", "먹는 양과 총 당류", "포장 디자인", "유통 회사", "저당이어도 많이 먹으면 당과 열량이 늘어나요."],
+    ["1시간 이상 오래 운동할 때 주로 줄어드는 근육 속 에너지원은?", "글리코겐", "비타민C", "칼슘", "근육은 탄수화물을 글리코겐으로 저장해 운동할 때 꺼내 써요."],
+    ["글리코겐은 무엇이 저장된 형태일까?", "탄수화물(포도당)", "단백질", "물", "글리코겐은 포도당이 간과 근육에 저장된 형태예요."],
+    ["탕후루·버블티 같은 디저트의 공통 주의점은?", "당류가 많다", "단백질이 너무 많다", "열량이 0이다", "이런 디저트는 당이 많아 자주 먹으면 혈당과 체중 관리에 불리해요."],
+    ["흰쌀밥 한 공기(약 210g)의 열량은 대략?", "약 300kcal", "약 30kcal", "약 1000kcal", "밥 한 공기는 약 300kcal 정도예요."],
+    ["꿀과 설탕의 공통점은?", "둘 다 당류다", "꿀은 열량이 없다", "설탕만 당이다", "꿀도 설탕처럼 당류라서 많이 먹으면 당 섭취가 늘어요."],
+    // 지방
+    ["몸에 이로운 불포화지방이 많은 것은?", "견과류·올리브유", "버터", "돼지기름", "견과류와 올리브유에는 불포화지방이 많아요."],
+    ["트랜스지방이 많을 수 있는 식품은?", "쇼트닝을 쓴 튀김·과자", "생채소", "물", "쇼트닝·마가린으로 만든 튀김이나 과자에 트랜스지방이 있을 수 있어요."],
+    ["오메가-3 지방산이 풍부한 식품은?", "고등어", "오이", "감자", "고등어 같은 등푸른생선에 오메가-3가 풍부해요."],
+    ["지방을 완전히 끊으면 안 되는 이유는?", "지용성 비타민 흡수와 호르몬에 필요해서", "몸에 전혀 필요 없어서", "물에 녹아서", "지방은 비타민 A·D·E·K 흡수와 호르몬 생성 등에 꼭 필요해요."],
+    ["다음 중 지용성 비타민이 아닌 것은?", "비타민 C", "비타민 A", "비타민 D", "지용성 비타민은 A·D·E·K예요. 비타민 C는 물에 녹는 수용성이에요."],
+    ["포화지방이 많은 편인 식품은?", "삼겹살·버터", "브로콜리", "현미", "동물성 지방이 많은 삼겹살과 버터는 포화지방이 많아요."],
+    ["아보카도에 많은 지방은?", "불포화지방", "트랜스지방", "지방이 없다", "아보카도는 불포화지방이 풍부한 과일이에요."],
+    ["견과류를 먹을 때 주의할 점은?", "열량이 높아 하루 한 줌 정도가 적당", "무제한 먹어도 된다", "단백질이 전혀 없다", "견과류는 몸에 좋지만 열량이 높아 한 줌 정도가 적당해요."],
+    ["튀김 대신 열량을 줄이는 조리법은?", "굽기·찌기", "기름을 더 붓기", "튀김옷 두껍게 입히기", "굽거나 찌면 기름을 덜 써서 열량을 줄일 수 있어요."],
+    ["마요네즈의 주성분은?", "지방(기름)", "단백질", "탄수화물", "마요네즈는 대부분 기름으로 만들어 열량이 높아요."],
+    ["고등어 같은 등푸른생선을 권하는 이유는?", "오메가-3 지방산이 풍부해서", "설탕이 많아서", "나트륨이 전혀 없어서", "등푸른생선은 오메가-3 지방산과 단백질이 풍부해요."],
+    ["지방 1g과 탄수화물 1g 중 열량이 높은 것은?", "지방", "탄수화물", "같다", "지방은 9kcal, 탄수화물은 4kcal로 지방이 두 배 이상 높아요."],
+    ["삼겹살보다 지방이 적은 돼지고기 부위는?", "안심", "항정살", "갈비", "돼지 안심은 지방이 적은 살코기 부위예요."],
+    ["우유 중 지방을 줄인 제품은?", "저지방 우유", "생크림", "버터", "저지방 우유는 일반 우유보다 지방과 열량이 적어요."],
+    ["체지방이 늘어나는 가장 기본적인 원인은?", "먹은 에너지가 쓴 에너지보다 많을 때", "물을 많이 마실 때", "운동을 할 때", "남는 에너지가 체지방으로 저장돼요."],
+    // 나트륨·물·음료·술
+    ["WHO가 권하는 하루 나트륨 섭취량은?", "2,000mg 미만(소금 약 5g)", "10,000mg 이상", "제한 없음", "WHO는 하루 나트륨 2,000mg 미만, 소금으로 약 5g 미만을 권해요."],
+    ["라면 국물을 남기면 가장 크게 줄어드는 것은?", "나트륨", "단백질", "식이섬유", "라면 나트륨의 상당 부분이 국물에 있어서 국물을 남기면 크게 줄어요."],
+    ["나트륨을 많이 먹으면 높아지기 쉬운 것은?", "혈압", "시력", "키", "짜게 먹는 습관은 혈압을 높이는 원인이 될 수 있어요."],
+    ["국·찌개를 덜 짜게 먹는 방법은?", "건더기 위주로 먹고 국물은 적게", "국물만 마시기", "간장을 더 넣기", "나트륨은 국물에 많아서 건더기 위주로 먹으면 줄일 수 있어요."],
+    ["김치·젓갈·장아찌의 공통 주의점은?", "나트륨이 많다", "단백질이 너무 많다", "당이 0이다", "절이거나 담근 음식은 나트륨이 많아 양을 조절하는 게 좋아요."],
+    ["운동 중 물 마시는 방법으로 좋은 것은?", "조금씩 자주 마시기", "끝나고 한 번에 2L", "아예 안 마시기", "운동 중에는 조금씩 자주 마시는 것이 좋아요."],
+    ["소변 색이 진한 노란색이면?", "수분이 부족할 수 있다", "물을 너무 많이 마셨다", "근육이 늘었다", "소변이 진하면 물을 더 마시라는 신호일 수 있어요."],
+    ["땀을 많이 흘린 오랜 운동 후 함께 보충하면 좋은 것은?", "물과 전해질", "술", "탄산음료만", "땀으로 물과 함께 나트륨 같은 전해질도 빠져나가요."],
+    ["술이 운동 회복에 미치는 영향은?", "회복과 근육 합성을 방해할 수 있다", "회복이 빨라진다", "아무 영향이 없다", "알코올은 근육 회복과 수면의 질을 떨어뜨릴 수 있어요."],
+    ["술자리 안주로 비교적 나은 선택은?", "두부·생선구이", "튀김 모둠", "라면", "기름에 튀기지 않은 단백질 안주가 비교적 부담이 적어요."],
+    ["소주 1병(360mL)의 열량은 대략?", "약 300~400kcal", "약 40kcal", "0kcal", "소주 한 병은 밥 한 공기 이상의 열량이에요."],
+    ["시럽 없는 아메리카노의 열량은?", "거의 없다(약 10kcal 이하)", "약 300kcal", "약 1000kcal", "시럽과 우유가 없는 아메리카노는 열량이 거의 없어요."],
+    ["카페라테가 아메리카노보다 열량이 높은 이유는?", "우유가 들어가서", "얼음 때문에", "컵이 커서", "라테는 우유가 들어가 열량과 단백질이 더 있어요."],
+    ["늦은 오후에 카페인을 많이 마시면?", "잠들기 어려울 수 있다", "잠이 더 잘 온다", "근육통이 사라진다", "카페인은 몇 시간 동안 남아 있어 늦게 마시면 수면을 방해할 수 있어요."],
+    ["스포츠음료가 특히 도움이 되는 상황은?", "1시간 이상 땀을 많이 흘리는 운동", "앉아서 일할 때", "잠들기 전", "스포츠음료는 오래 운동할 때 수분·당·전해질을 함께 보충해 줘요. 평소엔 당이 많아요."],
+    ["무가당 탄산수의 열량은?", "거의 0", "콜라와 같다", "매우 높다", "당이 없는 탄산수는 열량이 거의 없어요."],
+    ["짠 음식을 먹은 다음 날 몸이 붓는 이유는?", "나트륨 때문에 수분이 몸에 머물러서", "하루 만에 지방이 늘어서", "근육이 커져서", "나트륨은 몸에 물을 붙잡아 두어 붓기를 만들어요."],
+    ["몸무게가 하루 만에 1~2kg 늘었다면 주로 무엇 때문일까?", "수분과 음식물 무게 변화", "하루 만에 생긴 체지방", "뼈가 자라서", "체지방 1kg은 약 7,700kcal라 하루 만에 그만큼 늘기는 어려워요. 대부분 수분 변화예요."],
+    ["숙취에 기본적으로 도움이 되는 것은?", "충분한 수분과 휴식", "해장술", "사우나로 땀 빼기", "술은 몸의 수분을 빼앗아요. 물을 충분히 마시고 쉬는 게 기본이에요."],
+    // 비타민·무기질·식이섬유
+    ["햇빛을 쬐면 몸에서 만들어지는 비타민은?", "비타민 D", "비타민 C", "비타민 B12", "피부가 햇빛을 받으면 비타민 D가 만들어져요."],
+    ["뼈 건강에 특히 중요한 무기질은?", "칼슘", "나트륨", "카페인", "칼슘은 뼈와 치아를 만드는 주요 무기질이에요."],
+    ["칼슘이 풍부한 식품은?", "우유·멸치", "콜라", "흰쌀밥", "우유와 뼈째 먹는 멸치는 칼슘이 풍부해요."],
+    ["철분이 부족하면 생기기 쉬운 것은?", "빈혈", "근육 과다", "키 성장", "철분은 산소를 나르는 혈액 성분을 만드는 데 필요해요."],
+    ["철분이 풍부한 식품은?", "붉은 살코기·시금치", "사탕", "버터", "붉은 고기와 시금치 같은 채소에 철분이 들어 있어요."],
+    ["비타민 C가 풍부한 식품은?", "키위·파프리카", "삼겹살", "흰빵", "키위, 파프리카, 귤 같은 과일·채소에 비타민 C가 많아요."],
+    ["비타민 C는 철분 흡수에 어떤 영향을 줄까?", "식물성 철분 흡수를 돕는다", "철분 흡수를 막는다", "관계없다", "채소의 철분은 비타민 C와 함께 먹으면 더 잘 흡수돼요."],
+    ["식이섬유가 풍부한 식품은?", "채소·해조류·잡곡", "설탕", "버터", "채소, 해조류, 잡곡, 콩에 식이섬유가 많아요."],
+    ["식이섬유를 많이 먹을 때 함께 충분히 먹어야 하는 것은?", "물", "소금", "기름", "식이섬유는 물과 함께 먹어야 장에서 제 역할을 잘해요."],
+    ["혈압 관리에 도움이 되는 칼륨이 풍부한 식품은?", "바나나·시금치", "햄", "라면", "칼륨은 채소와 과일에 많아요. 단, 콩팥 질환이 있으면 의사와 상의하세요."],
+    ["비타민 보충제에 대한 설명으로 맞는 것은?", "필요 이상 먹으면 오히려 해로울 수 있다", "많이 먹을수록 무조건 좋다", "음식으로는 비타민을 얻을 수 없다", "특히 지용성 비타민은 몸에 쌓일 수 있어 과하게 먹지 않는 게 좋아요."],
+    ["여러 색의 채소·과일을 먹으면 좋은 이유는?", "서로 다른 비타민과 항산화 성분을 고루 얻는다", "색소가 열량을 없앤다", "단백질이 많아서", "색깔마다 들어 있는 영양 성분이 달라서 골고루 먹는 게 좋아요."],
+    ["비타민 B군의 주요 역할은?", "에너지 대사를 돕는다", "뼈를 직접 만든다", "피를 굳힌다", "비타민 B군은 음식을 에너지로 바꾸는 과정을 도와요."],
+    ["김·미역 같은 해조류에 많은 것은?", "식이섬유와 무기질", "트랜스지방", "알코올", "해조류는 식이섬유와 요오드 같은 무기질이 풍부해요."],
+    ["아연이 풍부한 식품으로 알려진 것은?", "굴", "설탕", "오이", "굴은 아연이 풍부한 대표 식품이에요."],
+    ["장 건강을 돕는 유익균이 든 식품은?", "요거트·김치 같은 발효식품", "사탕", "탄산음료", "발효식품에는 장 건강을 돕는 유익균이 들어 있어요."],
+    ["당근 같은 녹황색 채소에 많은 영양소는?", "베타카로틴(비타민 A의 원료)", "트랜스지방", "알코올", "녹황색 채소의 베타카로틴은 몸에서 비타민 A로 바뀌어요."],
+    ["비타민 D가 부족해지기 쉬운 생활은?", "실내 생활이 길고 햇빛을 거의 안 쬘 때", "매일 야외 산책할 때", "우유를 마실 때", "햇빛을 거의 안 받으면 비타민 D가 부족해지기 쉬워요."],
+    ["콩·견과류·통곡물에 풍부해 혈당 관리에 도움 되는 것은?", "식이섬유", "설탕", "나트륨", "식이섬유는 혈당이 천천히 오르도록 도와요."],
+    ["우유를 못 마시는 사람이 칼슘을 얻을 수 있는 식품은?", "두부·멸치·브로콜리", "콜라", "사탕", "두부, 뼈째 먹는 생선, 브로콜리 같은 채소에도 칼슘이 있어요."],
+    // 운동 기본·권장량
+    ["WHO가 권하는 성인 중강도 유산소 운동량은?", "주 150~300분", "주 10분", "하루 5시간", "WHO는 성인에게 중강도 유산소 운동을 주 150~300분 권해요."],
+    ["WHO가 권하는 근력운동 빈도는?", "주 2일 이상", "한 달에 1번", "필요 없다", "WHO는 주 2일 이상 근력운동을 권해요."],
+    ["중강도 운동의 느낌으로 맞는 것은?", "말은 할 수 있지만 노래는 어렵다", "숨이 전혀 안 찬다", "한마디도 못 한다", "대화는 되지만 노래하기 힘든 정도가 중강도예요."],
+    ["운동 전 준비운동(워밍업)의 목적은?", "체온과 혈류를 올려 부상 위험을 줄인다", "근육을 미리 지치게 한다", "효과가 없다", "준비운동은 몸을 데워 운동을 안전하고 효과적으로 하게 해요."],
+    ["운동 후 정리운동으로 좋은 것은?", "가벼운 걷기와 스트레칭", "바로 눕기", "전력 질주", "가볍게 움직이며 심박을 천천히 낮추는 게 좋아요."],
+    ["같은 부위를 강하게 운동했다면 보통 쉬는 시간은?", "약 48시간", "쉬지 않고 매일", "2주", "같은 근육은 보통 48시간 정도 회복 시간을 두는 게 좋아요."],
+    ["근육이 실제로 회복하며 성장하는 때는?", "운동 후 쉬고 회복하는 동안", "운동하는 그 순간에만", "밤새 안 잘 때", "운동은 자극이고, 근육은 쉬고 먹고 자는 동안 회복하며 자라요."],
+    ["오래 앉아 있을 때 좋은 습관은?", "30분~1시간마다 일어나 움직이기", "하루 종일 앉아 있기", "다리 꼬고 앉기", "자주 일어나 움직이면 혈액순환과 허리 건강에 좋아요."],
+    ["운동을 꾸준히 하기 좋은 방법은?", "작은 목표부터 일정에 넣기", "첫날 무리하게 하기", "한 달에 한 번 몰아서 하기", "작게 시작해 습관으로 만드는 게 오래가는 비결이에요."],
+    ["걷기에 대한 설명으로 맞는 것은?", "걷기도 좋은 유산소 운동이다", "걷기는 운동 효과가 없다", "뛰는 것만 운동이다", "빠르게 걷기는 누구나 할 수 있는 훌륭한 유산소 운동이에요."],
+    ["나이가 들수록 근력운동이 중요한 이유는?", "근육량이 나이가 들며 줄기 쉬워서", "나이 들면 근육이 저절로 늘어서", "관계없어서", "근육은 나이가 들수록 줄기 쉬워 근력운동으로 지키는 게 중요해요."],
+    ["운동 중 가슴 통증이나 심한 어지러움이 생기면?", "즉시 멈추고 쉬며 필요하면 도움 요청", "참고 더 한다", "속도를 올린다", "가슴 통증과 심한 어지러움은 위험 신호일 수 있어요. 바로 멈추세요."],
+    ["고강도 인터벌 운동(HIIT)의 특징은?", "짧고 강한 운동과 휴식을 반복", "하루 종일 천천히 걷기", "스트레칭만 하기", "HIIT는 강한 운동과 짧은 휴식을 번갈아 반복해요."],
+    ["유산소와 근력운동에 대한 설명으로 맞는 것은?", "둘 다 병행하는 것이 가장 좋다", "유산소만 하면 된다", "근력운동만 하면 된다", "두 운동은 효과가 달라서 함께 하는 게 건강에 가장 좋아요."],
+    ["운동 초보가 무게를 고르는 방법은?", "바른 자세로 10~15회 가능한 무게부터", "들 수 있는 최대 무게부터", "남들과 같은 무게로", "자세를 먼저 익히고 무게는 천천히 늘려요."],
+    ["'점진적 과부하'란?", "무게나 횟수를 조금씩 늘리는 것", "매번 같은 무게만 하는 것", "갑자기 두 배로 올리는 것", "몸이 적응하면 자극을 조금씩 늘려야 계속 발전해요."],
+    ["운동화를 고를 때 가장 중요한 것은?", "발과 운동 종류에 맞고 편한 것", "가장 비싼 것", "색깔", "발에 맞고 운동에 맞는 신발이 부상을 줄여요."],
+    ["계단 오르기는 어떤 운동일까?", "유산소와 하체 근력 모두에 도움", "운동 효과가 없다", "상체만 쓰는 운동", "계단 오르기는 심폐와 하체 근육을 함께 써요."],
+    ["운동 효과를 높이는 기록 습관은?", "무게와 횟수를 적어 변화를 확인", "기억에만 의존", "기록하지 않기", "기록하면 성장을 확인하고 다음 목표를 정하기 쉬워요."],
+    ["집안일이나 걷기 같은 생활 활동도 신체활동량에 포함될까?", "포함된다", "전혀 아니다", "헬스장 운동만 인정된다", "몸을 움직이는 모든 활동이 신체활동량에 포함돼요."],
+    // 근력운동·자세·부상예방
+    ["스쿼트를 할 때 무릎 방향은?", "발끝과 같은 방향", "안쪽으로 모으기", "바깥으로 꺾기", "무릎이 안쪽으로 무너지지 않게 발끝 방향과 맞춰요."],
+    ["스쿼트를 할 때 허리 자세는?", "자연스러운 곡선(중립) 유지", "둥글게 말기", "과하게 꺾기", "허리는 둥글게 말지도 과하게 꺾지도 않게 중립을 유지해요."],
+    ["데드리프트를 할 때 바벨 위치는?", "몸에 가깝게", "몸에서 멀리", "머리 위", "바벨이 몸에서 멀어지면 허리 부담이 커져요."],
+    ["무게를 들 때 숨쉬기의 기본은?", "힘을 줄 때 내쉬고 내릴 때 들이마시기", "계속 숨 참기", "아무렇게나", "기본은 힘줄 때 내쉬고 돌아올 때 들이마시는 거예요."],
+    ["플랭크의 올바른 자세는?", "머리부터 발끝까지 일직선", "엉덩이를 높이 들기", "허리를 아래로 처지게", "몸이 일직선이 되도록 배와 엉덩이에 힘을 줘요."],
+    ["푸시업을 할 때 팔꿈치 각도는?", "몸통에서 약 45도 정도", "어깨와 일직선 90도로 활짝", "팔꿈치를 완전히 펴 고정", "팔꿈치를 너무 벌리면 어깨에 부담이 갈 수 있어요."],
+    ["런지를 할 때 앞무릎은?", "발목 위에서 안정적으로, 안쪽으로 무너지지 않게", "안쪽으로 꺾기", "최대한 앞으로 밀기", "앞무릎이 흔들리거나 안쪽으로 무너지지 않게 해요."],
+    ["벤치프레스 안전 수칙은?", "무거운 무게는 보조자와 함께", "혼자 최대 무게 도전", "안전바 없이 하기", "무거운 무게는 보조자나 안전바를 꼭 사용하세요."],
+    ["운동 중 부상일 수 있는 통증은?", "날카롭고 관절이 아픈 통증", "운동 다음 날 뻐근한 근육통", "운동 중 근육이 화끈한 느낌", "관절이 날카롭게 아프면 운동을 멈추고 확인해야 해요."],
+    ["운동 후 근육통(지연성 근육통)이 가장 심한 때는 보통?", "운동 후 1~2일", "운동 중 바로", "일주일 뒤", "지연성 근육통은 보통 운동 후 하루이틀 뒤에 가장 심해요."],
+    ["근육통이 있을 때 도움이 되는 것은?", "가벼운 활동과 충분한 휴식", "같은 부위 최대 강도 운동", "굶기", "가볍게 움직이고 잘 쉬면 회복이 빨라져요."],
+    ["발목을 접질렸을 때 흔히 알려진 초기 대처는?", "휴식·냉찜질·압박·높이 올리기", "뜨거운 찜질하며 계속 뛰기", "무시하고 운동", "초기엔 쉬고 차갑게 하고 압박하며 높이 올려요. 심하면 진료를 받으세요."],
+    ["허리를 지키는 데 특히 중요한 근육은?", "코어(복부·허리 주변)", "손목 근육", "턱 근육", "코어 근육이 몸통을 안정적으로 잡아 허리를 보호해요."],
+    ["운동 기구를 쓴 뒤의 매너는?", "원래 자리에 정리하고 땀 닦기", "그대로 두기", "다른 기구 위에 올려두기", "정리와 땀 닦기는 모두를 위한 기본 매너예요."],
+    ["반복하다 자세가 무너지기 시작하면?", "무게를 줄이거나 그 세트를 멈춘다", "더 빠르게 한다", "무게를 늘린다", "무너진 자세로 계속하면 부상 위험이 커져요."],
+    ["정적 스트레칭(한 자세로 버티기)은 언제 하기 좋을까?", "운동 후 정리운동 때", "무거운 무게를 들기 직전 오래", "통증이 날 때까지", "운동 전엔 동적 스트레칭, 운동 후엔 정적 스트레칭이 좋아요."],
+    ["운동 전 동적 스트레칭의 예는?", "다리 흔들기·팔 돌리기", "30초 이상 가만히 버티기", "누워서 쉬기", "움직이며 관절을 풀어 주는 게 동적 스트레칭이에요."],
+    ["스트레칭은 어느 정도 강도로?", "살짝 당기는 느낌까지", "아플 때까지", "반동을 세게 주며", "통증이 아니라 시원하게 당기는 정도가 좋아요."],
+    ["거북목을 예방하는 습관은?", "화면을 눈높이에 맞추기", "고개 숙여 폰 오래 보기", "엎드려 폰 보기", "화면을 눈높이에 두면 목 부담이 줄어요."],
+    ["무거운 물건을 들 때 허리를 지키는 방법은?", "무릎을 굽혀 몸 가까이 들기", "허리만 숙여 들기", "팔을 쭉 펴서 멀리 들기", "다리 힘을 쓰고 물건을 몸에 붙이면 허리 부담이 줄어요."],
+    ["근육이 잘 자라는 조건은?", "충분한 자극 + 단백질 + 수면", "매일 무리한 운동만", "굶으면서 운동", "운동, 영양, 휴식이 함께 있어야 근육이 자라요."],
+    ["같은 무게가 쉬워졌다면?", "횟수나 무게를 조금 늘릴 때", "운동을 그만둘 때", "무게를 갑자기 두 배로", "쉬워졌다는 건 몸이 적응했다는 신호예요. 조금씩 올려요."],
+    ["운동 중 물 마시기에 대한 설명으로 맞는 것은?", "조금씩 마셔도 괜찮다", "절대 마시면 안 된다", "한 번에 1L씩", "운동 중에도 갈증이 나면 조금씩 마시는 게 좋아요."],
+    ["하체 운동이 중요한 이유는?", "큰 근육이 많아 일상 기능과 체력에 도움", "하체는 운동하면 안 돼서", "상체만 중요해서", "하체는 몸에서 가장 큰 근육들이 모여 있어요."],
+    ["운동 중 무릎에서 '뚝' 소리와 함께 통증·붓기가 생기면?", "운동을 멈추고 진료를 받는다", "무시하고 계속한다", "더 무겁게 든다", "소리와 함께 통증, 붓기가 있으면 부상일 수 있어요."],
+    // 유산소·심박
+    ["최대심박수를 추정할 때 흔히 쓰는 공식은?", "220 - 나이", "100 + 나이", "나이 × 3", "간단히 220에서 나이를 빼서 추정해요(개인차가 있어요)."],
+    ["40세의 최대심박수를 '220-나이'로 추정하면?", "180", "220", "140", "220 - 40 = 180이에요."],
+    ["체지방 감소에 대한 설명으로 맞는 것은?", "전체 소모 열량이 많을수록 유리하다", "특정 부위 운동만 하면 그 부위 지방만 빠진다", "땀을 많이 흘릴수록 지방이 빠진다", "지방은 몸 전체에서 빠져요. 하루 전체 에너지 균형이 중요해요."],
+    ["'뱃살만 빼는 운동'에 대한 설명으로 맞는 것은?", "특정 부위만 골라 지방을 빼기는 어렵다", "윗몸일으키기만 하면 뱃살만 빠진다", "배에 랩을 감으면 빠진다", "복근 운동은 근육을 키우지만 뱃살은 전체 감량으로 빠져요."],
+    ["땀복을 입고 운동해서 빠진 체중은 주로?", "수분", "순수 지방", "뼈", "땀으로 빠진 체중은 대부분 수분이라 물을 마시면 돌아와요."],
+    ["공복 유산소에 대한 설명으로 맞는 것은?", "개인 선택이며 하루 전체 섭취·소비가 더 중요", "반드시 해야 살이 빠진다", "절대 하면 안 된다", "공복 여부보다 꾸준함과 하루 전체 에너지 균형이 더 중요해요."],
+    ["꾸준히 유산소 운동을 하면 안정 시 심박수는?", "낮아지는 경우가 많다", "반드시 높아진다", "아무 변화가 없다", "심장이 튼튼해지면 쉴 때 심박수가 낮아지는 경우가 많아요."],
+    ["다음 중 유산소 운동이 아닌 것은?", "최대 무게 1회 들기", "자전거 타기", "수영", "짧게 최대 힘을 쓰는 운동은 무산소 운동이에요."],
+    ["걷기 운동 효과를 높이는 방법은?", "약간 숨찰 정도로 빠르게 걷기", "쇼핑하듯 천천히 걷기", "뒤로만 걷기", "약간 숨이 찰 정도의 빠른 걸음이 중강도 운동이에요."],
+    ["줄넘기를 하기 전에 챙길 것은?", "발목·종아리 풀기와 쿠션 있는 신발", "맨발로 딱딱한 바닥", "아무 준비 없이", "점프 운동은 발목과 종아리를 풀고 충격을 줄여야 해요."],
+    ["달리기 초보에게 좋은 방법은?", "걷기와 달리기를 번갈아 하며 늘리기", "첫날 10km", "매일 전력 질주", "천천히 늘려야 부상 없이 꾸준히 할 수 있어요."],
+    ["실내 자전거 안장 높이는?", "페달이 가장 아래일 때 무릎이 살짝 굽는 정도", "무릎이 가슴에 닿는 높이", "발이 페달에 안 닿는 높이", "안장이 너무 낮거나 높으면 무릎에 무리가 가요."],
+    ["유산소 운동의 효과로 맞는 것은?", "심폐 기능 향상", "뼈가 약해짐", "체온이 영구히 오름", "유산소 운동은 심장과 폐를 튼튼하게 해요."],
+    ["운동 강도를 스스로 판단하는 방법(자각 운동 강도)은?", "숨참과 힘든 정도를 점수로 느끼기", "옆 사람 따라 하기", "시계만 보기", "스스로 느끼는 힘든 정도로 강도를 조절할 수 있어요."],
+    ["생활 속 운동으로 더 좋은 선택은?", "계단 이용하기", "엘리베이터만 타기", "상관없다", "작은 계단 오르기도 쌓이면 좋은 운동이 돼요."],
+    // 수면·회복·스트레스
+    ["성인에게 권장되는 수면 시간은?", "7시간 이상", "4시간", "3시간 이하", "성인은 하루 7시간 이상 자는 것이 권장돼요."],
+    ["잠이 부족하면 생기기 쉬운 일은?", "식욕이 늘고 회복이 느려진다", "근육이 빨리 는다", "집중력이 좋아진다", "수면 부족은 식욕 호르몬과 회복에 나쁜 영향을 줘요."],
+    ["잠들기 전에 피하면 좋은 것은?", "늦은 카페인과 밝은 화면", "미지근한 샤워", "가벼운 독서", "카페인과 밝은 화면은 잠드는 것을 방해할 수 있어요."],
+    ["성장호르몬 분비가 활발한 때는?", "깊은 잠을 자는 동안", "식사하는 동안", "운동 직전", "깊은 수면 중에 성장호르몬이 많이 나와 회복을 도와요."],
+    ["스트레스를 줄이는 데 도움 되는 것은?", "가벼운 운동이나 산책", "폭식", "밤새기", "몸을 움직이면 스트레스 해소에 도움이 돼요."],
+    ["과훈련(오버트레이닝)의 신호가 아닌 것은?", "컨디션이 좋아지고 기록이 오른다", "계속되는 피로", "잠을 잘 못 잔다", "피로가 계속되고 잠을 못 자면 쉬어야 한다는 신호일 수 있어요."],
+    ["운동 쉬는 날(휴식일)에 대한 설명으로 맞는 것은?", "회복을 위해 꼭 필요하다", "게으른 것이다", "근육이 빠지는 날이다", "휴식일에 몸이 회복하면서 더 강해져요."],
+    ["낮잠은 어떻게 자면 좋을까?", "20~30분 정도 짧게", "3시간 이상", "저녁 7시 이후에", "짧은 낮잠은 개운하지만 길게 자면 밤잠을 방해할 수 있어요."],
+    ["규칙적인 수면을 위한 습관은?", "매일 비슷한 시간에 자고 일어나기", "주말에 몰아서 자기", "매일 다른 시간에 자기", "일정한 수면 시간이 몸의 리듬을 안정시켜요."],
+    ["운동이 기분에 주는 효과로 알려진 것은?", "기분 개선과 스트레스 감소에 도움", "항상 우울해진다", "아무 영향이 없다", "규칙적인 운동은 기분과 스트레스 관리에 도움이 돼요."],
+    ["폼롤러 사용법으로 맞는 것은?", "근육을 천천히 굴리고 뼈·관절은 피하기", "뼈 위를 세게 누르기", "아플수록 오래 누르기", "근육 위를 천천히 굴려 주고 관절은 피해요."],
+    ["잠들기 직전에 과식하면?", "소화 때문에 수면의 질이 떨어질 수 있다", "숙면에 좋다", "근육이 는다", "자기 직전에는 가볍게 먹는 게 좋아요."],
+    ["운동 후 회복에 함께 중요한 세 가지는?", "영양·수분·수면", "술·밤샘·굶기", "사우나만", "잘 먹고, 물 마시고, 잘 자는 것이 회복의 기본이에요."],
+    ["스트레스로 폭식하고 싶을 때 해볼 만한 행동은?", "물 한 잔 마시고 잠깐 걷기", "단 음식 몰아 먹기", "굶기", "잠깐 몸을 움직이면 충동이 가라앉는 데 도움이 될 수 있어요."],
+    ["열이 나고 몸이 아플 때 운동은?", "쉬면서 회복을 우선한다", "땀 빼면 낫는다며 고강도 운동", "사우나에 오래 있기", "아플 때는 쉬는 게 회복에 가장 좋아요."],
+    // 체중 관리·식습관
+    ["체지방 1kg은 대략 몇 kcal의 에너지일까?", "약 7,700kcal", "약 100kcal", "약 70,000kcal", "체지방 1kg은 약 7,700kcal라서 천천히 꾸준히 빼는 게 현실적이에요."],
+    ["건강한 감량 속도로 흔히 권하는 것은?", "주 0.5~1kg", "하루 1kg", "주 5kg", "너무 빨리 빼면 근육 손실과 요요가 오기 쉬워요."],
+    ["굶는 다이어트의 문제점은?", "근육 손실과 요요가 생기기 쉽다", "근육이 는다", "가장 오래 유지된다", "굶으면 근육이 빠지고 다시 먹을 때 살이 쉽게 돌아와요."],
+    ["천천히 먹으면 좋은 이유는?", "포만감을 느낄 시간이 생겨 과식을 줄인다", "열량이 사라진다", "소화가 안 된다", "배부르다는 신호가 오기까지 시간이 걸려서 천천히 먹으면 덜 먹게 돼요."],
+    ["식사할 때 채소를 먼저 먹으면?", "포만감과 혈당 관리에 도움이 될 수 있다", "영양이 사라진다", "열량이 두 배가 된다", "채소의 식이섬유가 먼저 들어가면 포만감과 혈당 관리에 도움이 될 수 있어요."],
+    ["야식이 다이어트에 불리한 주된 이유는?", "하루 전체 먹는 양이 늘기 쉬워서", "밤에는 열량이 두 배라서", "밤에 먹으면 근육이 돼서", "밤이라서가 아니라 하루 총 섭취량이 늘기 쉬운 게 문제예요."],
+    ["체중과 함께 보면 좋은 지표는?", "허리둘레·체지방률", "신발 사이즈", "머리 길이", "체중이 같아도 허리둘레나 체지방률이 줄면 몸은 좋아지고 있는 거예요."],
+    ["배달음식을 시킬 때 나은 선택은?", "구이·찜 메뉴, 소스는 따로", "튀김 + 탄산 세트", "2인분 혼자 먹기", "조리법과 소스만 바꿔도 열량을 크게 줄일 수 있어요."],
+    ["'치팅데이'에 대한 설명으로 맞는 것은?", "한 끼 정도 즐기되 폭식은 피하기", "하루 종일 무제한", "매일 하기", "한 끼 즐기는 건 괜찮지만 폭식으로 이어지지 않게 해요."],
+    ["식단 기록이 다이어트에 도움 되는 이유는?", "내가 먹는 양과 패턴을 알 수 있어서", "기록만 하면 살이 빠져서", "아무 효과가 없어서", "기록하면 무엇을 고쳐야 할지 보이기 시작해요."],
+    ["체중이 몇 주째 정체되면 먼저 해볼 것은?", "식사량·활동량·수면을 다시 점검", "바로 굶기", "운동 중단", "정체기는 흔해요. 생활 습관을 차분히 점검해 보세요."],
+    ["근육이 늘고 지방이 줄면 체중은?", "크게 안 변해도 몸이 달라질 수 있다", "반드시 크게 줄어든다", "반드시 크게 늘어난다", "그래서 체중계 숫자만 보지 말고 사진·허리둘레도 함께 봐요."],
+    ["외식할 때 밥 양을 조절하는 방법은?", "처음부터 덜어 두기", "다 먹고 후회하기", "국에 말아 먹기", "먹기 전에 덜어 두면 과식을 막기 쉬워요."],
+    ["다이어트 중 간식으로 나은 선택은?", "플레인 요거트·삶은 달걀", "크림빵", "탄산음료", "단백질이 든 간식은 포만감이 오래가요."],
+    ["다이어트 중 과일에 대한 설명으로 맞는 것은?", "적당히는 좋지만 많이 먹으면 당과 열량도 늘어난다", "무제한 먹어도 된다", "절대 먹으면 안 된다", "과일은 좋은 간식이지만 양 조절은 필요해요."]
+  ];
+
+  const PET_STAGES = [
+    { name: "알", xp: 0 }, { name: "아기", xp: 80 }, { name: "꼬마", xp: 300 }, { name: "청소년", xp: 800 },
+    { name: "어른", xp: 1600 }, { name: "고수", xp: 3000 }, { name: "전설", xp: 5000 }
+  ];
+  const BASE_COLORS = ["#fff7ed", "#fde68a", "#fed7aa"];
+  // 진화 갈래: 최근 30일의 운동·식단 습관으로 정해져요 (청소년 단계부터)
+  const PET_BRANCHES = {
+    balance: { label: "만능형", icon: "🌟", color: "#fde047", names: ["만능 꿈나무", "만능 운동러", "올라운더", "전설의 만능몬"], how: "운동 8회↑ + 식단 15일↑(평균 70점↑) + 퀴즈 70%↑ + 돌봄 실수 3일 이하" },
+    muscle:  { label: "근육형", icon: "💪", color: "#fca5a5", names: ["근육 꿈나무", "헬스보이", "근육왕", "헬스의 신"], how: "운동 8회↑ + 돌봄 실수 12일 이하" },
+    diet:    { label: "건강형", icon: "🥗", color: "#86efac", names: ["새싹 다이어터", "샐러드 요정", "클린이터", "건강의 신"], how: "식단 12일↑(평균 70점↑) + 퀴즈 50%↑ + 돌봄 실수 10일 이하" },
+    glutton: { label: "먹보형", icon: "🍗", color: "#fdba74", names: ["간식 탐험가", "먹보", "대식가", "먹보 대마왕"], how: "식단은 자주 올리는데 평균 55점 미만이거나 퀴즈 40% 미만" },
+    lazy:    { label: "뒹굴형", icon: "🛋️", color: "#c4b5fd", names: ["뒹굴이", "소파 요정", "이불 밖은 위험", "잠꾸러기 대왕"], how: "위 조건을 못 채우거나 돌봄 실수가 많을 때" }
+  };
+  const BRANCH_ORDER = ["balance", "muscle", "diet", "glutton", "lazy"];
+  const XP = { book: 5, attend: 30, workout: 15, quiz: 5, mealGrade: { A: 12, B: 10, C: 7, D: 5, E: 3, F: 3 }, mealOther: 4 };
+
+  function petName(member) { return (member && member.petName) || "몽이"; }
+  function josa(word, a, b) { const c = String(word).charCodeAt(String(word).length - 1); if (c < 0xAC00 || c > 0xD7A3) return word + b; return word + ((c - 0xAC00) % 28 ? a : b); }
+  function mealXp(m) { return XP.mealGrade[m.grade] || XP.mealOther; }
+  function formKey(stage, branch) { return stage < 3 ? `base-${stage}` : `${branch}-${stage}`; }
+  function formName(stage, branch) { return stage < 3 ? PET_STAGES[stage].name : PET_BRANCHES[branch].names[stage - 3]; }
+
+  async function loadMyPetData() {
+    const [ms, ls, qs] = await Promise.all([
+      db.collection("meals").where("memberId", "==", currentUser.id).get(),
+      db.collection("workoutLogs").where("memberId", "==", currentUser.id).get(),
+      db.collection("quizLogs").where("memberId", "==", currentUser.id).get()
+    ]);
+    myAllMeals = ms.docs.map(d => d.data()).filter(m => m.gymId === currentGymId);
+    myWorkoutLogs = ls.docs.map(d => d.data()).filter(l => l.gymId === currentGymId);
+    myQuizLogs = qs.docs.map(d => d.data()).filter(q => q.gymId === currentGymId);
+  }
+
+  function computePet(member, resList, meals, logs, quizzes) {
+    const now = new Date(), today = todayStr(), yest = toDateStr(addDays(now, -1)), from30 = toDateStr(addDays(now, -29));
+    let xp = 0;
+    const workoutDates = new Set();
+    let attendedToday = false;
+    (resList || []).forEach(r => {
+      if (r.status !== "예약완료" && r.status !== "노쇼") return;
+      xp += XP.book;
+      if (r.status === "예약완료" && slotDateTime(r.date, r.time) <= now) { xp += XP.attend; workoutDates.add(r.date); if (r.date === today) attendedToday = true; }
+    });
+    const byDay = {};
+    (meals || []).forEach(m => { (byDay[m.date] = byDay[m.date] || []).push(m); });
+    Object.values(byDay).forEach(arr => arr.map(mealXp).sort((a, b) => b - a).slice(0, 5).forEach(v => xp += v)); // 하루 5끼까지만
+    let todayLog = null;
+    (logs || []).forEach(l => {
+      if (l.status === "done") { xp += XP.workout; workoutDates.add(l.date); }
+      if (l.date === today) todayLog = l;
+    });
+
+    // 건강 퀴즈
+    let todayQuiz = null;
+    (quizzes || []).forEach(q => { if (q.correct) xp += XP.quiz; if (q.date === today) todayQuiz = q; });
+    const quiz30 = (quizzes || []).filter(q => q.date >= from30);
+    const quizN = quiz30.length, quizRate = quizN ? Math.round(quiz30.filter(q => q.correct).length * 100 / quizN) : null;
+
+    // 돌봄 실수: 식단도 운동도(휴식 체크도) 없이 지나간 날 (다마고치의 '케어 미스')
+    const activeDays = new Set([...(meals || []).map(m => m.date), ...workoutDates, ...(logs || []).map(l => l.date)]);
+    const firstDay = [...activeDays, ...(resList || []).map(r => r.date)].filter(Boolean).sort()[0] || today;
+    let misses = 0;
+    for (let d = parseDateStr(firstDay > from30 ? firstDay : from30); toDateStr(d) < today; d = addDays(d, 1)) if (!activeDays.has(toDateStr(d))) misses++;
+
+    // 최근 30일 습관 → 진화 갈래
+    const workouts30 = [...workoutDates].filter(d => d >= from30).length;
+    const meals30 = (meals || []).filter(m => m.date >= from30);
+    const mealDays30 = new Set(meals30.map(m => m.date)).size;
+    const graded30 = meals30.filter(m => GRADE_LIST.includes(m.grade));
+    const avg30 = graded30.length ? Math.round(graded30.reduce((s, m) => s + GRADE_POINTS[m.grade], 0) / graded30.length) : null;
+    const goodFood = avg30 !== null && avg30 >= 70;
+    let branch;
+    if (workouts30 >= 8 && mealDays30 >= 15 && goodFood && quizN >= 5 && quizRate >= 70 && misses <= 3) branch = "balance";
+    else if (workouts30 >= 8 && misses <= 12) branch = "muscle";
+    else if (mealDays30 >= 12 && goodFood && (quizN < 3 || quizRate >= 50) && misses <= 10) branch = "diet";
+    else if (meals30.length >= 12 && ((avg30 !== null && avg30 < 55) || (quizN >= 3 && quizRate < 40))) branch = "glutton";
+    else branch = "lazy";
+
+    let stage = 0;
+    PET_STAGES.forEach((s, i) => { if (xp >= s.xp) stage = i; });
+    const cur = PET_STAGES[stage].xp, nxt = PET_STAGES[stage + 1] ? PET_STAGES[stage + 1].xp : null;
+
+    const todayMeals = (byDay[today] || []).length, yestMeals = (byDay[yest] || []).length;
+    const hunger = todayMeals >= 3 ? 100 : todayMeals === 2 ? 85 : todayMeals === 1 ? 65 : yestMeals ? 35 : 10;
+    let energy, lastDays = null;
+    if (workoutDates.has(today)) energy = 100;
+    else {
+      const last = [...workoutDates].filter(d => d < today).sort().pop();
+      if (last) lastDays = daysBetween(last, today);
+      energy = lastDays === null ? 50 : lastDays === 1 ? 75 : lastDays === 2 ? 55 : lastDays === 3 ? 40 : lastDays <= 6 ? 25 : 10;
+      if (todayLog && todayLog.status === "rest") energy = Math.max(energy, 70);
+    }
+    const h = now.getHours();
+    let mood;
+    if (h >= 23 || h < 6) mood = "sleep";
+    else if (hunger <= 35 && energy <= 25) mood = "sad";
+    else if (hunger <= 35) mood = "hungry";
+    else if (energy <= 25) mood = "tired";
+    else if (hunger >= 65 && energy >= 75) mood = "happy";
+    else mood = "normal";
+    return {
+      xp, stage, branch, key: formKey(stage, branch), name: formName(stage, branch),
+      cur, nxt, hunger, energy, mood, lastDays, todayLog, attendedToday, checkedToday: Boolean(todayLog) || attendedToday,
+      workouts30, mealDays30, avg30, quizN, quizRate, misses, todayQuiz
+    };
+  }
+
+  // ---------- 펫 그림: 보스몹 도트 엔진 (64x64 작은 도트) ----------
+  // 도형을 64x64 픽셀로 찍고, 빛 방향 명암 4단계 + 디더링 + 외곽선을 넣어요. 이미지 파일 없이 코드로만 그려요.
+  // images/pet/<형태키>.png 파일이 있으면 그 그림을 대신 써요 (예: images/pet/muscle-6.png).
+  const MX = 64, MX_SCALE = 4, MX_OUT = "#1c1226";
+  const MAT = {
+    skinR:  ["#ffa08e", "#e8604f", "#b83d36", "#7e2328"],
+    bellyR: ["#ffc6b6", "#f28a78", "#cf5a4c", "#8e2f2c"],
+    horn:   ["#fff6dc", "#e9d9a8", "#bfa66c", "#7d6534"],
+    metal:  ["#eef3f8", "#a5b5c6", "#66788c", "#3b4757"],
+    leather:["#a8703f", "#7a4522", "#552d14", "#33190a"],
+    gold:   ["#fff2a0", "#f5c642", "#c98f17", "#7f530a"],
+    goldL:  ["#fffbd6", "#ffe27a", "#e0b23a", "#9a7212"],
+    goldW:  ["#ecb85a", "#b77a24", "#8a5414", "#5a330a"],
+    cream:  ["#fffbe8", "#f6e7b8", "#d9c288", "#a8905a"],
+    green:  ["#b8f7a2", "#5fcf62", "#2f9a46", "#17602f"],
+    leaf:   ["#e0ffa8", "#8fd94a", "#4e9f2a", "#2b6316"],
+    mint:   ["#effff2", "#bff2cf", "#86cf9f", "#4f9a6c"],
+    orange: ["#ffd3a1", "#ff9a4a", "#d6651f", "#8f3c0e"],
+    mouth:  ["#c2304a", "#8e1b33", "#5e0f22", "#3a0614"],
+    tongue: ["#ffb3c4", "#ff7a9a", "#d94a70", "#9e2a4c"],
+    teeth:  ["#ffffff", "#f3f0e6", "#cfc8b4", "#9c9480"],
+    meat:   ["#eaa86c", "#c0712f", "#8f4a19", "#5c2c0b"],
+    stone:  ["#cfc9e6", "#9a91bd", "#6f6694", "#463f66"],
+    moss:   ["#c6ef82", "#7fbf45", "#4f8a2c", "#2e5a18"],
+    cloth:  ["#a8ccff", "#5a8dee", "#2f5bb7", "#1d3a7a"],
+    white:  ["#ffffff", "#eef2f7", "#c6cfdb", "#8a97a8"],
+    egg:    ["#a07ddb", "#6b4aa8", "#4a2f7d", "#2b1a4f"],
+    shell:  ["#fff8ea", "#efe0c2", "#cdb48a", "#8f7650"],
+    imp:    ["#dcbfff", "#a77ef0", "#7650c4", "#4a2e86"],
+    beast:  ["#ffcaa8", "#f08c62", "#c25a3a", "#7f3220"],
+    fire:   ["#fff2a8", "#ffb02e", "#ff6a1f", "#c22f12"],
+    gray:   ["#e2e8f0", "#cbd5e1", "#94a3b8", "#64748b"]
+  };
+  const mxCache = new Map();
+
+  function monsterParts(stage, mood, xp, branch) {
+    const S = [];
+    const k = stage <= 2 ? 1 : [0, 0, 0, 0.8, 0.88, 0.95, 1][stage];
+    const e = (x, y, rx, ry, mat, o) => S.push({ t: "e", x, y, rx, ry, mat, o: o || {} });
+    const p = (pts, mat, o) => S.push({ t: "p", pts, mat, o: o || {} });
+    const mir = pts => pts.map(([x, y]) => [-x, y]);
+    const both = (pts, mat, o) => { p(pts, mat, o); p(mir(pts), mat, o); };
+    const bothE = (x, y, rx, ry, mat, o) => { e(x, y, rx, ry, mat, o); e(-x, y, rx, ry, mat, o); };
+    const scalePts = (pts, ox, oy, s) => pts.map(([x, y]) => [ox + (x - ox) * s, oy + (y - oy) * s]);
+    const F = { eyeY: 20, dx: 4, mouthY: 14, eye: "#ffe14d", style: "boss", mouth: "boss", tusk: false };
+    const B = stage >= 3 ? branch : null;
+    const sleepy = mood === "sleep" || mood === "tired";
+
+    if (stage === 0) {
+      const pts = [];
+      for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; pts.push([13 * Math.sin(a) * (1 - 0.2 * Math.cos(a)), 17 + 17 * Math.cos(a)]); }
+      p(pts, "egg");
+      both([[-12, 14], [-17, 18], [-12, 20]], "horn");
+      F.style = "none";
+      F.egg = true;
+    } else if (stage === 1) {
+      both([[-8, 12], [-19, 20], [-18, 9], [-12, 8]], "imp");
+      e(0, 11, 10.5, 10, "imp");
+      both([[-6, 18], [-11, 27], [-3, 20]], "horn");
+      p([[-14, 0], [14, 0], [15, 9], [11, 6], [7, 10], [3, 6], [-1, 10], [-5, 6], [-9, 10], [-13, 6], [-15, 9]], "shell");
+      Object.assign(F, { eyeY: 13, dx: 4, mouthY: 8, style: "cute", mouth: "cute" });
+    } else if (stage === 2) {
+      p([[6, 5], [16, 3], [22, 8], [18, 9], [12, 8], [8, 10]], "beast");
+      both([[-9, 18], [-21, 27], [-20, 15], [-13, 13]], "beast");
+      bothE(-6, 4, 4.5, 4, "beast");
+      e(0, 14, 12, 12, "beast");
+      e(0, 10, 6.5, 7, "cream");
+      both([[-5, 23], [-9, 32], [-2, 24]], "horn");
+      Object.assign(F, { eyeY: 17, dx: 4.5, mouthY: 11, style: "cute", mouth: "boss" });
+    } else if (B === "muscle") {
+      if (stage >= 6) e(0, 28, 31, 31, "fire", { aura: true });
+      both([[-14, 0], [-4, 0], [-4, 13], [-13, 14]], "skinR");
+      e(0, 25, 17, 16, "skinR");
+      e(0, 20, 10, 10, "bellyR");
+      p([[-15, 9], [15, 9], [15, 13], [-15, 13]], "leather");
+      p([[-3, 8], [3, 8], [3, 14], [-3, 14]], "gold");
+      e(0, 41, 9, 8, "skinR");
+      both([[-6, 45], [-12, 48], [-17, 46], [-17, 55], [-12, 52], [-8, 50], [-4, 47]], "horn");
+      bothE(-19, 31, 7, 8.5, "skinR"); bothE(-22, 18, 6.5, 8, "skinR"); bothE(-22, 8, 6, 5.5, "skinR");
+      if (stage >= 4) both([[-28.5, 12], [-15.5, 12], [-15.5, 17], [-28.5, 17]], "leather");
+      if (stage >= 5) { both([[-27, 33], [-13, 39], [-12, 31], [-26, 26]], "metal"); both([[-24, 35], [-28, 44], [-20, 37]], "horn"); }
+      if (stage >= 6) p([[-6, 48], [-7, 55], [-4, 52], [0, 57], [4, 52], [7, 55], [6, 48]], "gold");
+      Object.assign(F, { eyeY: 42, dx: 3.5, mouthY: 37, eye: "#ffe14d", tusk: true, abs: true });
+    } else if (B === "balance" || B === "diet") {
+      const gold = B === "balance";
+      const body = gold ? "gold" : "green", wingM = gold ? "goldW" : "leaf", bel = gold ? "cream" : "mint", snout = gold ? "goldL" : "mint";
+      if (stage >= 6) e(0, 28, 31, 31, gold ? "gold" : "leaf", { aura: true });
+      p([[8, 6], [20, 3], [29, 8], [30, 14], [25, 10], [17, 9], [10, 12]], body);
+      if (!gold) p([[26, 9], [33, 14], [30, 5]], "leaf");
+      const w = stage >= 4 ? 1 : 0.7;
+      const wing = gold
+        ? [[-8, 32], [-14, 40], [-22, 50], [-30, 52], [-27, 44], [-31, 40], [-26, 36], [-29, 30], [-22, 30], [-18, 24], [-10, 26]]
+        : [[-7, 30], [-14, 38], [-24, 49], [-31, 47], [-29, 38], [-24, 32], [-16, 26]];
+      both(scalePts(wing, -8, 30, w), wingM, { vein: true });
+      bothE(-8, 6, 6, 6, body);
+      e(0, 20, gold ? 13 : 11, 15, body);
+      e(0, 17, gold ? 7.5 : 6.5, 11, bel, { bands: true });
+      bothE(-12, 22, 4, 6, body);
+      e(0, 32, 7, 6, body);
+      e(0, 41, 9, 8, body);
+      e(0, 37, 6.5, 4.5, snout);
+      if (gold) { both([[-5, 46], [-8, 48], [-15, 56], [-9, 46]], "horn"); both([[-8, 42], [-15, 45], [-10, 40]], "horn"); }
+      else { p([[-2, 47], [0, 56], [2, 47]], "leaf"); both([[-5, 46], [-10, 53], [-2, 47]], "leaf"); }
+      if (stage >= 5 && gold) p([[-11, 30], [11, 30], [9, 22], [0, 19], [-9, 22]], "metal");
+      if (stage >= 6 && gold) p([[-6, 48], [-7, 54], [-4, 51], [0, 56], [4, 51], [7, 54], [6, 48]], "gold");
+      Object.assign(F, { eyeY: 42, dx: 4, mouthY: 36, eye: gold ? "#5ff0ff" : "#d4ff4d", flowers: !gold && stage >= 6 });
+    } else if (B === "glutton") {
+      [-14, -2, 10].forEach(x => p([[x - 4, 34], [x, 46], [x + 4, 36]], "horn"));
+      bothE(-12, 3, 6, 4, "orange");
+      e(0, 21, 23, 20, "orange");
+      if (!sleepy) {
+        p([[-17, 25], [17, 25], [14, 10], [0, 6], [-14, 10]], "mouth");
+        e(4, 11, 6, 3.5, "tongue");
+        for (let x = -14; x <= 14; x += 5) p([[x - 2, 25], [x + 2, 25], [x, 20.5]], "teeth");
+        for (let x = -11; x <= 11; x += 5.5) p([[x - 2, 9 + Math.abs(x) * 0.12], [x + 2, 9 + Math.abs(x) * 0.12], [x, 13]], "teeth");
+      } else p([[-16, 17], [16, 17], [16, 18.5], [-16, 18.5]], "mouth");
+      if (stage >= 5) both([[-15, 23], [-20, 33], [-12, 25]], "horn");
+      e(22, 20, 5, 6, "orange");
+      p([[24, 17], [27, 17], [27, 11], [24, 11]], "teeth"); e(24.3, 10, 1.6, 1.6, "teeth"); e(26.7, 10, 1.6, 1.6, "teeth"); // 뼈
+      e(26, 25, 5.5, 6.5, "meat");
+      if (stage >= 6) p([[-9, 39], [9, 39], [9, 45], [12, 49], [8, 54], [0, 56], [-8, 54], [-12, 49], [-9, 45]], "white");
+      Object.assign(F, { eyeY: 33, dx: 7, mouthY: -99, eye: "#ff5a5a", mouth: "none" });
+    } else { // lazy: 골렘
+      if (stage >= 4) p([[-29, 0], [29, 0], [31, 6], [-31, 6]], "white");
+      p([[-22, 2], [22, 2], [25, 14], [20, 26], [-20, 26], [-25, 14]], "stone", { cracks: true });
+      p([[-10, 25], [10, 25], [11, 35], [6, 39], [-6, 39], [-11, 35]], "stone");
+      bothE(-23, 8, 7, 6, "stone");
+      e(13, 24, 7, 2.6, "moss"); e(-15, 13, 5, 2.2, "moss");
+      if (stage >= 5) p([[-26, 2], [26, 2], [27, 16], [18, 18], [8, 15], [-4, 18], [-16, 15], [-27, 17]], "cloth");
+      if (stage >= 6) p([[-8, 39], [-9, 46], [-5, 43], [-1, 48], [3, 43], [7, 46], [6, 39]], "gold");
+      else { p([[-11, 37], [-6, 43], [4, 45], [12, 43], [20, 35], [17, 33], [10, 39], [11, 36]], "cloth"); e(20, 33, 3, 3, "white"); p([[-12, 35], [12, 35], [12, 38], [-12, 38]], "white"); }
+      Object.assign(F, { eyeY: 31, dx: 4.5, mouthY: 28, eye: "#ffb347", forceTired: true });
+    }
+    return { S, F, k };
+  }
+
+  function drawMonster(stage, mood, xp, branch, silhouette) {
+    const key = [stage, mood, xp >= 40 ? 1 : 0, branch, silhouette ? 1 : 0].join("|");
+    if (mxCache.has(key)) return mxCache.get(key);
+    const { S, F, k } = monsterParts(stage, mood, xp, branch);
+    const X = x => 32 + x * k, Y = y => 61 - y * k;
+    // 도형을 픽셀 좌표로
+    const shapes = S.map(s => {
+      if (s.t === "e") return { ...s, cx: X(s.x), cy: Y(s.y), rx: s.rx * k, ry: s.ry * k };
+      const pts = s.pts.map(([x, y]) => [X(x), Y(y)]);
+      const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+      const bx0 = Math.min(...xs), bx1 = Math.max(...xs), by0 = Math.min(...ys), by1 = Math.max(...ys);
+      return { ...s, pts, bcx: (bx0 + bx1) / 2, bcy: (by0 + by1) / 2, bhw: Math.max(1, (bx1 - bx0) / 2), bhh: Math.max(1, (by1 - by0) / 2), bx0, bx1, by0, by1 };
+    });
+    const inPoly = (pts, x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+    const local = (s, x, y) => {
+      if (s.t === "e") { const nx = (x - s.cx) / s.rx, ny = (y - s.cy) / s.ry; return nx * nx + ny * ny <= 1 ? [nx, ny] : null; }
+      if (x < s.bx0 || x > s.bx1 || y < s.by0 || y > s.by1 || !inPoly(s.pts, x, y)) return null;
+      return [(x - s.bcx) / s.bhw, (y - s.bcy) / s.bhh];
+    };
+    const id = new Int16Array(MX * MX).fill(-1);
+    const col = new Array(MX * MX).fill(null);
+    for (let y = 0; y < MX; y++) for (let x = 0; x < MX; x++) {
+      for (let i = shapes.length - 1; i >= 0; i--) {
+        const s = shapes[i];
+        const n = local(s, x + 0.5, y + 0.5);
+        if (!n) continue;
+        const pal = MAT[silhouette ? "gray" : s.mat];
+        if (s.o.aura) {
+          if (silhouette) continue;
+          const r = Math.hypot(n[0], n[1]);
+          if (r < 0.62 || (x + y) % 2 || (r < 0.8 && (x * 3 + y) % 4)) continue;
+          col[y * MX + x] = r > 0.9 ? pal[1] : pal[0]; id[y * MX + x] = -2; break;
+        }
+        const d = n[0] * 0.5 + n[1] * 0.78;
+        const th = [-0.5, 0.08, 0.55];
+        let t = d < th[0] ? 0 : d < th[1] ? 1 : d < th[2] ? 2 : 3;
+        th.forEach((v, j) => { if (Math.abs(d - v) < 0.06 && (x + y) % 2 === 0) t = Math.max(t, j + 1); });
+        col[y * MX + x] = pal[t]; id[y * MX + x] = i;
+        break;
+      }
+    }
+    // 겹친 부분 안쪽 선 (뒤쪽 도형 가장자리를 어둡게)
+    const col2 = col.slice();
+    for (let y = 0; y < MX; y++) for (let x = 0; x < MX; x++) {
+      const a = id[y * MX + x]; if (a < 0) continue;
+      const front = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= MX || yy >= MX) return false; const b = id[yy * MX + xx]; return b > a && MAT[shapes[b].mat] !== MAT[shapes[a].mat]; });
+      if (front) col2[y * MX + x] = MAT[silhouette ? "gray" : shapes[a].mat][3];
+    }
+    // 바깥 외곽선
+    for (let y = 0; y < MX; y++) for (let x = 0; x < MX; x++) {
+      if (id[y * MX + x] !== -1) continue;
+      const n = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const xx = x + dx, yy = y + dy; return xx >= 0 && yy >= 0 && xx < MX && yy < MX && id[yy * MX + xx] >= 0; });
+      if (n) col2[y * MX + x] = silhouette ? "#64748b" : MX_OUT;
+    }
+    const set = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < MX && y < MX) col2[y * MX + x] = c; };
+
+    if (!silhouette) {
+      // 디테일
+      shapes.forEach(s => {
+        const pal = MAT[s.mat];
+        if (s.o.bands) for (let yy = Math.ceil(s.cy - s.ry) + 2; yy < s.cy + s.ry - 1; yy += 3) for (let xx = Math.ceil(s.cx - s.rx) + 1; xx < s.cx + s.rx - 1; xx++) if (local(s, xx + 0.5, yy + 0.5) && id[yy * MX + xx] === shapes.indexOf(s)) set(xx, yy, pal[2]);
+        if (s.o.vein) { const [ax, ay] = s.pts[0], [bx, by] = s.pts[Math.floor(s.pts.length / 2)]; for (let t = 0; t <= 1; t += 0.04) { const xx = Math.round(ax + (bx - ax) * t), yy = Math.round(ay + (by - ay) * t); if (id[yy * MX + xx] === shapes.indexOf(s)) set(xx, yy, pal[3]); } }
+        if (s.o.cracks) [[-12, 18, 4], [8, 10, 5], [14, 20, 3]].forEach(([x0, y0, len]) => { for (let i = 0; i < len; i++) set(X(x0) + i, Y(y0) + (i % 2), pal[3]); });
+      });
+      if (F.abs) { const ax = X(0), ay = Y(22); for (let i = -3; i <= 3; i++) { set(ax + i, ay, MAT.bellyR[2]); set(ax + i, ay + 3, MAT.bellyR[2]); } for (let j = -4; j <= 5; j++) set(ax, ay + j, MAT.bellyR[2]); }
+      if (F.egg) {
+        [[-5, 22], [4, 13], [-2, 8], [6, 25]].forEach(([x, y]) => { set(X(x), Y(y), "#c9a7ff"); set(X(x) + 1, Y(y), "#8f6bd6"); });
+        if (xp >= 40) { let yy = Y(16); for (let x = -10; x <= 10; x++) { yy += (x % 3 === 0) ? (x % 2 ? -1 : 1) : 0; set(X(x), yy, "#ffb23e"); set(X(x), yy + 1, "#ff6a1f"); } }
+      }
+      if (F.flowers) [-7, -3.5, 0, 3.5, 7].forEach((x, i) => { const c = i % 2 ? "#ffe14d" : "#ff8fb8"; set(X(x), Y(48.5 - Math.abs(x) * 0.35), c); set(X(x) + 1, Y(48.5 - Math.abs(x) * 0.35), c); set(X(x), Y(48.5 - Math.abs(x) * 0.35) + 1, "#ffffff"); });
+
+      // 얼굴
+      let fm = mood;
+      if (F.forceTired && (mood === "normal" || mood === "happy")) fm = "tired";
+      if (F.style !== "none") {
+        const ey = Math.round(Y(F.eyeY));
+        [-1, 1].forEach(sd => {
+          const ex = Math.round(X(F.dx * sd)) - (sd < 0 ? 1 : 0);
+          if (F.style === "cute") {
+            if (fm === "happy") { set(ex - 1, ey + 1, MX_OUT); set(ex, ey, MX_OUT); set(ex + 1, ey + 1, MX_OUT); }
+            else if (fm === "sleep" || fm === "tired") { set(ex - 1, ey, MX_OUT); set(ex, ey + (fm === "sleep" ? 1 : 0), MX_OUT); set(ex + 1, ey, MX_OUT); }
+            else { for (let yy = 0; yy < 3; yy++) for (let xx = 0; xx < 2; xx++) set(ex + xx, ey - 1 + yy, MX_OUT); set(ex, ey - 1, "#ffffff"); if (fm === "sad") { set(ex, ey + 2, "#6cc7ff"); set(ex, ey + 3, "#6cc7ff"); } }
+            return;
+          }
+          // 보스 눈: 빛나는 눈 + 찌푸린 눈썹
+          if (fm === "happy") { set(ex - 1, ey + 1, F.eye); set(ex, ey, F.eye); set(ex + 1, ey, F.eye); set(ex + 2, ey + 1, F.eye); }
+          else if (fm === "sleep") { set(ex - 1, ey, MX_OUT); set(ex, ey + 1, MX_OUT); set(ex + 1, ey + 1, MX_OUT); set(ex + 2, ey, MX_OUT); }
+          else if (fm === "tired") { set(ex - 1, ey + 1, MX_OUT); for (let i = 0; i < 3; i++) set(ex + i, ey + 1, F.eye); set(ex - 1, ey, MX_OUT); set(ex, ey, MX_OUT); set(ex + 1, ey, MX_OUT); set(ex + 2, ey, MX_OUT); }
+          else {
+            set(ex, ey, "#ffffff"); set(ex + 1, ey, F.eye); set(ex, ey + 1, F.eye); set(ex + 1, ey + 1, F.eye);
+            // 찌푸린 눈썹 (바깥이 높고 안쪽이 낮게)
+            if (sd < 0) { set(ex - 1, ey - 2, MX_OUT); set(ex, ey - 2, MX_OUT); set(ex + 1, ey - 1, MX_OUT); set(ex + 2, ey - 1, MX_OUT); }
+            else { set(ex + 2, ey - 2, MX_OUT); set(ex + 1, ey - 2, MX_OUT); set(ex, ey - 1, MX_OUT); set(ex - 1, ey - 1, MX_OUT); }
+            if (fm === "sad") { set(ex, ey + 2, "#6cc7ff"); set(ex, ey + 3, "#6cc7ff"); set(ex, ey + 4, "#6cc7ff"); }
+          }
+        });
+        if (F.mouth !== "none") {
+          const my = Math.round(Y(F.mouthY)), mx = Math.round(X(0));
+          const dark = "#3a0614", red = "#8e1b33", wt = "#ffffff";
+          if (fm === "happy") { for (let i = -3; i <= 2; i++) { set(mx + i, my, dark); set(mx + i, my + 1, red); } for (let i = -2; i <= 1; i++) set(mx + i, my + 2, dark); set(mx - 2, my, wt); set(mx + 1, my, wt); }
+          else if (fm === "hungry") { for (let i = -2; i <= 1; i++) { set(mx + i, my - 1, dark); set(mx + i, my + 2, dark); } for (let i = -2; i <= 1; i++) { set(mx + i, my, red); set(mx + i, my + 1, red); } set(mx - 3, my, dark); set(mx + 2, my, dark); set(mx - 3, my + 1, dark); set(mx + 2, my + 1, dark); set(mx + 3, my + 3, "#6cc7ff"); set(mx + 3, my + 4, "#6cc7ff"); }
+          else if (fm === "sad") { set(mx - 2, my + 1, dark); for (let i = -1; i <= 0; i++) set(mx + i, my, dark); set(mx + 1, my + 1, dark); }
+          else if (fm === "sleep") { set(mx - 1, my, dark); set(mx, my, dark); }
+          else if (fm === "tired") { for (let i = -2; i <= 1; i++) set(mx + i, my, dark); }
+          else { for (let i = -3; i <= 2; i++) set(mx + i, my, dark); if (F.mouth === "cute") { set(mx - 3, my, null); set(mx + 2, my, null); set(mx - 3, my - 1, dark); set(mx + 2, my - 1, dark); } else { set(mx - 2, my + 1, wt); set(mx + 1, my + 1, wt); } }
+          if (F.tusk && fm !== "sleep") { set(mx - 4, my, wt); set(mx - 4, my - 1, wt); set(mx - 4, my - 2, MAT.horn[1]); set(mx + 3, my, wt); set(mx + 3, my - 1, wt); set(mx + 3, my - 2, MAT.horn[1]); }
+        }
+      }
+    }
+    // 그림자
+    for (let x = 6; x < 58; x++) for (const y of [61, 62]) {
+      const nx = (x + 0.5 - 32) / (24 * (stage <= 2 ? 0.7 : k)), ny = y === 61 ? 0 : 0.85;
+      if (nx * nx + ny * ny <= 1 && !col2[y * MX + x]) col2[y * MX + x] = "rgba(120,53,15,0.25)";
+    }
+
+    const cv = document.createElement("canvas");
+    cv.width = MX * MX_SCALE; cv.height = MX * MX_SCALE;
+    const ctx = cv.getContext("2d");
+    for (let y = 0; y < MX; y++) for (let x = 0; x < MX; x++) { const c = col2[y * MX + x]; if (c) { ctx.fillStyle = c; ctx.fillRect(x * MX_SCALE, y * MX_SCALE, MX_SCALE, MX_SCALE); } }
+    const url = cv.toDataURL("image/png");
+    mxCache.set(key, url);
+    return url;
+  }
+
+  const petImgOverride = {};
+  function petSvg(stage, mood, xp, branch, silhouette) {
+    const fk = formKey(stage, branch);
+    const url = (!silhouette && petImgOverride[fk]) || drawMonster(stage, mood, xp, branch, silhouette);
+    const zz = (mood === "sleep" || (stage >= 6 && branch === "lazy")) && !silhouette ? `<text x="96" y="20" font-size="14" font-weight="900" fill="#92400e" class="pet-zz" font-family="monospace">Zz</text>` : "";
+    const q = silhouette ? `<text x="60" y="82" font-size="30" font-weight="900" fill="#64748b" text-anchor="middle" font-family="monospace">?</text>` : "";
+    return `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="pet-body"><image href="${url}" x="0" y="8" width="120" height="120" style="image-rendering: pixelated"/></g>${q}${zz}</svg>`;
+  }
+  // 직접 만든 그림(images/pet/<키>.png)이 있으면 자동으로 사용
+  (function loadPetOverrides() {
+    const keys = ["base-0", "base-1", "base-2"];
+    ["balance", "muscle", "diet", "glutton", "lazy"].forEach(b => [3, 4, 5, 6].forEach(s => keys.push(`${b}-${s}`)));
+    keys.forEach(k => { const im = new Image(); im.onload = () => { petImgOverride[k] = im.src; }; im.src = `./images/pet/${k}.png`; });
+  })();
+
+  function petMessage(p, st) {
+    const N = petName(currentUser);
+    if (p.stage === 0 && p.mood !== "sleep") {
+      if (p.xp >= 40) return `알에 금이 갔어요! 곧 ${josa(N, "이가", "가")} 태어나요 🐣`;
+      return `${josa(N, "이는", "는")} 아직 알 속에 있어요. 식단과 운동으로 깨워주세요!`;
+    }
+    switch (p.mood) {
+      case "sleep": return `${josa(N, "이는", "는")} 쿨쿨 자는 중... 💤`;
+      case "sad": return `배고프고 기운이 없어요... 😢 밥이랑 운동이 필요해요`;
+      case "hungry": return `배고파요! 🍚 식단 사진으로 밥 주세요`;
+      case "tired": return p.lastDays ? `${p.lastDays}일째 운동을 못 했어요... 몸이 찌뿌둥해요 💪` : `몸이 찌뿌둥해요... 운동하러 가요! 💪`;
+      case "happy": return st && st.todayRes && !p.attendedToday ? `배부르고 신나요! 오늘 ${st.todayRes.time} 수업도 화이팅 ✨` : `배부르고 신나요! 최고의 하루 ✨`;
+      default:
+        if (st && st.todayRes && !p.attendedToday) return `오늘 ${st.todayRes.time} 수업 날! 같이 가요 💪`;
+        if (p.stage >= 3 && p.branch === "lazy") return `요즘 뒹굴뒹굴... 운동하면 저도 근육이 생길까요? 🛋️`;
+        if (p.stage >= 3 && p.branch === "glutton") return `맛있는 거 또 없어요? 🍗 (식단 등급을 올려주세요!)`;
+        return `오늘도 잘 부탁해요! 😊`;
+    }
+  }
+
+  function branchHint(p) {
+    if (p.stage < 3) return `청소년이 되는 순간의 습관으로 5가지 중 하나로 진화해요. 결과는 그때까지 비밀!`;
+    const t = [];
+    if (p.workouts30 < 8) t.push(`운동 ${8 - p.workouts30}회 더`);
+    if (p.mealDays30 < 15) t.push(`식단 ${15 - p.mealDays30}일 더`);
+    if (p.avg30 === null || p.avg30 < 70) t.push(`식단 평균 70점↑`);
+    if (p.quizN < 5 || p.quizRate < 70) t.push(`퀴즈 정답률 70%↑`);
+    if (p.misses > 3) t.push(`돌봄 실수 줄이기`);
+    if (p.branch === "balance") return "최고의 습관! 지금처럼만 하면 전설의 만능몬 👑";
+    return `🌟만능형까지: ${t.join(" · ")}`;
+  }
+
+  function renderPet(p, st) {
+    const box = document.getElementById("pet-box");
+    box.className = `pet-box pet-${p.stage === 0 ? "egg" : p.mood}`;
+    document.getElementById("pet-svg").innerHTML = petSvg(p.stage, p.mood, p.xp, p.branch);
+    document.getElementById("pet-stage").innerText = `${p.name} ${petName(currentUser)} ✏️`;
+    const setG = (id, v) => { document.getElementById(id).style.width = Math.max(4, v) + "%"; document.getElementById(id + "-v").innerText = v; };
+    setG("g-hunger", p.hunger); setG("g-energy", p.energy);
+    const pct = p.nxt ? Math.round((p.xp - p.cur) * 100 / (p.nxt - p.cur)) : 100;
+    document.getElementById("g-xp").style.width = Math.max(4, pct) + "%";
+    document.getElementById("g-xp-v").innerText = p.xp;
+    document.getElementById("pet-xp-text").innerText = p.nxt ? `다음 진화까지 ${p.nxt - p.xp} 남았어요` : `최고 단계 달성! 👑`;
+    const bl = document.getElementById("pet-branch-line");
+    bl.innerHTML = p.stage >= 3
+      ? `<b>${PET_BRANCHES[p.branch].icon} ${PET_BRANCHES[p.branch].label}</b> · 최근 30일 운동 ${p.workouts30}회 · 식단 ${p.mealDays30}일${p.avg30 !== null ? `(${p.avg30}점)` : ""} · 퀴즈 ${p.quizN ? p.quizRate + "%" : "-"} · 돌봄 실수 ${p.misses}일<br><span style="opacity:.85">${branchHint(p)}</span>`
+      : `<span style="opacity:.85">${branchHint(p)}</span>`;
+    const qb = document.getElementById("pet-quiz-btn");
+    if (p.todayQuiz) { qb.innerText = p.todayQuiz.correct ? "✅ 오늘의 퀴즈 정답!" : "❌ 오늘의 퀴즈 오답 (내일 다시!)"; qb.classList.add("done"); }
+    else { qb.innerText = "🧠 오늘의 건강 퀴즈 (+5)"; qb.classList.remove("done"); }
+    document.getElementById("dash-speech").innerText = petMessage(p, st);
+    const wb = document.getElementById("pet-workout-btn");
+    if (p.attendedToday || (p.todayLog && p.todayLog.status === "done")) { wb.innerText = "✅ 오늘 운동 완료"; wb.classList.add("done"); }
+    else if (p.todayLog && p.todayLog.status === "rest") { wb.innerText = "😌 오늘은 휴식"; wb.classList.remove("done"); }
+    else { wb.innerText = "💪 오늘 운동 체크"; wb.classList.remove("done"); }
+    renderPetDex();
+  }
+
+  // ---------- 진화 연출 + 도감 ----------
+  async function checkEvolution(p) {
+    const prevKey = currentUser.petForm;
+    const dex = Array.isArray(currentUser.petDex) ? currentUser.petDex.slice() : [];
+    const isNew = !dex.includes(p.key);
+    if (prevKey === p.key && !isNew) return false;
+    if (isNew) dex.push(p.key);
+    try { await db.collection("members").doc(currentUser.id).update({ petForm: p.key, petDex: dex }); } catch (e) {}
+    currentUser.petForm = p.key; currentUser.petDex = dex;
+    renderPetDex();
+    if (!prevKey) return false; // 처음엔 조용히 기록만
+    const prev = prevKey.split("-");
+    const prevName = prev[0] === "base" ? PET_STAGES[Number(prev[1])].name : PET_BRANCHES[prev[0]].names[Number(prev[1]) - 3];
+    const grew = p.stage > Number(prev[1]);
+    document.getElementById("evo-pet").innerHTML = `<div class="pet-box pet-happy" style="margin:0; cursor:default; background:#fef3c7;">${petSvg(p.stage, "happy", p.xp, p.branch)}</div>`;
+    document.getElementById("evo-title").innerText = grew ? "진화했어요! 🎉" : "모습이 바뀌었어요!";
+    document.getElementById("evo-sub").innerHTML = `${esc(prevName)} → <b>${esc(p.name)}</b>${p.stage >= 3 ? `<br>${PET_BRANCHES[p.branch].icon} ${PET_BRANCHES[p.branch].label}${isNew ? " · 도감에 새로 등록!" : ""}` : ""}`;
+    document.getElementById("evo-modal").style.display = "flex";
+    return true;
+  }
+  function closeEvolution() {
+    document.getElementById("evo-modal").style.display = "none";
+    if (myPet) maybeShowDailyCheck(myPet, memberStats(currentUser, myReservations));
+  }
+  function renderPetDex() {
+    const el = document.getElementById("pet-dex");
+    if (!el || !currentUser) return;
+    const dex = new Set(currentUser.petDex || []);
+    const cell = (stage, branch, label) => {
+      const k = formKey(stage, branch), seen = dex.has(k);
+      return `<div style="text-align:center;"><div style="background:${seen ? '#fffbeb' : '#f1f5f9'}; border-radius:10px; padding:2px;">${petSvg(stage, "normal", 50, branch, !seen).replace("<svg ", '<svg style="width:100%;height:auto;display:block" ')}</div><div style="font-size:9px; font-weight:800; color:${seen ? '#92400e' : '#94a3b8'}; margin-top:2px; line-height:1.2;">${seen ? esc(label) : "???"}</div></div>`;
+    };
+    let html = `<div style="font-size:12px; font-weight:900; margin-bottom:6px;">📖 펫 도감 ${[...dex].length} / 23</div>`;
+    html += `<div style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; margin-bottom:10px;">${[0, 1, 2].map(i => cell(i, null, PET_STAGES[i].name)).join("")}<div></div></div>`;
+    BRANCH_ORDER.forEach(b => {
+      const B = PET_BRANCHES[b];
+      html += `<div style="font-size:11px; font-weight:800; margin:6px 0 4px;">${B.icon} ${B.label} <span style="font-weight:600; opacity:.75;">— ${B.how}</span></div>`;
+      html += `<div style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px;">${[3, 4, 5, 6].map(st => cell(st, b, B.names[st - 3])).join("")}</div>`;
+    });
+    el.innerHTML = html;
+  }
+
+  const PET_TAP_LINES = ["헤헤 간지러워요 😆", "오늘 물 2L 마셨어요? 💧", "단백질 챙겨 먹어요 🍗", "스트레칭 5분만 같이 해요 🧘", "쌤한테 쪽지 보내볼까요? ✉️", "같이 근육왕 되자! 💪"];
+  function petTap() {
+    const box = document.getElementById("pet-box");
+    if (!myPet) return;
+    box.classList.remove("pet-jump"); void box.offsetWidth; box.classList.add("pet-jump");
+    setTimeout(() => box.classList.remove("pet-jump"), 650);
+    if (myPet.mood !== "sleep") document.getElementById("dash-speech").innerText = PET_TAP_LINES[Math.floor(Math.random() * PET_TAP_LINES.length)];
+  }
+  function xpPop(text) {
+    const box = document.getElementById("pet-box");
+    const s = document.createElement("div"); s.className = "xp-pop"; s.innerText = text; box.appendChild(s);
+    setTimeout(() => s.remove(), 1700);
+  }
+  async function renamePet() {
+    const cur = petName(currentUser);
+    const n = prompt("펫 이름을 지어주세요 (최대 6글자)", cur);
+    if (n === null) return;
+    const name = n.trim().slice(0, 6);
+    if (!name || name === cur) return;
+    try { await db.collection("members").doc(currentUser.id).update({ petName: name }); currentUser.petName = name; renderPet(myPet, memberStats(currentUser, myReservations)); }
+    catch (e) { alert("저장 실패"); }
+  }
+
+  // ---- 매일 "오늘 운동하셨나요?" ----
+  function maybeShowDailyCheck(p, st) {
+    const key = `aat_daily_${currentGymId}_${currentUser.id}`;
+    const h = new Date().getHours();
+    if (h < 6 || localStorage.getItem(key) === todayStr()) return;
+    localStorage.setItem(key, todayStr());
+    if (p.checkedToday || st.todayRes) { if (!p.todayQuiz) openQuiz(); return; }
+    openWorkoutCheck(false);
+  }
+  function openWorkoutCheck(manual) {
+    if (!myPet) return;
+    if (myPet.attendedToday) return alert("오늘 수업에 출석해서 이미 운동이 체크됐어요! 💪");
+    if (myPet.todayLog && myPet.todayLog.status === "done") return alert("오늘 운동 체크는 이미 했어요! 👏");
+    document.getElementById("daily-pet").innerHTML = `<div class="pet-box pet-${myPet.stage === 0 ? "egg" : myPet.mood}" style="margin:0; cursor:default; background:#fef3c7;">${petSvg(myPet.stage, myPet.mood === "sleep" ? "normal" : myPet.mood, myPet.xp, myPet.branch)}</div>`;
+    document.getElementById("daily-sub").innerText = myPet.lastDays ? `${petName(currentUser)}: 마지막 운동이 ${myPet.lastDays}일 전이에요! 같이 움직여요 🥺` : `${petName(currentUser)}: 혼자 한 운동도 체크하면 제가 쑥쑥 커요!`;
+    document.getElementById("daily-modal").style.display = "flex";
+  }
+  function closeWorkoutCheck() { document.getElementById("daily-modal").style.display = "none"; }
+  function closeWorkoutLater() { closeWorkoutCheck(); if (myPet && !myPet.todayQuiz) setTimeout(openQuiz, 300); }
+  async function answerWorkout(status) {
+    closeWorkoutCheck();
+    const date = todayStr();
+    try {
+      await db.collection("workoutLogs").doc(`${currentUser.id}_${date}`).set({ gymId: currentGymId, memberId: currentUser.id, date, status, visibility: "trainer", createdAt: new Date().toISOString() });
+      await loadMyPetData();
+      myPet = computePet(currentUser, myReservations, myAllMeals, myWorkoutLogs, myQuizLogs);
+      renderPet(myPet, memberStats(currentUser, myReservations));
+      checkEvolution(myPet);
+      if (status === "done") { petTap(); xpPop(`+${XP.workout} 💪`); document.getElementById("dash-speech").innerText = `운동 최고! ${josa(petName(currentUser), "이가", "가")} 쑥 컸어요 💪`; }
+      else document.getElementById("dash-speech").innerText = "푹 쉬는 것도 운동이에요. 내일 같이 움직여요 😌";
+      if (!myPet.todayQuiz) setTimeout(openQuiz, 900);
+    } catch (e) { alert("저장 실패"); }
+  }
+
+  // ---- 오늘의 건강 퀴즈 (하루 1문제, 3지선다) ----
+  function seedNum(str) { let x = 2166136261; for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; }
+  function pickQuizId() {
+    const answered = new Set(myQuizLogs.map(q => q.qid));
+    let pool = QUIZ_BANK.map((_, i) => i).filter(i => !answered.has(i));
+    if (!pool.length) pool = QUIZ_BANK.map((_, i) => i);
+    return pool[seedNum(currentUser.id + todayStr()) % pool.length];
+  }
+  function quizOptions(qid) {
+    const q = QUIZ_BANK[qid];
+    const opts = [{ t: q[1], ok: true }, { t: q[2], ok: false }, { t: q[3], ok: false }];
+    let s = seedNum(currentUser.id + ":" + qid);
+    for (let i = opts.length - 1; i > 0; i--) { s = Math.imul(s ^ (s >>> 15), 2246822507) >>> 0; const j = s % (i + 1); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+    return opts;
+  }
+  let quizState = null;
+  function openQuiz() {
+    if (!myPet || !currentUser) return;
+    const done = myPet.todayQuiz;
+    const qid = done ? done.qid : pickQuizId();
+    const q = QUIZ_BANK[qid];
+    if (!q) return;
+    quizState = { qid, opts: quizOptions(qid), answered: Boolean(done) };
+    document.getElementById("quiz-q").innerText = q[0];
+    document.getElementById("quiz-count").innerText = `🧠 오늘의 건강 퀴즈 · 지금까지 ${myQuizLogs.length}문제 풀었어요`;
+    document.getElementById("quiz-opts").innerHTML = quizState.opts.map((o, i) => `<button type="button" class="quiz-opt" id="quiz-opt-${i}" onclick="answerQuiz(${i})">${["①", "②", "③"][i]} ${esc(o.t)}</button>`).join("");
+    document.getElementById("quiz-result").innerHTML = "";
+    document.getElementById("quiz-close").innerText = done ? "닫기" : "나중에 풀게요";
+    document.getElementById("quiz-modal").style.display = "flex";
+    if (done) showQuizResult(quizState.opts.findIndex(o => o.t === done.choice), done.correct);
+  }
+  function closeQuiz() { document.getElementById("quiz-modal").style.display = "none"; }
+  function showQuizResult(chosen, correct) {
+    quizState.opts.forEach((o, i) => {
+      const b = document.getElementById(`quiz-opt-${i}`);
+      b.disabled = true;
+      if (o.ok) b.classList.add("right"); else if (i === chosen) b.classList.add("wrong");
+    });
+    const q = QUIZ_BANK[quizState.qid];
+    document.getElementById("quiz-result").innerHTML = `<div class="quiz-verdict ${correct ? "ok" : "no"}">${correct ? `정답! 🎉 ${esc(petName(currentUser))} 지혜 +${XP.quiz}` : `아쉬워요 😢 정답은 "${esc(q[1])}"`}</div><div class="quiz-exp">💡 ${esc(q[4])}</div>`;
+    document.getElementById("quiz-close").innerText = "닫기";
+  }
+  async function answerQuiz(i) {
+    if (!quizState || quizState.answered) return;
+    quizState.answered = true;
+    const o = quizState.opts[i];
+    const date = todayStr();
+    try {
+      const log = { gymId: currentGymId, memberId: currentUser.id, date, qid: quizState.qid, choice: o.t, correct: o.ok, createdAt: new Date().toISOString() };
+      await db.collection("quizLogs").doc(`${currentUser.id}_${date}`).set(log);
+      myQuizLogs.push(log);
+      showQuizResult(i, o.ok);
+      myPet = computePet(currentUser, myReservations, myAllMeals, myWorkoutLogs, myQuizLogs);
+      renderPet(myPet, memberStats(currentUser, myReservations));
+      if (o.ok) { petTap(); xpPop(`+${XP.quiz} 🧠`); document.getElementById("dash-speech").innerText = "정답이에요! 똑똑해져서 좋은 방향으로 진화할 것 같아요 ✨"; }
+      else document.getElementById("dash-speech").innerText = "틀렸어요... 😢 해설 기억했다가 내일 꼭 맞혀요!";
+      checkEvolution(myPet);
+    } catch (e) { quizState.answered = false; alert("저장 실패"); }
+  }
+
+  // ---- 트레이너 상세에서 펫 보기 ----
+  async function loadDetailPet(m) {
+    const el = document.getElementById("detail-pet");
+    if (!el) return;
+    try {
+      const [ms, ls, qs] = await Promise.all([
+        db.collection("meals").where("memberId", "==", m.id).get(),
+        db.collection("workoutLogs").where("memberId", "==", m.id).get(),
+        db.collection("quizLogs").where("memberId", "==", m.id).get()
+      ]);
+      const p = computePet(m, resByMember[m.id] || [], ms.docs.map(d => d.data()), ls.docs.map(d => d.data()), qs.docs.map(d => d.data()));
+      if (detailMemberId !== m.id) return;
+      el.innerHTML = `<div class="pet-${p.stage === 0 ? "egg" : p.mood}" style="width:76px;">${petSvg(p.stage, p.mood, p.xp, p.branch).replace("<svg ", '<svg style="width:76px;height:82px;overflow:visible" ')}</div><div style="font-size:10px; font-weight:900; color:#92400e;">${esc(p.name)} ${esc(petName(m))}</div>${p.stage >= 3 ? `<div style="font-size:9px; color:#92400e;">${PET_BRANCHES[p.branch].icon}${PET_BRANCHES[p.branch].label}</div>` : ""}<div style="font-size:9px; color:#b45309;">🍚${p.hunger} ⚡${p.energy}</div><div style="font-size:9px; color:#b45309;">🧠${p.quizN ? p.quizRate + "%" : "-"} 실수${p.misses}</div>`;
+    } catch (e) {}
+  }
+
+  // ======================================================
+  // 쪽지
+  // ======================================================
+  function fmtMsgTime(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    const ds = toDateStr(d);
+    return `${ds === todayStr() ? "오늘" : shortDate(ds)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+  function threadHtml(list, viewer) {
+    if (!list.length) return `<div class="note-box">${viewer === "member" ? "아직 쪽지가 없어요. 궁금한 점이나 일정 변경을 편하게 남겨주세요!" : "아직 주고받은 쪽지가 없어요."}</div>`;
+    return list.map(m => {
+      const mine = m.from === viewer;
+      const who = m.from === "trainer" ? "쌤" : (viewer === "trainer" ? esc(m.memberName || "회원") : "나");
+      const read = mine ? (viewer === "member" ? (m.readByTrainer ? " · 읽음" : "") : (m.readByMember ? " · 읽음" : "")) : "";
+      return `<div class="bubble-row ${mine ? 'mine' : 'theirs'}"><div class="bubble">${m.broadcast ? '<b>📢 전체 공지</b>\n' : ''}${esc(m.text)}</div><div class="bubble-meta">${who} · ${fmtMsgTime(m.createdAt)}${read}</div></div>`;
+    }).join("");
+  }
+  function scrollThread(id) { const el = document.getElementById(id); if (el) el.scrollTop = el.scrollHeight; }
+
+  // ---- 회원 쪽 ----
+  async function loadMyMessages() {
+    const snap = await db.collection("messages").where("memberId", "==", currentUser.id).get();
+    myMessages = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(m => m.gymId === currentGymId).sort((a, b) => (a.createdAt || "").localeCompare(b.createdAt || ""));
+  }
+  function updateInboxBadge() {
+    const n = myMessages.filter(m => m.from === "trainer" && !m.readByMember).length;
+    const b = document.getElementById("inbox-badge"), btn = document.getElementById("inbox-btn");
+    b.style.display = n ? "inline-flex" : "none";
+    b.innerText = n;
+    btn.classList.toggle("has-new", n > 0);
+  }
+  async function openInbox() {
+    switchMemberTab('inbox');
+    const th = document.getElementById("member-thread");
+    th.innerHTML = "불러오는 중...";
+    try { await loadMyMessages(); } catch (e) { th.innerHTML = "불러오기 실패"; return; }
+    th.innerHTML = threadHtml(myMessages, "member");
+    scrollThread("member-thread");
+    const unread = myMessages.filter(m => m.from === "trainer" && !m.readByMember);
+    if (unread.length) {
+      try {
+        const batch = db.batch();
+        unread.forEach(m => { batch.update(db.collection("messages").doc(m.id), { readByMember: true }); m.readByMember = true; });
+        await batch.commit();
+      } catch (e) {}
+    }
+    updateInboxBadge();
+  }
+  async function sendMemberMessage() {
+    const el = document.getElementById("member-msg-input");
+    const text = el.value.trim().slice(0, 300);
+    if (!text || msgBusy) return;
+    msgBusy = true;
+    try {
+      await db.collection("messages").add({ gymId: currentGymId, memberId: currentUser.id, memberName: currentUser.name, from: "member", text, readByTrainer: false, readByMember: true, createdAt: new Date().toISOString() });
+      el.value = "";
+      await openInbox();
+    } catch (e) { alert("쪽지 보내기 실패"); }
+    msgBusy = false;
+  }
+
+  // ---- 트레이너 쪽 ----
+  async function loadGymMessages() {
+    const snap = await db.collection("messages").where("gymId", "==", currentGymId).get();
+    allGymMessages = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt || "").localeCompare(b.createdAt || ""));
+    msgsByMember = {};
+    allGymMessages.forEach(m => (msgsByMember[m.memberId] = msgsByMember[m.memberId] || []).push(m));
+  }
+  function unreadFromMember(memberId) { return (msgsByMember[memberId] || []).filter(m => m.from === "member" && !m.readByTrainer).length; }
+  function updateMembersTabBadge() {
+    const n = allGymMessages.filter(m => m.from === "member" && !m.readByTrainer).length;
+    document.getElementById("ttab-members").innerHTML = n ? `👥 회원<span class="cnt">(${n})</span>` : "👥 회원";
+  }
+  async function renderTrainerThread(memberId) {
+    const th = document.getElementById("trainer-thread");
+    const list = msgsByMember[memberId] || [];
+    th.innerHTML = threadHtml(list, "trainer");
+    scrollThread("trainer-thread");
+    const unread = list.filter(m => m.from === "member" && !m.readByTrainer);
+    if (unread.length) {
+      try {
+        const batch = db.batch();
+        unread.forEach(m => { batch.update(db.collection("messages").doc(m.id), { readByTrainer: true }); m.readByTrainer = true; });
+        await batch.commit();
+      } catch (e) {}
+      updateMembersTabBadge();
+    }
+  }
+  async function sendTrainerMessage() {
+    const m = allMembersData.find(x => x.id === detailMemberId);
+    const el = document.getElementById("trainer-msg-input");
+    const text = el.value.trim().slice(0, 300);
+    if (!m || !text || msgBusy) return;
+    msgBusy = true;
+    try {
+      await db.collection("messages").add({ gymId: currentGymId, memberId: m.id, memberName: m.name, from: "trainer", text, readByTrainer: true, readByMember: false, createdAt: new Date().toISOString() });
+      el.value = "";
+      await loadGymMessages();
+      renderTrainerThread(m.id);
+    } catch (e) { alert("쪽지 보내기 실패"); }
+    msgBusy = false;
+  }
+  async function sendBroadcast() {
+    const el = document.getElementById("broadcast-input");
+    const text = el.value.trim().slice(0, 300);
+    if (!text) return alert("보낼 내용을 적어주세요.");
+    if (!allMembersData.length) return alert("회원이 없어요.");
+    if (!confirm(`회원 ${allMembersData.length}명 모두에게 쪽지를 보낼까요?\n\n"${text}"`)) return;
+    try {
+      const nowIso = new Date().toISOString();
+      for (let i = 0; i < allMembersData.length; i += 400) {
+        const batch = db.batch();
+        allMembersData.slice(i, i + 400).forEach(m => batch.set(db.collection("messages").doc(), { gymId: currentGymId, memberId: m.id, memberName: m.name, from: "trainer", text, broadcast: true, readByTrainer: true, readByMember: false, createdAt: nowIso }));
+        await batch.commit();
+      }
+      el.value = "";
+      document.getElementById("broadcast-box").style.display = "none";
+      await loadGymMessages();
+      alert(`${allMembersData.length}명에게 보냈어요.`);
+    } catch (e) { alert("보내기 실패"); }
   }
 
   // ======================================================
