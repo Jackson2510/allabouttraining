@@ -119,6 +119,48 @@
     @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
     .speech { position: relative; background: #fff; color: #451a03; border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 800; margin-top: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .speech:before { content: ""; position: absolute; top: -8px; left: 50px; border: 8px solid transparent; border-top: 0; border-bottom-color: #fff; }
+    .ttabs .tab { font-size: 13px; padding: 10px 0; letter-spacing: -0.3px; }
+    .set-period { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 12px; }
+    .seg { display: flex; background: #f1f5f9; border-radius: 10px; padding: 3px; gap: 3px; }
+    .seg-btn { flex: 1; text-align: center; padding: 8px 0; font-size: 13px; font-weight: 800; color: #64748b; border-radius: 8px; cursor: pointer; }
+    .seg-btn.active { background: #fff; color: #0f172a; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+    .set-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .set-nav-title { text-align: center; flex: 1; }
+    .set-nav-title b { font-size: 18px; font-weight: 900; color: #0f172a; display: block; }
+    .set-nav-title span { font-size: 12px; color: #64748b; font-weight: 700; }
+    .set-custom { display: flex; gap: 6px; align-items: center; margin-top: 10px; }
+    .set-custom input { margin: 0; padding: 9px 6px; font-size: 13px; }
+    .set-custom button { width: auto; padding: 9px 12px; font-size: 13px; white-space: nowrap; }
+    .set-hero { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 16px; padding: 18px 16px; margin-bottom: 12px; }
+    .set-hero-k { font-size: 13px; font-weight: 800; color: #bfdbfe; }
+    .set-hero-v { font-size: 34px; font-weight: 900; letter-spacing: -1px; margin: 2px 0 10px; }
+    .set-split { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: #334155; }
+    .set-split .me { background: #fbbf24; } .set-split .ct { background: #60a5fa; }
+    .set-legend { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 6px; }
+    .set-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+    .set-stat { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 4px; text-align: center; }
+    .set-stat .v { font-size: 15px; font-weight: 900; } .set-stat .k { font-size: 11px; color: #cbd5e1; font-weight: 700; margin-top: 2px; }
+    .set-fore { font-size: 12px; font-weight: 700; color: #fde68a; margin-top: 10px; line-height: 1.5; }
+    .set-warn { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700; margin-bottom: 12px; line-height: 1.5; }
+    .set-row { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px; background: #fff; }
+    .set-row.nop { border-color: #fdba74; background: #fffbeb; }
+    .set-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+    .set-name { font-size: 15px; font-weight: 900; }
+    .set-amt { font-size: 17px; font-weight: 900; color: #1d4ed8; white-space: nowrap; }
+    .set-sub { font-size: 12px; color: #64748b; font-weight: 700; margin-top: 4px; line-height: 1.5; }
+    .set-detail { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .set-dates { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+    .set-date { font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: #f1f5f9; color: #334155; }
+    .set-date.ns { background: #fef3c7; color: #92400e; } .set-date.up { background: #eff6ff; color: #1d4ed8; }
+    .set-calc { font-size: 12px; font-weight: 700; color: #334155; background: #f8fafc; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.7; }
+    .set-edit { display: flex; gap: 6px; align-items: flex-end; }
+    .set-edit label { font-size: 11px; margin-bottom: 3px; }
+    .set-edit input { margin: 0; padding: 9px 8px; font-size: 14px; }
+    .set-edit button { width: auto; padding: 10px 14px; font-size: 13px; }
+    .rate-chips { display: flex; gap: 4px; margin-top: 6px; }
+    .rate-chip { flex: 1; text-align: center; font-size: 12px; font-weight: 800; padding: 6px 0; border-radius: 6px; background: #f1f5f9; color: #475569; cursor: pointer; }
+    .rate-chip.on { background: #1d4ed8; color: #fff; }
+    .won-hint { font-size: 12px; font-weight: 800; color: #1d4ed8; margin: -6px 0 12px; }
     .mtabs { margin-bottom: 18px; }
     .mtabs .tab { font-size: 18px; font-weight: 900; padding: 14px 2px; color: #64748b; }
     .mtabs .tab.active { color: var(--primary); }
@@ -570,10 +612,11 @@
       <button type="button" onclick="logout()" class="sub-btn small">로그아웃</button>
     </div>
 
-    <div class="tabs">
+    <div class="tabs ttabs">
       <div class="tab active" id="ttab-members" onclick="switchTrainerTab('members')">👥 회원</div>
       <div class="tab" id="ttab-schedule" onclick="switchTrainerTab('schedule')">📅 일정</div>
       <div class="tab" id="ttab-diet" onclick="switchTrainerTab('diet')">🥗 식단</div>
+      <div class="tab" id="ttab-settle" onclick="switchTrainerTab('settle')">💰 정산</div>
       <div class="tab" id="ttab-settings" onclick="switchTrainerTab('settings')">⚙️ 설정</div>
     </div>
 
@@ -697,6 +740,18 @@
     </div>
 
     <!-- 설정 -->
+    <div id="tsub-settle" style="display: none;">
+      <div class="set-period">
+        <div class="seg" id="settle-seg">
+          <div class="seg-btn active" data-mode="month" onclick="setSettleMode('month')">월별</div>
+          <div class="seg-btn" data-mode="week" onclick="setSettleMode('week')">주별</div>
+          <div class="seg-btn" data-mode="custom" onclick="setSettleMode('custom')">기간 선택</div>
+        </div>
+        <div id="settle-nav"></div>
+      </div>
+      <div id="settle-body">불러오는 중...</div>
+    </div>
+
     <div id="tsub-settings" style="display: none;">
       <div class="box">
         <div class="box-title">🏢 지점 기본 정보</div>
@@ -763,7 +818,13 @@
     <select id="new-gender"><option value="male">남성</option><option value="female">여성</option></select>
     <label>이름</label><input type="text" id="new-name" placeholder="예: 김회원">
     <label>전화번호 (- 없이 입력)</label><input type="tel" id="new-phone" placeholder="01012345678">
-    <label>등록 횟수 (= 남은 횟수)</label><input type="number" id="new-remaining" value="30">
+    <div class="row">
+      <div><label>등록 횟수</label><input type="number" id="new-remaining" value="30" oninput="wonHint('new-amount','new-remaining','new-amount-hint')"></div>
+      <div><label>결제 금액 (원)</label><input type="text" inputmode="numeric" id="new-amount" placeholder="예: 1800000" oninput="wonInput(this); wonHint('new-amount','new-remaining','new-amount-hint')"></div>
+    </div>
+    <div class="won-hint" id="new-amount-hint"></div>
+    <label>정산 비율 (내 몫 %)</label><input type="number" id="new-rate" placeholder="비우면 기본 비율">
+    <div style="font-size: 11px; color: var(--sub-text); margin: -6px 0 14px; line-height: 1.5;">※ 100이면 수업료 전부, 50이면 센터와 반반이에요. 정산 탭에서 언제든 바꿀 수 있어요.</div>
     <label>지금까지 받은 수업 수 (기존 회원만)</label><input type="number" id="new-base" value="0">
     <div style="font-size: 11px; color: var(--sub-text); margin: -6px 0 14px; line-height: 1.5;">※ 다른 곳에서 옮겨오는 회원이면, 지금까지 받은 수업 수를 적어주세요. 레벨이 여기서부터 시작해요.</div>
     <label>유효기간 (만료 날짜)</label><input type="date" id="new-expire">
@@ -791,6 +852,10 @@
         <div class="row">
           <div><label>남은 횟수</label><input type="number" id="edit-remaining"></div>
           <div><label>이번 등록 횟수</label><input type="number" id="edit-total"></div>
+        </div>
+        <div class="row">
+          <div><label>회당 단가 (원)</label><input type="text" inputmode="numeric" id="edit-unit" oninput="wonInput(this)"></div>
+          <div><label>정산 비율 (%)</label><input type="number" id="edit-rate" placeholder="기본"></div>
         </div>
         <label>앱 사용 전 수업 수 (레벨 기준값)</label><input type="number" id="edit-base">
         <label>유효기간</label><input type="date" id="edit-expire">
@@ -1589,7 +1654,7 @@
   function backToTrainer() { showSection("view-trainer"); renderMemberList(); }
 
   function switchTrainerTab(tab) {
-    ["members", "schedule", "diet", "settings"].forEach(t => {
+    ["members", "schedule", "diet", "settle", "settings"].forEach(t => {
       document.getElementById(`ttab-${t}`).classList.toggle("active", tab === t);
       document.getElementById(`tsub-${t}`).style.display = tab === t ? 'block' : 'none';
     });
@@ -1597,6 +1662,259 @@
     if (tab === 'schedule') switchScheduleSub('day');
     if (tab === 'diet') loadTrainerMeals(false);
     if (tab === 'settings') fillSettingsForm();
+    if (tab === 'settle') loadSettleTab();
+  }
+
+  // ======================================================
+  // 정산
+  //  - 회당 단가 × 정산 비율(내 몫 %) = 수업 1회 정산금
+  //  - 지나간 '예약완료' 수업 (+ 설정에 따라 노쇼) 만 계산
+  //  - 단가는 priceHistory 에서 수업 날짜 기준으로 찾음 (재등록으로 바뀐 단가는 그날부터 적용)
+  // ======================================================
+  function won(n) { return `${Math.round(Number(n) || 0).toLocaleString("ko-KR")}원`; }
+  function parseWon(s) { return parseInt(String(s || "").replace(/[^\d]/g, ""), 10) || 0; }
+  function wonInput(el) { const v = parseWon(el.value); el.value = v ? v.toLocaleString("ko-KR") : ""; }
+  function wonHint(amountId, cntId, hintId) {
+    const a = parseWon(document.getElementById(amountId).value), c = parseInt(document.getElementById(cntId).value, 10) || 0;
+    document.getElementById(hintId).innerText = a && c ? `→ 회당 ${won(Math.round(a / c))} (${c}회 기준)` : "";
+  }
+  function settleCfg() {
+    const s = (currentGymData && currentGymData.settle) || {};
+    const day = Math.min(28, Math.max(1, parseInt(s.cycleDay, 10) || 1));
+    const rate = s.defaultRate === undefined || s.defaultRate === null || isNaN(Number(s.defaultRate)) ? 50 : Number(s.defaultRate);
+    return { cycleDay: day, defaultRate: rate, includeNoShow: s.includeNoShow !== false };
+  }
+  function hasOwnRate(m) { return m && m.settleRate !== undefined && m.settleRate !== null && m.settleRate !== "" && !isNaN(Number(m.settleRate)); }
+  function memberRate(m) { return hasOwnRate(m) ? Number(m.settleRate) : settleCfg().defaultRate; }
+  function priceList(m) {
+    const h = Array.isArray(m.priceHistory) ? m.priceHistory.filter(x => Number(x.unitPrice) > 0).slice().sort((a, b) => a.from.localeCompare(b.from)) : [];
+    if (!h.length && Number(m.unitPrice) > 0) h.push({ from: "2000-01-01", unitPrice: Number(m.unitPrice) });
+    return h;
+  }
+  function priceAt(m, date) {
+    const h = priceList(m);
+    if (!h.length) return null;
+    let p = Number(h[0].unitPrice);
+    h.forEach(x => { if (x.from <= date) p = Number(x.unitPrice); });
+    return p;
+  }
+  // 단가 직접 수정: 가장 최근 단가 기록을 바꿈 (기록이 없으면 새로 만듦)
+  function priceUpdateFor(m, unit) {
+    if (!unit || unit === Number(m.unitPrice)) return {};
+    const h = Array.isArray(m.priceHistory) ? m.priceHistory.slice() : [];
+    if (h.length) { const i = h.reduce((bi, x, k) => x.from >= h[bi].from ? k : bi, 0); h[i] = { ...h[i], unitPrice: unit }; }
+    else h.push({ from: "2000-01-01", unitPrice: unit });
+    return { unitPrice: unit, priceHistory: h };
+  }
+
+  let settleMode = "month", settleAnchor = null, settleCustom = null, settleOpen = {};
+  function periodLabel(from, to) { return `${shortDate(from)} ~ ${shortDate(to)}`; }
+  function settleRange() {
+    const cfg = settleCfg();
+    const a = settleAnchor || new Date();
+    if (settleMode === "week") {
+      const mon = addDays(a, -((a.getDay() + 6) % 7));
+      const f = toDateStr(mon), thisMon = toDateStr(addDays(new Date(), -((new Date().getDay() + 6) % 7)));
+      const diff = Math.round(daysBetween(f, thisMon) / 7);
+      return { from: f, to: toDateStr(addDays(mon, 6)), title: diff === 0 ? "이번 주" : diff === 1 ? "지난 주" : diff === -1 ? "다음 주" : `${mon.getMonth() + 1}월 ${mon.getDate()}일 주` };
+    }
+    if (settleMode === "custom" && settleCustom) return { from: settleCustom.from, to: settleCustom.to, title: "직접 선택한 기간" };
+    // 월별: N월분 = (N-1)월 정산일 ~ N월 정산일 전날
+    let y = a.getFullYear(), mo = a.getMonth();
+    if (cfg.cycleDay > 1 && a.getDate() >= cfg.cycleDay) { mo++; if (mo > 11) { mo = 0; y++; } }
+    const rg = cfg.cycleDay === 1 ? { from: toDateStr(new Date(y, mo, 1)), to: toDateStr(new Date(y, mo + 1, 0)), title: `${y}년 ${mo + 1}월` }
+      : { from: toDateStr(new Date(y, mo - 1, cfg.cycleDay)), to: toDateStr(new Date(y, mo, cfg.cycleDay - 1)), title: `${y}년 ${mo + 1}월분` };
+    const t = todayStr(); if (rg.from <= t && t <= rg.to) rg.title += " · 이번 달";
+    return rg;
+  }
+  function setSettleMode(mode) {
+    settleMode = mode; settleAnchor = new Date();
+    if (mode === "custom" && !settleCustom) { const r = settleRange(); settleCustom = { from: toDateStr(new Date(new Date().getFullYear(), new Date().getMonth(), 1)), to: todayStr() }; }
+    document.querySelectorAll("#settle-seg .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+    renderSettle();
+  }
+  function moveSettle(dir) {
+    const a = settleAnchor || new Date();
+    if (settleMode === "week") settleAnchor = addDays(a, dir * 7);
+    else { const cfg = settleCfg(); settleAnchor = new Date(a.getFullYear(), a.getMonth() + dir, Math.min(a.getDate(), 28)); if (cfg.cycleDay > 1) settleAnchor = new Date(a.getFullYear(), a.getMonth() + dir, 15); }
+    renderSettle();
+  }
+  function applySettleCustom() {
+    const f = document.getElementById("settle-from").value, t = document.getElementById("settle-to").value;
+    if (!f || !t) return alert("시작일과 종료일을 골라주세요.");
+    if (f > t) return alert("시작일이 종료일보다 늦어요.");
+    settleCustom = { from: f, to: t }; renderSettle();
+  }
+
+  async function loadSettleTab() {
+    document.getElementById("settle-body").innerHTML = "불러오는 중...";
+    try { await refreshGymData(); await loadTrainerData(); } catch (e) { document.getElementById("settle-body").innerHTML = "불러오기 실패"; return; }
+    if (!settleAnchor) settleAnchor = new Date();
+    renderSettle();
+  }
+
+  function computeSettle(from, to) {
+    const cfg = settleCfg(), now = new Date();
+    const byId = {};
+    allMembersData.forEach(m => byId[m.id] = m);
+    const rows = {};
+    const row = (r) => {
+      const id = r.memberId;
+      if (!rows[id]) { const m = byId[id]; rows[id] = { id, m, name: m ? m.name : `${r.memberName || "알 수 없음"} (삭제됨)`, rate: m ? memberRate(m) : 0, done: [], noshow: [], upcoming: [], sales: 0, mine: 0, noPrice: 0 }; }
+      return rows[id];
+    };
+    allReservations.forEach(r => {
+      if (!r.memberId || r.memberId === ADMIN_ID || r.date < from || r.date > to) return;
+      const passed = slotDateTime(r.date, r.time) <= now;
+      let kind = null;
+      if (r.status === "예약완료") kind = passed ? "done" : "upcoming";
+      else if (r.status === "노쇼" && cfg.includeNoShow) kind = "noshow";
+      if (!kind) return;
+      const x = row(r), price = x.m ? priceAt(x.m, r.date) : null;
+      x[kind].push({ date: r.date, time: r.time, price });
+      if (kind === "upcoming" || !x.m) return;
+      if (price === null) { x.noPrice++; return; }
+      x.sales += price; x.mine += Math.round(price * x.rate / 100);
+    });
+    const list = Object.values(rows).filter(x => x.done.length + x.noshow.length + x.upcoming.length > 0);
+    list.forEach(x => { x.foreMine = x.upcoming.reduce((s, u) => s + (u.price ? Math.round(u.price * x.rate / 100) : 0), 0); });
+    list.sort((a, b) => b.mine - a.mine || (b.done.length + b.noshow.length) - (a.done.length + a.noshow.length) || a.name.localeCompare(b.name));
+    const sum = k => list.reduce((s, x) => s + x[k], 0);
+    return { list, sales: sum("sales"), mine: sum("mine"), done: list.reduce((s, x) => s + x.done.length, 0), noshow: list.reduce((s, x) => s + x.noshow.length, 0),
+      upcoming: list.reduce((s, x) => s + x.upcoming.length, 0), fore: sum("foreMine"), noPriceMembers: list.filter(x => x.m && x.noPrice > 0), deleted: list.filter(x => !x.m), cfg };
+  }
+
+  function renderSettle() {
+    const rg = settleRange();
+    const nav = document.getElementById("settle-nav");
+    if (settleMode === "custom") nav.innerHTML = `<div class="set-custom"><input type="date" id="settle-from" value="${rg.from}"><span>~</span><input type="date" id="settle-to" value="${rg.to}"><button type="button" onclick="applySettleCustom()">조회</button></div>
+      <div class="set-nav-title" style="margin-top:8px;"><span>${periodLabel(rg.from, rg.to)} · ${daysBetween(rg.from, rg.to) + 1}일</span></div>`;
+    else nav.innerHTML = `<div class="set-nav"><button type="button" class="cal-nav-btn" onclick="moveSettle(-1)">◀</button>
+      <div class="set-nav-title"><b>${rg.title}</b><span>${periodLabel(rg.from, rg.to)}</span></div>
+      <button type="button" class="cal-nav-btn" onclick="moveSettle(1)">▶</button></div>`;
+    const S = computeSettle(rg.from, rg.to);
+    const center = S.sales - S.mine;
+    const pm = S.sales ? Math.round(S.mine * 100 / S.sales) : 0;
+    let html = `<div class="set-hero">
+      <div class="set-hero-k">💰 내 정산금 <span style="font-weight:700; color:#93c5fd; font-size:11px;">· ${rg.to >= todayStr() && rg.from <= todayStr() ? "오늘까지 끝난 수업 기준" : "끝난 수업 기준"}</span></div>
+      <div class="set-hero-v">${won(S.mine)}</div>
+      <div class="set-split"><div class="me" style="width:${pm}%"></div><div class="ct" style="width:${S.sales ? 100 - pm : 0}%"></div></div>
+      <div class="set-legend"><span>🟡 나 ${pm}%</span><span>🔵 센터 ${S.sales ? 100 - pm : 0}% · ${won(center)}</span></div>
+      <div class="set-stats">
+        <div class="set-stat"><div class="v">${won(S.sales)}</div><div class="k">수업 매출</div></div>
+        <div class="set-stat"><div class="v">${S.done + S.noshow}회</div><div class="k">정산 수업${S.noshow ? ` (노쇼 ${S.noshow})` : ""}</div></div>
+        <div class="set-stat"><div class="v">${S.list.filter(x => x.done.length + x.noshow.length).length}명</div><div class="k">수업한 회원</div></div>
+      </div>
+      ${S.upcoming ? `<div class="set-fore">📅 이 기간 남은 예약 ${S.upcoming}회까지 하면 예상 <b>${won(S.mine + S.fore)}</b></div>` : ""}
+    </div>`;
+    if (S.noPriceMembers.length) html += `<div class="set-warn">⚠️ 회당 단가가 없는 회원 ${S.noPriceMembers.length}명은 0원으로 계산됐어요. 이름을 눌러 바로 넣어주세요.<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">${S.noPriceMembers.map(x => `<span class="rate-chip" style="flex:0 0 auto; padding:6px 12px; background:#fff; border:1px solid #fdba74; color:#9a3412;" onclick="focusSettleRow('${x.id}')">${esc(x.name)} ›</span>`).join("")}</div></div>`;
+    html += `<div class="box"><div class="box-title"><span>👥 회원별 정산</span><button type="button" class="sub-btn small" onclick="copySettle()">📋 정산서 복사</button></div>`;
+    if (!S.list.length) html += `<div class="note-box">이 기간에 수업이 없어요.</div>`;
+    html += S.list.map(x => settleRowHtml(x)).join("");
+    html += `</div>`;
+    html += `<details class="fold"><summary>⚙️ 정산 기준</summary><div class="fold-body">
+      <label>기본 정산 비율 (내 몫 %)</label><input type="number" id="settle-default-rate" value="${S.cfg.defaultRate}" min="0" max="100">
+      <div style="font-size:11px; color:var(--sub-text); margin:-6px 0 12px;">회원마다 비율을 따로 안 정하면 이 비율로 계산돼요.</div>
+      <label>월 정산 시작일</label><select id="settle-cycle">${Array.from({ length: 28 }, (_, i) => `<option value="${i + 1}" ${S.cfg.cycleDay === i + 1 ? "selected" : ""}>매월 ${i + 1}일${i === 0 ? " (1일~말일)" : ` (${i + 1}일~다음 달 ${i}일)`}</option>`).join("")}</select>
+      <div class="cutoff-header" style="margin-bottom:12px;"><div style="font-size:13px; font-weight:700;">노쇼도 정산에 포함</div><label class="toggle-switch"><input type="checkbox" id="settle-noshow" ${S.cfg.includeNoShow ? "checked" : ""}><span class="toggle-slider"></span></label></div>
+      <button type="button" onclick="saveSettleCfg()">기준 저장</button></div></details>`;
+    html += `<details class="fold"><summary>💳 전체 회원 단가·비율</summary><div class="fold-body">${allMembersData.slice().sort((a, b) => a.name.localeCompare(b.name)).map(m => `<div class="set-edit" style="margin-bottom:8px;">
+        <div style="flex:1.3; font-size:13px; font-weight:800; padding-bottom:10px;">${esc(m.name)}</div>
+        <div style="flex:1.6;"><input type="text" inputmode="numeric" id="all-unit-${m.id}" value="${m.unitPrice ? Number(m.unitPrice).toLocaleString("ko-KR") : ""}" placeholder="회당 단가" oninput="wonInput(this)"></div>
+        <div style="flex:1;"><input type="number" id="all-rate-${m.id}" value="${hasOwnRate(m) ? m.settleRate : ""}" placeholder="${S.cfg.defaultRate}%"></div></div>`).join("") || `<div class="note-box">회원이 없어요.</div>`}
+      <button type="button" onclick="saveAllSettle()">전체 저장</button></div></details>`;
+    document.getElementById("settle-body").innerHTML = html;
+  }
+
+  function priceGroups(x) {
+    const g = {};
+    [...x.done, ...x.noshow].forEach(s => { const k = s.price === null ? "none" : String(s.price); g[k] = (g[k] || 0) + 1; });
+    return g;
+  }
+  function settleRowHtml(x) {
+    const open = settleOpen[x.id];
+    const cnt = x.done.length + x.noshow.length;
+    if (!x.m) return `<div class="set-row" style="background:#f8fafc;"><div class="set-row-top"><div><div class="set-name" style="color:#64748b;">${esc(x.name)}</div>
+      <div class="set-sub">${cnt}회 · 삭제된 회원이라 단가를 알 수 없어 정산에서 빠졌어요</div></div><div class="set-amt" style="color:#94a3b8;">-</div></div></div>`;
+    // 단가별 묶음 (재등록으로 단가가 바뀐 경우 나눠서 보여줌)
+    const groups = {};
+    [...x.done, ...x.noshow].forEach(s => { const k = s.price === null ? "none" : String(s.price); groups[k] = (groups[k] || 0) + 1; });
+    const prices = Object.keys(groups).filter(k => k !== "none").map(Number).sort((a, b) => b - a);
+    const unitTxt = prices.length > 1 ? `단가 ${prices.length}종 <span style="font-size:11px;">(펼쳐서 확인)</span>` : prices.length ? `회당 ${won(prices[0])}` : (x.m.unitPrice ? `회당 ${won(x.m.unitPrice)}` : `<b style="color:#c2410c;">단가 미입력</b>`);
+    let h = `<div class="set-row ${x.noPrice ? "nop" : ""}"><div class="set-row-top" onclick="toggleSettleRow('${x.id}')">
+      <div style="min-width:0;"><div class="set-name">${esc(x.name)} <span style="font-size:11px; color:#64748b;">${open ? "▴" : "▾"}</span></div>
+      <div class="set-sub">${cnt}회${x.noshow.length ? ` (노쇼 ${x.noshow.length})` : ""} · ${unitTxt} · <span style="white-space:nowrap;">비율 <b style="color:#0f172a;">${x.rate}%</b>${hasOwnRate(x.m) ? "" : "·기본"}</span>${x.upcoming.length ? ` · 예정 ${x.upcoming.length}회` : ""}</div></div>
+      <div style="text-align:right;"><div class="set-amt">${won(x.mine)}</div><div style="font-size:11px; color:#64748b; font-weight:700;">매출 ${won(x.sales)}</div></div></div>`;
+    if (open) {
+      const chip = (s, c) => `<span class="set-date ${c}">${Number(s.date.slice(5, 7))}/${Number(s.date.slice(8))} ${s.time}${c === "ns" ? " 노쇼" : c === "up" ? " 예정" : ""}</span>`;
+      const calc = prices.map(p => `<div>${won(p)} × ${groups[String(p)]}회 × ${x.rate}% = <b>${won(Math.round(p * x.rate / 100) * groups[String(p)])}</b></div>`).join("") + (groups.none ? `<div style="color:#c2410c;">단가 없음 × ${groups.none}회 = 0원</div>` : "");
+      h += `<div class="set-detail"><div class="set-dates">${x.done.map(s => chip(s, "")).join("")}${x.noshow.map(s => chip(s, "ns")).join("")}${x.upcoming.map(s => chip(s, "up")).join("")}</div>
+        ${calc ? `<div class="set-calc">${calc}</div>` : ""}`;
+      h += `<div class="set-edit">
+        <div style="flex:1.4;"><label>회당 단가 (원)</label><input type="text" inputmode="numeric" id="row-unit-${x.id}" value="${x.m.unitPrice ? Number(x.m.unitPrice).toLocaleString("ko-KR") : ""}" placeholder="예: 60,000" oninput="wonInput(this)"></div>
+        <div style="flex:1;"><label>비율 (%)</label><input type="number" id="row-rate-${x.id}" value="${x.rate}" min="0" max="100"></div>
+        <button type="button" onclick="saveSettleRow('${x.id}')">저장</button></div>
+        <div class="rate-chips">${[100, 70, 60, 50, 40].map(v => `<div class="rate-chip ${x.rate === v ? "on" : ""}" onclick="document.getElementById('row-rate-${x.id}').value=${v}; this.parentNode.querySelectorAll('.rate-chip').forEach(c=>c.classList.remove('on')); this.classList.add('on');">${v}%</div>`).join("")}</div>
+        <div style="font-size:11px; color:var(--sub-text); margin-top:6px; line-height:1.5;">※ 비율 100% = 수업료 전부 내 몫, 50% = 센터와 반반${prices.length > 1 ? "<br>※ 단가를 고치면 가장 최근 등록 금액에 적용돼요" : ""}</div>`;
+      h += `</div>`;
+    }
+    return h + `</div>`;
+  }
+  function toggleSettleRow(id) { settleOpen[id] = !settleOpen[id]; renderSettle(); }
+  function focusSettleRow(id) {
+    settleOpen[id] = true; renderSettle();
+    const el = document.getElementById(`row-unit-${id}`);
+    if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); setTimeout(() => el.focus(), 300); }
+  }
+  async function saveSettleRow(id) {
+    const m = allMembersData.find(x => x.id === id);
+    if (!m) return;
+    const unit = parseWon(document.getElementById(`row-unit-${id}`).value);
+    const rate = Number(document.getElementById(`row-rate-${id}`).value);
+    if (isNaN(rate) || rate < 0 || rate > 100) return alert("비율은 0~100 사이로 적어주세요.");
+    const upd = { ...priceUpdateFor(m, unit), settleRate: rate };
+    try { await db.collection("members").doc(id).update(upd); Object.assign(m, upd); renderSettle(); }
+    catch (e) { alert("저장 실패"); }
+  }
+  async function saveAllSettle() {
+    const batch = db.batch(); let n = 0;
+    for (const m of allMembersData) {
+      const unit = parseWon(document.getElementById(`all-unit-${m.id}`).value);
+      const rr = document.getElementById(`all-rate-${m.id}`).value.trim();
+      if (rr !== "" && (isNaN(Number(rr)) || Number(rr) < 0 || Number(rr) > 100)) return alert(`${m.name}: 비율은 0~100 사이로 적어주세요.`);
+      const upd = { ...priceUpdateFor(m, unit) };
+      const newRate = rr === "" ? null : Number(rr);
+      if ((hasOwnRate(m) ? Number(m.settleRate) : null) !== newRate) upd.settleRate = newRate;
+      if (Object.keys(upd).length) { batch.update(db.collection("members").doc(m.id), upd); m._upd = upd; n++; }
+    }
+    if (!n) return alert("바뀐 내용이 없어요.");
+    try { await batch.commit(); allMembersData.forEach(m => { if (m._upd) { Object.assign(m, m._upd); delete m._upd; } }); alert(`${n}명 저장했어요.`); renderSettle(); }
+    catch (e) { alert("저장 실패"); }
+  }
+  async function saveSettleCfg() {
+    const rate = Number(document.getElementById("settle-default-rate").value);
+    if (isNaN(rate) || rate < 0 || rate > 100) return alert("기본 비율은 0~100 사이로 적어주세요.");
+    const settle = { defaultRate: rate, cycleDay: parseInt(document.getElementById("settle-cycle").value, 10) || 1, includeNoShow: document.getElementById("settle-noshow").checked };
+    try { await db.collection("settings").doc(currentGymId).set({ settle }, { merge: true }); currentGymData = { ...(currentGymData || {}), settle }; alert("정산 기준을 저장했어요."); renderSettle(); }
+    catch (e) { alert("저장 실패"); }
+  }
+  function copySettle() {
+    const rg = settleRange(), S = computeSettle(rg.from, rg.to);
+    const gym = (currentGymData && currentGymData.name) || "";
+    const lines = [`[${gym} 정산서] ${settleMode === "custom" ? "" : rg.title.replace(" · 이번 달", "") + " "}(${rg.from} ~ ${rg.to})`, "",
+      `■ 수업 ${S.done + S.noshow}회${S.noshow ? ` (노쇼 ${S.noshow}회 포함)` : ""} · 매출 ${won(S.sales)}`,
+      `■ 트레이너 ${won(S.mine)} / 센터 ${won(S.sales - S.mine)}`, "", "[회원별]"];
+    S.list.filter(x => x.done.length + x.noshow.length).forEach(x => {
+      const cnt = x.done.length + x.noshow.length;
+      if (!x.m) return lines.push(`- ${x.name}: ${cnt}회 (삭제된 회원, 정산 제외)`);
+      const g = priceGroups(x);
+      const parts = Object.keys(g).filter(k => k !== "none").map(Number).sort((a, b) => b - a).map(p => `${won(p)}×${g[String(p)]}회`);
+      if (g.none) parts.push(`단가없음×${g.none}회`);
+      lines.push(`- ${x.name}${x.noshow.length ? `(노쇼${x.noshow.length} 포함)` : ""}: ${parts.join(" + ")} × ${x.rate}% = ${won(x.mine)}`);
+    });
+    const text = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => alert("정산서를 복사했어요. 카톡에 붙여넣기 하세요!"), () => prompt("아래 내용을 복사하세요", text));
+    else prompt("아래 내용을 복사하세요", text);
   }
 
   // ---------- 회원 목록 ----------
@@ -1666,6 +1984,7 @@
     ["new-name", "new-phone", "new-expire", "new-goal"].forEach(id => document.getElementById(id).value = "");
     document.getElementById("new-remaining").value = 30;
     document.getElementById("new-base").value = 0;
+    document.getElementById("new-amount").value = ""; document.getElementById("new-rate").value = ""; document.getElementById("new-amount-hint").innerText = "";
     showSection("view-add-member");
   }
   async function registerMember() {
@@ -1679,12 +1998,17 @@
     if (!n || !p) return alert("이름과 전화번호를 입력하세요.");
     if (!/^01\d{8,9}$/.test(p)) return alert("전화번호를 확인해 주세요. (예: 01012345678)");
     if (!expire) return alert("유효기간(만료 날짜)을 선택해 주세요.");
+    const amount = parseWon(document.getElementById("new-amount").value);
+    const rateRaw = document.getElementById("new-rate").value.trim();
+    if (rateRaw !== "" && (isNaN(Number(rateRaw)) || Number(rateRaw) < 0 || Number(rateRaw) > 100)) return alert("정산 비율은 0~100 사이로 적어주세요.");
+    const priceExtra = amount && r ? { unitPrice: Math.round(amount / r), priceHistory: [{ from: todayStr(), unitPrice: Math.round(amount / r), amount, sessions: r }] } : {};
+    if (rateRaw !== "") priceExtra.settleRate = Number(rateRaw);
     try {
       const chk = await db.collection("members").where("gymId", "==", currentGymId).where("phone", "==", p).get();
       if (!chk.empty) return alert(`이미 등록된 번호예요. (${chk.docs[0].data().name} 회원님)`);
       await db.collection("members").add({
         gymId: currentGymId, name: n, phone: p, totalSessions: r, remainingSessions: r, baseSessions: base, reRegCount: 0,
-        goal: g || "체력 증진", role: "member", gender, expireDate: expire, createdAt: new Date().toISOString()
+        goal: g || "체력 증진", role: "member", gender, expireDate: expire, createdAt: new Date().toISOString(), ...priceExtra
       });
       alert("등록되었어요.");
       showSection("view-trainer");
@@ -1716,16 +2040,19 @@
           <div class="stat-cell"><div class="v">${m.remainingSessions || 0}</div><div class="k">남은 횟수</div></div>
           <div class="stat-cell"><div class="v">${m.reRegCount || 0}</div><div class="k">재등록</div></div>
         </div>
-        <div style="font-size:11px; color:#92400e; margin-top:6px;">유효기간 ${esc(m.expireDate || '없음')}${m.expireDate && m.expireDate < todayStr() ? ' <b style="color:#dc2626;">(만료)</b>' : ''}</div>
+        <div style="font-size:11px; color:#92400e; margin-top:6px;">💰 ${m.unitPrice ? `회당 ${won(m.unitPrice)}` : "단가 미입력"} · 정산 ${memberRate(m)}%${hasOwnRate(m) ? "" : " (기본)"}</div>
+        <div style="font-size:11px; color:#92400e; margin-top:2px;">유효기간 ${esc(m.expireDate || '없음')}${m.expireDate && m.expireDate < todayStr() ? ' <b style="color:#dc2626;">(만료)</b>' : ''}</div>
       </div></div>`;
 
     document.getElementById("detail-rereg").innerHTML = `<div class="rereg-box">
       <div class="rereg-title">🔄 재등록</div>
       <div class="rereg-benefit">${b[st.level] ? `🎁 Lv.${st.level} 재등록 혜택: ${esc(b[st.level])}` : `Lv.${st.level} (재등록 혜택 없음)`}</div>
       <div class="row">
-        <div><label>추가 횟수</label><input type="number" id="rereg-count" value="30"></div>
+        <div><label>추가 횟수</label><input type="number" id="rereg-count" value="30" oninput="wonHint('rereg-amount','rereg-count','rereg-hint')"></div>
         <div><label>새 유효기간</label><input type="date" id="rereg-expire"></div>
       </div>
+      <label>결제 금액 (원)</label><input type="text" inputmode="numeric" id="rereg-amount" placeholder="${m.unitPrice ? `지난번 회당 ${won(m.unitPrice)}` : "예: 1800000"}" oninput="wonInput(this); wonHint('rereg-amount','rereg-count','rereg-hint')">
+      <div class="won-hint" id="rereg-hint" style="color:#15803d;"></div>
       <button type="button" onclick="submitReRegister()" class="green-btn">재등록 완료</button>
       <div style="font-size:11px; color:#15803d; margin-top:8px;">※ 남은 횟수에 더해지고, 레벨은 그대로 유지돼요.</div>
     </div>`;
@@ -1736,6 +2063,8 @@
     document.getElementById("edit-remaining").value = m.remainingSessions || 0;
     document.getElementById("edit-total").value = m.totalSessions || 0;
     document.getElementById("edit-base").value = st.base;
+    document.getElementById("edit-unit").value = m.unitPrice ? Number(m.unitPrice).toLocaleString("ko-KR") : "";
+    document.getElementById("edit-rate").value = hasOwnRate(m) ? m.settleRate : "";
     document.getElementById("edit-goal").value = m.goal || "";
     document.getElementById("edit-gender").value = m.gender === 'female' ? 'female' : 'male';
     document.getElementById("edit-expire").value = m.expireDate || "";
@@ -1781,15 +2110,22 @@
     const exp = document.getElementById("rereg-expire").value;
     if (!n || n <= 0) return alert("추가 횟수를 입력해 주세요.");
     if (!exp) return alert("새 유효기간을 선택해 주세요.");
+    const amount = parseWon(document.getElementById("rereg-amount").value);
+    const unit = amount ? Math.round(amount / n) : 0;
     const b = benefits()[m._st.level];
-    if (!confirm(`[${m.name}] ${n}회 재등록할까요?\n남은 ${m.remainingSessions || 0}회 + ${n}회 = ${(m.remainingSessions || 0) + n}회\n유효기간: ${exp}${b ? `\n\n🎁 적용 혜택 (Lv.${m._st.level}): ${b}` : ""}`)) return;
+    if (!confirm(`[${m.name}] ${n}회 재등록할까요?\n남은 ${m.remainingSessions || 0}회 + ${n}회 = ${(m.remainingSessions || 0) + n}회\n유효기간: ${exp}${amount ? `\n결제 ${won(amount)} (회당 ${won(unit)})` : "\n결제 금액 미입력 (기존 단가 유지)"}${b ? `\n\n🎁 적용 혜택 (Lv.${m._st.level}): ${b}` : ""}`)) return;
     try {
       const ref = db.collection("members").doc(m.id);
       await db.runTransaction(async tx => {
         const doc = await tx.get(ref);
         const d = doc.data();
         const rem = Number(d.remainingSessions) || 0;
-        tx.update(ref, { remainingSessions: rem + n, totalSessions: rem + n, expireDate: exp, reRegCount: (Number(d.reRegCount) || 0) + 1, lastReRegDate: todayStr() });
+        const upd = { remainingSessions: rem + n, totalSessions: rem + n, expireDate: exp, reRegCount: (Number(d.reRegCount) || 0) + 1, lastReRegDate: todayStr() };
+        if (unit) {
+          const prev = Array.isArray(d.priceHistory) && d.priceHistory.length ? d.priceHistory : (Number(d.unitPrice) > 0 ? [{ from: "2000-01-01", unitPrice: Number(d.unitPrice) }] : []);
+          upd.unitPrice = unit; upd.priceHistory = [...prev.filter(x => x.from !== todayStr()), { from: todayStr(), unitPrice: unit, amount, sessions: n }];
+        }
+        tx.update(ref, upd);
       });
       alert("재등록이 완료되었어요. 레벨은 그대로 유지돼요!");
       reloadDetail();
@@ -1803,8 +2139,13 @@
     if (!n || !p) return alert("이름과 전화번호는 꼭 입력해야 해요.");
     const dup = allMembersData.find(x => x.phone === p && x.id !== mId);
     if (dup) return alert(`이미 다른 회원(${dup.name})이 쓰는 번호예요.`);
+    const m0 = allMembersData.find(x => x.id === mId) || {};
+    const rateRaw = document.getElementById("edit-rate").value.trim();
+    if (rateRaw !== "" && (isNaN(Number(rateRaw)) || Number(rateRaw) < 0 || Number(rateRaw) > 100)) return alert("정산 비율은 0~100 사이로 적어주세요.");
+    const priceUpd = priceUpdateFor(m0, parseWon(document.getElementById("edit-unit").value));
     try {
       await db.collection("members").doc(mId).update({
+        ...priceUpd, settleRate: rateRaw === "" ? null : Number(rateRaw),
         name: n, phone: p,
         remainingSessions: parseInt(document.getElementById("edit-remaining").value, 10) || 0,
         totalSessions: parseInt(document.getElementById("edit-total").value, 10) || 0,
